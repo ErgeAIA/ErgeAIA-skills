@@ -1,6 +1,6 @@
 ---
 name: git-manager
-description: "当用户准备提交代码、创建或切换分支、合并、推送、拉取、rebase、维护 .gitignore 忽略规则，或遇到 Git 错误时使用；负责提供规范的 Git 操作流程，并在删除变更、改写历史或强制推送等高风险操作前要求用户明确确认。"
+description: "提供规范的 Git 操作流程，并在删除变更、改写历史或强制推送等高风险操作前要求用户明确确认。Use when 用户准备提交代码、创建或切换分支、合并、推送、拉取、rebase、维护 .gitignore 忽略规则，或遇到 Git 错误。"
 metadata:
   author: ErgeAIA
   version: 1.3.3

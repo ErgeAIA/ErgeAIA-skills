@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - description 触发面加入 `.gitignore` 忽略规则维护；不适用场景由「文件内容编辑」收窄为「代码文件编辑」。
+- description 收为两段式（What + Use when）：删去「Trigger → Job → Safety boundary」旧结构，触发句移至 `Use when` 后，危险操作前确认的要求并入功能句；边界事实仍由正文「不适用场景」承载，行为不变。
 
 ## [1.3.3] - 2026-09-26
 
