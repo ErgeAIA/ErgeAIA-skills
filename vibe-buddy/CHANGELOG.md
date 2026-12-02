@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## v1.13.1 (2026-12-02)
+
 ### 修复
 
 - `vibe_find.py --kind shard` 此前被 argparse 拒绝（choices 只含条目类型），分片层无法按类型回查；现可列分片并输出 `coverage` / `id_range` / `n_entries` / `bytes`。

@@ -6,6 +6,17 @@
 
 ## [Unreleased]
 
+## v1.13.1 (2026-12-02)
+
+### Fixed
+
+- `vibe_find.py --kind shard` was rejected by argparse (choices only covered entry types), so the shard layer could not be queried by kind. It now lists shards with `coverage` / `id_range` / `n_entries` / `bytes`.
+- `--status superseded` returned zero hits for partial supersession, making users think no relation existed. Added `--superseded` (has a superseded-by pointer, including partial) and `--supersedes` (declares superseding others); both text and JSON output now carry the relation in both directions.
+
+### Changed
+
+- Retrieval output now includes a supersede relation line and JSON fields, so querying `DEC-032` no longer relies on reading the `note` text to infer who replaced it; the contract in `find-archive` / `workflow-protocol` / `command-policy` is synced.
+
 ## v1.13.0 (2026-12-02)
 
 ### Added

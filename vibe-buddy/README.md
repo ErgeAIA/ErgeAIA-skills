@@ -192,4 +192,4 @@ vibe-buddy/
 
 ## 版本
 
-当前版本：**v1.13.0**，详见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md)。
+当前版本：**v1.13.1**，详见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md)。
