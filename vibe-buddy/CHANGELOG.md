@@ -6,20 +6,18 @@
 
 ## [Unreleased]
 
-### 修复
-
-- 索引里的分片体积原按磁盘原始字节记录，同一份内容在不同工作区被检出成 LF 或 CRLF（git `autocrlf`）时字节数不同，同一提交在两个工作区互判「索引漂移」。体积口径改为 **LF 规范化后的大小**，跨检出方式可复现；新增回归测试锁住该行为。
-
 ## v1.13.1 (2026-12-02)
 
 ### 修复
 
 - `vibe_find.py --kind shard` 此前被 argparse 拒绝（choices 只含条目类型），分片层无法按类型回查；现可列分片并输出 `coverage` / `id_range` / `n_entries` / `bytes`。
 - `--status superseded` 在局部取代场景命中 0 条，会让用户误以为没有取代关系；新增 `--superseded`（有被取代指针，含局部）与 `--supersedes`（声明取代他人），检索结果与 JSON 均输出双向关系。
+- 索引里的分片体积原按磁盘原始字节记录，同一份内容在不同工作区被检出成 LF 或 CRLF（git `autocrlf`）时字节数不同，同一提交在两个工作区互判「索引漂移」。体积口径改为 **LF 规范化后的大小**，跨检出方式可复现；新增回归测试锁住该行为。
+- `--needs-review` 曾把「没写状态字段」的旧决策一律当成待裁决，凭空造出 77 条欠账。现按只追加日志的默认语义判 **未被撤销即现行（`active`）**，只有标题 /「决策」段显式写「待裁决 / 待定 / 未决 / 留待」或状态为「局部取代」才进待裁决；同时移除 `--triage` 分档参数。
 
 ### 变更
 
-- 检索输出补取代关系行与 JSON 字段，查 `DEC-032` 不再只靠 `note` 文字反推谁取代了它；`find-archive` / `workflow-protocol` / `command-policy` 的口径已同步。
+- 检索输出补取代关系行与 JSON 字段，查 `DEC-032` 不再只靠 `note` 文字反推谁取代了它；`find-archive` / `workflow-protocol` / `command-policy` / `trigger-test-set` 的口径已同步到「待裁决只算显式待定」。
 
 ## v1.13.0 (2026-12-02)
 

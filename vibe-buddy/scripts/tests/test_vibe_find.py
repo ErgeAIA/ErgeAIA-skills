@@ -204,10 +204,10 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(rows["BUG-002"]["status"], "open")
         self.assertEqual(rows["BUG-003"]["status"], "fixed")
 
-    def test_decision_defaults_to_needs_review(self) -> None:
+    def test_decision_defaults_to_active(self) -> None:
         run(["--build"], self.root)
         rows = {r["id"]: r for r in jsonl(self.root / "docs/agents/archive/index.jsonl")}
-        self.assertEqual(rows["DEC-001"]["status"], "needs-review")
+        self.assertEqual(rows["DEC-001"]["status"], "active")
 
     def test_decision_status_field_is_read(self) -> None:
         run(["--build"], self.root)
@@ -385,6 +385,61 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         payload = json.loads(result.stdout)
         self.assertTrue(all(r["status"] == "needs-review" for r in payload))
+
+    def test_pending_lists_only_explicitly_deferred(self) -> None:
+        log = """# Decision Log
+
+## DEC-201: 主题甲留待后续裁决
+- **日期**：2026-11-01
+- **决策**：先按旧主题。
+
+## DEC-202: 主题乙
+- **日期**：2026-11-02
+- **决策**：配色暂未决，等样张。
+
+## DEC-203: 主题丙
+- **日期**：2026-11-03
+- **决策**：直接采用新主题。
+
+## DEC-204: 主题丁
+- **日期**：2026-11-04
+- **决策**：取消多选题式交互，待定项由 Agent 给结论。
+
+## DEC-205: 「待裁决」语义说明
+- **日期**：2026-11-05
+- **决策**：只有正文写「待定」才算；缺状态字段默认现行。
+"""
+        root = make_project(Path(self._tmp.name) / "pending", decision_log=log)
+        result = run(["--needs-review", "--json"], root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        ids = {r["id"] for r in json.loads(result.stdout)}
+        self.assertEqual(ids, {"DEC-201", "DEC-202"})
+
+    def test_pending_output_explains_and_gives_landing_path(self) -> None:
+        result = run(["--needs-review"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("待裁决", result.stdout)
+        self.assertIn("status.jsonl", result.stdout)
+        self.assertIn("未被撤销即现行", result.stdout)
+        self.assertIn("不是欠账", result.stdout)
+
+    def test_pending_does_not_change_status(self) -> None:
+        before = run(["--needs-review", "--json"], self.root).stdout
+        run(["--needs-review"], self.root)
+        after = run(["--needs-review", "--json"], self.root).stdout
+        self.assertEqual(before, after)
+
+    def test_no_explicit_pending_exits_one(self) -> None:
+        log = """# Decision Log
+
+## DEC-301: 普通决策
+- **日期**：2026-11-04
+- **决策**：直接落地。
+"""
+        root = make_project(Path(self._tmp.name) / "no-pending", decision_log=log)
+        result = run(["--needs-review"], root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("没有正文显式写", result.stderr)
 
 
 class CliContractTest(unittest.TestCase):

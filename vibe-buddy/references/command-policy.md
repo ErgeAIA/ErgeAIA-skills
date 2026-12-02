@@ -39,7 +39,7 @@ known-limits: 白名单是文档自律，无运行时拦截；不覆盖各 IDE �
 | `codegraph init` | 已装且本项目无索引时建索引 | 写 | `vibe-init` |
 | `python <技能目录>/scripts/vibe_find.py --build --root <项目根>` | 重建归档索引（`archive/index.jsonl` + `archive/INDEX.md`） | 写 | `vibe-sync` |
 | `python <技能目录>/scripts/vibe_find.py --check --root <项目根>` | 校验索引与记录层是否漂移 | 只读 | `vibe-check`、`vibe-find` |
-| `python <技能目录>/scripts/vibe_find.py <检索词> --root <项目根>`（含 `--area` / `--status` / `--superseded` / `--supersedes` / `--kind` / `--since` / `--until` / `--needs-review` / `--json`） | 按 ID、主题、状态、取代关系、领域、时间区间回查档案条目与分片 | 只读 | `vibe-check`、`vibe-find` |
+| `python <技能目录>/scripts/vibe_find.py <检索词> --root <项目根>`（含 `--area` / `--status` / `--superseded` / `--supersedes` / `--kind` / `--since` / `--until` / `--needs-review` / `--json`） | 按 ID、主题、状态、取代关系、领域、时间区间回查档案条目与分片；`--needs-review` 只列正文显式待定的条目（只读，不改状态） | 只读 | `vibe-check`、`vibe-find` |
 
 索引脚本的三条纪律：
 

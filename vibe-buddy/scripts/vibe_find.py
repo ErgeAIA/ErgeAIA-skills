@@ -61,6 +61,10 @@ DEC_STATUS_MEANING = {
     "已取代": "superseded",
     "局部取代": "needs-review",
 }
+# 只追加日志的默认语义：没有被后续决策显式撤销，就仍然现行。
+# 「没有状态字段」不是「不知道」，更不是「待办」——把它当未知会凭空造出欠账。
+# 「待定项」是名词短语（如何处理待定项），不是本条决策自己待定，故排除。
+DEC_DEFERRED_PATTERN = re.compile(r"待裁决|待定(?!项)|未决|留待|悬而未决|尚未裁决|推迟决定")
 PROGRESS_HEAD = re.compile(r"^-\s*\*\*最后更新\*\*\s*[:：]\s*(\d{4}-\d{2}-\d{2})\s*(.*)$")
 ACL_LINE = re.compile(r"^-\s*(\d{4}-\d{2}-\d{2})\s+(.+?)\s*$")
 ASCII_WORD = re.compile(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*")
@@ -133,6 +137,11 @@ def _clean_title(text: str) -> str:
     return text.strip(" ：:—-")
 
 
+def _strip_quoted(text: str) -> str:
+    """去掉引号内的词：引号里的「待定」是在讨论概念，不是本条决策自己待定。"""
+    return re.sub(r"「[^」]*」|“[^”]*”|\"[^\"]*\"", "", text)
+
+
 def _parse_decision(rel: str, lines: list[str], entries: list[dict]) -> None:
     heads = [i for i, line in enumerate(lines) if DEC_HEAD.match(line)]
     for idx, i in enumerate(heads):
@@ -145,7 +154,7 @@ def _parse_decision(rel: str, lines: list[str], entries: list[dict]) -> None:
         supersedes_m = next(
             (SUPERSEDES_FIELD.match(l) for l in body_lines if SUPERSEDES_FIELD.match(l)), None
         )
-        status = "needs-review"
+        status = "active"
         note = ""
         supersedes: list[str] = []
         if status_m:
@@ -155,6 +164,17 @@ def _parse_decision(rel: str, lines: list[str], entries: list[dict]) -> None:
                 note = f"「状态」字段取值未识别（{raw}），按待裁决处理"
             elif status == "needs-review":
                 note = "状态为局部取代：仅部分子条款被废止，本条其余部分仍有效"
+        else:
+            decision_line = next((l for l in body_lines if l.startswith("- **决策**")), "")
+            deferred = bool(
+                DEC_DEFERRED_PATTERN.search(_strip_quoted(m.group(2)))
+                or DEC_DEFERRED_PATTERN.search(_strip_quoted(decision_line))
+            )
+            if deferred:
+                status = "needs-review"
+                note = "标题或「决策」段显式写了待裁决 / 待定，尚未落地"
+            else:
+                note = "未写「状态」字段；只追加日志默认未被撤销即现行，判失效请写 status.jsonl"
         if supersedes_m:
             raw = supersedes_m.group(1).strip()
             if raw not in ("无", "-", "—", "n/a", "N/A"):
@@ -625,13 +645,29 @@ def _id_sort_key(entry: dict) -> tuple:
 
 
 STATUS_MEANING = {
-    "active": "现行有效（有显式证据）",
+    "active": "现行有效（显式写现行，或未写状态但未被撤销）",
     "superseded": "已被取代（有显式指针）",
     "fixed": "缺陷已修复（正文有状态字段）",
     "open": "缺陷未修复（正文明确写未修复）",
     "logged": "流水记录，无「现行 / 失效」语义",
-    "needs-review": "记录层无状态字段，未裁决；禁止按「日期更新」自动判定",
+    "needs-review": "正文显式写了待裁决 / 待定，尚未落地；不是「缺状态字段」",
 }
+
+
+def print_pending(rows: list[dict], total: int, limit: int) -> int:
+    """列出正文显式待定的决策：只报是什么、哪几条、怎么落地，不替人裁决。"""
+    print(f"待裁决 {total} 条：正文标题或「决策」段自己写了「待裁决 / 待定 / 未决」。")
+    print("没有写「状态」字段的旧决策不在此列——只追加日志默认「未被撤销即现行」，不是欠账。")
+    print()
+    for e in rows[:limit]:
+        print(f"  {e['id']}  {e['date'] or '—'}  {e['title']}")
+        print(f"    {e['file']}#L{e['line']}")
+        print(f"    注：{e['note']}")
+    if len(rows) > limit:
+        print(f"  …还有 {len(rows) - limit} 条（--limit 调大）")
+    print()
+    print("落地：裁决结果写 docs/agents/archive/status.jsonl（不改历史正文），再跑 --build。")
+    return 0
 
 
 def render_index_md(entries: list[dict], shards: list[dict]) -> str:
@@ -979,6 +1015,12 @@ def search(root: Path, args: argparse.Namespace) -> int:
         ordered = sorted(rows, key=lambda e: (e["date"] or "", e["line"]), reverse=True)
         hits = [(0.0, e) for e in ordered[: args.limit]]
 
+    if args.needs_review and not args.json:
+        if not hits:
+            print("当前没有正文显式写「待裁决 / 待定」的条目。", file=sys.stderr)
+            return 1
+        print_pending([e for _score, e in hits], len(rows), args.limit)
+        return 0
     if not hits:
         print("未命中：换关键词，或先跑 --build 重建索引", file=sys.stderr)
         return 1
@@ -1048,7 +1090,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="只列有「被取代」指针的条目（含局部取代；不同于 --status superseded）",
     )
     parser.add_argument("--supersedes", action="store_true", help="只列声明取代他人的条目")
-    parser.add_argument("--needs-review", action="store_true", help="只列待人工裁决的条目")
+    parser.add_argument("--needs-review", action="store_true", help="只列正文显式写了待裁决 / 待定的条目")
     parser.add_argument("--since", help="起始日期（YYYY-MM-DD，含）")
     parser.add_argument("--until", help="结束日期（YYYY-MM-DD，含）")
     parser.add_argument("--limit", type=int, default=5, help="最多返回条数（默认 5）")
