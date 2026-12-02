@@ -230,6 +230,17 @@ class BuildIndexTest(unittest.TestCase):
         self.assertEqual(shard["id_range"], "DEC-001..DEC-022")
         self.assertTrue(shard["coverage"])
 
+    def test_archive_over_byte_gate_is_rejected(self) -> None:
+        big = "---\ntype: project-progress-archive\n---\n\n# Archive\n\n" + (
+            "- **最后更新**：2026-10-01 填充条目\n  - 说明：占位\n" * 9000
+        )
+        write(self.root / "docs/agents/archive/progress-2026-10.md", big)
+        self.assertGreater((self.root / "docs/agents/archive/progress-2026-10.md").stat().st_size, 200 * 1024)
+        result = run(["--build"], self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("字节闸", result.stdout + result.stderr)
+        self.assertIn("progress-2026-10.md", result.stdout + result.stderr)
+
 
 class OverrideTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -310,6 +321,43 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         payload = json.loads(result.stdout)
         self.assertTrue(all(r["kind"] == "bug" for r in payload))
+
+    def test_kind_shard_filter_lists_shards(self) -> None:
+        result = run(["--kind", "shard", "--json"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertTrue(payload)
+        self.assertTrue(all(r["kind"] == "shard" for r in payload))
+        decision_shard = next(r for r in payload if r["anchor"].startswith("docs/agents/decision-log.md#L"))
+        self.assertEqual(decision_shard["id_range"], "DEC-001..DEC-022")
+        self.assertTrue(decision_shard["coverage"])
+        self.assertGreater(decision_shard["bytes"], 0)
+
+    def test_superseded_filter_includes_partial_replacement(self) -> None:
+        write(
+            self.root / "docs/agents/archive/status.jsonl",
+            json.dumps(
+                {
+                    "id": "DEC-004",
+                    "superseded_by": ["DEC-003"],
+                    "note": "局部：只废粒度，落点仍有效",
+                    "evidence": "docs/agents/decision-log.md:50",
+                }
+            )
+            + "\n",
+        )
+        result = run(["--superseded", "--json"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = {r["id"]: r for r in json.loads(result.stdout)}
+        self.assertIn("DEC-004", payload)
+        self.assertEqual(payload["DEC-004"]["status"], "needs-review")
+        self.assertEqual(payload["DEC-004"]["superseded_by"], ["DEC-003"])
+
+    def test_supersedes_filter_shows_relation_in_text(self) -> None:
+        result = run(["--supersedes"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("DEC-003", result.stdout)
+        self.assertIn("关系：取代 DEC-002", result.stdout)
 
     def test_needs_review_lists_pending_decisions(self) -> None:
         result = run(["--needs-review", "--json"], self.root)

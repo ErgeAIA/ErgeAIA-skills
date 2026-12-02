@@ -34,7 +34,10 @@ known-limits: 只读，不写任何文件；索引缺失或漂移时只报缺口
 |---|---|
 | 按编号回查 | `vibe_find.py DEC-070` |
 | 按主题回查 | `vibe_find.py "品牌主题"` |
-| 按状态回查 | `vibe_find.py --status superseded` |
+| 按状态回查（整条判废） | `vibe_find.py --status superseded` |
+| 查被取代过的条目（含局部取代） | `vibe_find.py --superseded` |
+| 查某条取代了谁 | `vibe_find.py --supersedes` |
+| 按分片文件回查 | `vibe_find.py --kind shard` |
 | 按领域回查 | `vibe_find.py --area tuhua` |
 | 列出待人工裁决条目 | `vibe_find.py --needs-review` |
 | 按时间区间回查 | `vibe_find.py --since 2026-10-01 --until 2026-10-31` |
@@ -53,7 +56,8 @@ known-limits: 只读，不写任何文件；索引缺失或漂移时只报缺口
 
 | 用户问法 | 怎么答 |
 |---|---|
-| 「某条决策还有效吗」 | 查该条 `status`：`active` → 现行；`superseded` → 已失效并给取代者；`needs-review` → **明确说无法判定**，指出缺显式取代指针，可选建议补 `status.jsonl` |
+| 「某条决策还有效吗」 | 查该条 `status`：`active` → 现行；`superseded` → 整条失效并给取代者；`needs-review` → **明确说无法判定**，再查 `superseded_by` 判断是否有局部取代 |
+| 「这条被取代了吗」 | `--superseded` 命中只说明**有显式指针**；读 `note` 区分范围：局部 → 说「仅某子条款被取代，本体仍待裁决」；整体 → 状态为 `superseded` |
 | 「为什么当初这么定」 | 命中决策条目，读其「背景 / 决策」段作答，引用条目 ID 与锚点 |
 | 「那个问题修了吗」 | 查 `bug` 条目：`fixed` / `open` 直接答；`needs-review` 说明正文未写状态字段 |
 | 「X 相关的都记过什么」 | 用 `--area` 或主题词检索，列前 N 条（默认 5），每条带 ID 与锚点 |

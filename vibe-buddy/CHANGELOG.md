@@ -6,6 +6,15 @@
 
 ## [Unreleased]
 
+### 修复
+
+- `vibe_find.py --kind shard` 此前被 argparse 拒绝（choices 只含条目类型），分片层无法按类型回查；现可列分片并输出 `coverage` / `id_range` / `n_entries` / `bytes`。
+- `--status superseded` 在局部取代场景命中 0 条，会让用户误以为没有取代关系；新增 `--superseded`（有被取代指针，含局部）与 `--supersedes`（声明取代他人），检索结果与 JSON 均输出双向关系。
+
+### 变更
+
+- 检索输出补取代关系行与 JSON 字段，查 `DEC-032` 不再只靠 `note` 文字反推谁取代了它；`find-archive` / `workflow-protocol` / `command-policy` 的口径已同步。
+
 ## v1.13.0 (2026-12-02)
 
 ### 新增

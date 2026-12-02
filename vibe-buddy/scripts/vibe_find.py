@@ -88,6 +88,10 @@ GENERIC_CJK = frozenset(
 
 BODY_CHARS = 4000
 
+# P10 字节闸：单份归档文件上限 200KB（204800 bytes）。只看行数会漏判——
+# 2026-10 的 progress 归档条目数正常，体积却达 281KB。
+ARCHIVE_MAX_BYTES = 200 * 1024
+
 
 class VibeFindError(Exception):
     """输入或环境错误（退出码 2）。"""
@@ -688,6 +692,14 @@ def validate(entries: list[dict], shards: list[dict]) -> list[str]:
     counted = sum(s["n_entries"] for s in shards)
     if counted != len(entries):
         problems.append(f"分片条数之和 {counted} != 条目总数 {len(entries)}")
+    for s in shards:
+        if "/archive/" not in s["file"] or s["file"].endswith("/INDEX.md"):
+            continue
+        if s["bytes"] > ARCHIVE_MAX_BYTES:
+            problems.append(
+                f"归档超字节闸：{s['file']} 实测 {s['bytes']} bytes"
+                f"（上限 {ARCHIVE_MAX_BYTES}）→ 按条目边界二次切分并重建索引"
+            )
     return problems
 
 
@@ -901,6 +913,10 @@ def search(root: Path, args: argparse.Namespace) -> int:
         rows = [e for e in rows if args.area.lower() in (a.lower() for a in e["area"])]
     if args.status:
         rows = [e for e in rows if e["status"] == args.status]
+    if args.superseded:
+        rows = [e for e in rows if e["superseded_by"]]
+    if args.supersedes:
+        rows = [e for e in rows if e["supersedes"]]
     if args.needs_review:
         rows = [e for e in rows if e["status"] == "needs-review"]
     if args.since:
@@ -953,8 +969,9 @@ def search(root: Path, args: argparse.Namespace) -> int:
         print("未命中：换关键词，或先跑 --build 重建索引", file=sys.stderr)
         return 1
     if args.json:
-        payload = [
-            {
+        payload = []
+        for s, e in hits:
+            row = {
                 "score": round(s, 3),
                 "id": e["id"],
                 "kind": e["kind"],
@@ -963,10 +980,18 @@ def search(root: Path, args: argparse.Namespace) -> int:
                 "area": e["area"],
                 "title": e["title"],
                 "anchor": f"{e['file']}#L{e['line']}",
+                "supersedes": e["supersedes"],
+                "superseded_by": e["superseded_by"],
                 "note": e["note"],
             }
-            for s, e in hits
-        ]
+            if e["kind"] == "shard":
+                row.update(
+                    coverage=e["coverage"],
+                    id_range=e["id_range"],
+                    n_entries=e["n_entries"],
+                    bytes=e["bytes"],
+                )
+            payload.append(row)
         print(json.dumps(payload, ensure_ascii=False, indent=1))
         return 0
     for idx, (_score, e) in enumerate(hits, 1):
@@ -974,6 +999,18 @@ def search(root: Path, args: argparse.Namespace) -> int:
         print(f"{idx}. {e['id']}  [{e['kind']}]  {e['date'] or '—'}  {e['status']}  {area}")
         print(f"   {e['title']}")
         print(f"   {e['file']}#L{e['line']}")
+        if e["kind"] == "shard":
+            print(
+                f"   覆盖：{e['coverage'] or '—'} · 编号：{e['id_range'] or '—'} · "
+                f"{e['n_entries']} 条 · {e['bytes']} bytes"
+            )
+        links = []
+        if e["supersedes"]:
+            links.append("取代 " + ", ".join(e["supersedes"]))
+        if e["superseded_by"]:
+            links.append("被取代 " + ", ".join(e["superseded_by"]))
+        if links:
+            print(f"   关系：{'；'.join(links)}")
         if e["note"]:
             print(f"   注：{e['note']}")
     return 0
@@ -988,9 +1025,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--root", help="项目根目录（默认从当前目录向上找 docs/agents/ 或 docs/.ai/）")
     parser.add_argument("--build", action="store_true", help="重建 index.jsonl 与 INDEX.md")
     parser.add_argument("--check", action="store_true", help="校验索引是否漂移；漂移退 1")
-    parser.add_argument("--kind", choices=ENTRY_KINDS, help="按条目类型过滤")
+    parser.add_argument("--kind", choices=ENTRY_KINDS + ("shard",), help="按条目类型过滤（含分片层 shard）")
     parser.add_argument("--area", help="按技能 / 领域过滤")
     parser.add_argument("--status", help="按状态过滤：active / superseded / fixed / open / logged / needs-review")
+    parser.add_argument(
+        "--superseded",
+        action="store_true",
+        help="只列有「被取代」指针的条目（含局部取代；不同于 --status superseded）",
+    )
+    parser.add_argument("--supersedes", action="store_true", help="只列声明取代他人的条目")
     parser.add_argument("--needs-review", action="store_true", help="只列待人工裁决的条目")
     parser.add_argument("--since", help="起始日期（YYYY-MM-DD，含）")
     parser.add_argument("--until", help="结束日期（YYYY-MM-DD，含）")
@@ -1012,7 +1055,16 @@ def main(argv: list[str] | None = None) -> int:
         if args.check:
             return check(root)
         if not args.query and not any(
-            (args.kind, args.area, args.status, args.needs_review, args.since, args.until)
+            (
+                args.kind,
+                args.area,
+                args.status,
+                args.superseded,
+                args.supersedes,
+                args.needs_review,
+                args.since,
+                args.until,
+            )
         ):
             parser.print_help()
             return 2
