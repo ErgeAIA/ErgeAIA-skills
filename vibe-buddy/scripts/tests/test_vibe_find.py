@@ -1,0 +1,352 @@
+"""vibe_find.py 的单元测试。
+
+跑法：
+    python -m unittest discover -s scripts/tests -p "test_*.py" -v
+    uv run --no-project python -m unittest discover -s scripts/tests -p "test_*.py" -v
+
+测试全部在临时目录里造最小工程，不依赖任何真实项目档案。
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "vibe_find.py"
+
+DECISION_LOG = """---
+type: decision-log
+updated: 2026-11-20
+---
+
+# Decision Log
+
+## DEC-001: 首个决策——保留单一真源
+- **日期**：2026-09-01
+- **背景**：契约散落两处。
+- **决策**：统一到 `AGENTS.md`。
+- **验证**：读过，无异议。
+
+## DEC-002: 第二个决策——归档按月分片
+- **日期**：2026-10-05
+- **状态**：现行
+- **背景**：progress 涨到 578KB。
+- **决策**：按月分片到 `archive/`。
+- **验证**：条目数守恒。
+
+## DEC-003: 第三个决策——旧口径被取代
+- **日期**：2026-10-06
+- **状态**：已被取代
+- **背景**：DEC-002 的粒度不合理。
+- **决策**：改按周分片。
+- **取代**：DEC-002
+- **验证**：条目数守恒。
+
+## DEC-004: 第四个决策——只废止子条款
+- **日期**：2026-10-07
+- **状态**：局部取代
+- **背景**：DEC-002 的归档落点仍对，只是粒度要改。
+- **决策**：保留落点，改粒度。
+- **验证**：不影响其他决策。
+
+## DEC-022: 重号样本甲——tupu 夹具
+- **日期**：2026-10-18
+- **背景**：tupu 目录夹具需要一条独立决策。
+- **决策**：保留原号，不改历史正文。
+
+## DEC-022: 重号样本乙——huiyi 高亮
+- **日期**：2026-10-18
+- **背景**：huiyi 高亮需求另起一条。
+- **决策**：同样保留原号，靠标题消歧。
+"""
+
+DEBUG_LOG = """---
+type: debug-log
+updated: 2026-11-20
+---
+
+# Debug Log
+
+## BUG-002: 索引漏写归档条目
+- **日期**：2026-11-10
+- **现象**：查不到 10 月的决策。
+- **根因**：分片层没建。
+- **修复**：本轮只记录不修。
+- **教训**：索引层不能靠手写。
+
+## BUG-003: 校验器误报漂移
+- **日期**：2026-11-11
+- **现象**：`--check` 每次都红。
+- **根因**：生成物自身大小写进索引。
+- **修复**：已修复——索引分片不记自身 bytes。
+- **验证**：连续两次 `--check` 均 exit 0。
+"""
+
+PROGRESS_LOG = """---
+type: project-progress
+updated: 2026-11-20
+---
+
+# Project Progress
+
+- **最后更新**：2026-11-19 **索引脚本落地**
+  - **范围**：新增 `vibe_find.py`。
+  - **结论**：分片归档必须带索引。
+
+- **最后更新**：2026-10-08 **第一版分片**
+  - **范围**：progress 按月归档。
+  - **结论**：先归档再写新条目。
+"""
+
+AGENTS_CHANGELOG = """---
+type: agents-changelog
+updated: 2026-11-20
+---
+
+# Agents Changelog
+
+- 2026-11-19 把 P10 阈值补上 bytes 约束
+- 2026-09-01 建立本仓
+"""
+
+HANDOFF = """---
+title: 交接文档
+updated: 2026-11-18
+---
+
+# 交接
+
+当前阶段：检索实现。
+"""
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def make_project(base: Path, decision_log: str = DECISION_LOG) -> Path:
+    agents = base / "docs" / "agents"
+    write(agents / "decision-log.md", decision_log)
+    write(agents / "debug-log.md", DEBUG_LOG)
+    write(agents / "project-progress.md", PROGRESS_LOG)
+    write(agents / "agents-changelog.md", AGENTS_CHANGELOG)
+    write(base / "docs" / "handoff" / "handoff-2026-11-18-index.md", HANDOFF)
+    return base
+
+
+def run(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *args],
+        cwd=str(cwd),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+class BuildIndexTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = make_project(Path(self._tmp.name))
+        self.addCleanup(self._tmp.cleanup)
+
+    def test_build_creates_index_and_index_md(self) -> None:
+        result = run(["--build"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue((self.root / "docs/agents/archive/index.jsonl").is_file())
+        self.assertTrue((self.root / "docs/agents/archive/INDEX.md").is_file())
+
+    def test_build_is_idempotent(self) -> None:
+        run(["--build"], self.root)
+        index = self.root / "docs/agents/archive/index.jsonl"
+        first = sha(index)
+        run(["--build"], self.root)
+        self.assertEqual(first, sha(index))
+
+    def test_check_passes_right_after_build(self) -> None:
+        run(["--build"], self.root)
+        result = run(["--check"], self.root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_check_detects_drift(self) -> None:
+        run(["--build"], self.root)
+        write(self.root / "docs/agents/decision-log.md", DECISION_LOG + "\n## DEC-003: 后加的决策\n- **日期**：2026-12-01\n")
+        result = run(["--check"], self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("漂移", result.stdout + result.stderr)
+
+    def test_entry_kinds_and_ids(self) -> None:
+        run(["--build"], self.root)
+        rows = jsonl(self.root / "docs/agents/archive/index.jsonl")
+        kinds = {r["kind"] for r in rows}
+        self.assertTrue({"decision", "bug", "progress", "agents-changelog", "handoff"} <= kinds)
+        ids = {r["id"] for r in rows}
+        self.assertIn("DEC-001", ids)
+        self.assertIn("BUG-003", ids)
+
+    def test_bug_status_from_body_evidence(self) -> None:
+        run(["--build"], self.root)
+        rows = {r["id"]: r for r in jsonl(self.root / "docs/agents/archive/index.jsonl")}
+        self.assertEqual(rows["BUG-002"]["status"], "open")
+        self.assertEqual(rows["BUG-003"]["status"], "fixed")
+
+    def test_decision_defaults_to_needs_review(self) -> None:
+        run(["--build"], self.root)
+        rows = {r["id"]: r for r in jsonl(self.root / "docs/agents/archive/index.jsonl")}
+        self.assertEqual(rows["DEC-001"]["status"], "needs-review")
+
+    def test_decision_status_field_is_read(self) -> None:
+        run(["--build"], self.root)
+        rows = {r["id"]: r for r in jsonl(self.root / "docs/agents/archive/index.jsonl")}
+        self.assertEqual(rows["DEC-002"]["status"], "active")
+        self.assertEqual(rows["DEC-003"]["status"], "superseded")
+        self.assertEqual(rows["DEC-004"]["status"], "needs-review")
+        self.assertIn("局部取代", rows["DEC-004"]["note"])
+
+    def test_supersedes_is_linked_both_ways(self) -> None:
+        run(["--build"], self.root)
+        rows = {r["id"]: r for r in jsonl(self.root / "docs/agents/archive/index.jsonl")}
+        self.assertEqual(rows["DEC-003"]["supersedes"], ["DEC-002"])
+        self.assertIn("DEC-003", rows["DEC-002"]["superseded_by"])
+
+    def test_shard_carries_coverage_and_id_range(self) -> None:
+        run(["--build"], self.root)
+        rows = jsonl(self.root / "docs/agents/archive/index.jsonl")
+        shard = next(r for r in rows if r["kind"] == "shard" and r["file"].endswith("decision-log.md"))
+        self.assertEqual(shard["id_range"], "DEC-001..DEC-022")
+        self.assertTrue(shard["coverage"])
+
+
+class OverrideTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = make_project(Path(self._tmp.name))
+        self.addCleanup(self._tmp.cleanup)
+
+    def test_duplicate_id_needs_title_to_disambiguate(self) -> None:
+        write(
+            self.root / "docs/agents/archive/status.jsonl",
+            json.dumps({"id": "DEC-022", "title": "重号样本甲", "superseded_by": ["DEC-001"]}) + "\n",
+        )
+        result = run(["--build"], self.root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        rows = jsonl(self.root / "docs/agents/archive/index.jsonl")
+        target = next(r for r in rows if r["id"] == "DEC-022" and "重号样本甲" in r["title"])
+        self.assertEqual(target["superseded_by"], ["DEC-001"])
+        other = next(r for r in rows if r["id"] == "DEC-022" and "重号样本乙" in r["title"])
+        self.assertEqual(other["superseded_by"], [])
+
+    def test_ambiguous_override_is_rejected(self) -> None:
+        write(
+            self.root / "docs/agents/archive/status.jsonl",
+            json.dumps({"id": "DEC-022", "status": "superseded"}) + "\n",
+        )
+        result = run(["--build"], self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("title", result.stdout + result.stderr)
+
+    def test_unknown_id_override_is_rejected(self) -> None:
+        write(
+            self.root / "docs/agents/archive/status.jsonl",
+            json.dumps({"id": "DEC-999", "status": "superseded"}) + "\n",
+        )
+        result = run(["--build"], self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("DEC-999", result.stdout + result.stderr)
+
+    def test_malformed_jsonl_is_input_error(self) -> None:
+        write(self.root / "docs/agents/archive/status.jsonl", "{not json}\n")
+        result = run(["--build"], self.root)
+        self.assertEqual(result.returncode, 2)
+
+
+class SearchTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = make_project(Path(self._tmp.name))
+        self.addCleanup(self._tmp.cleanup)
+        run(["--build"], self.root)
+
+    def test_search_by_id_returns_anchor(self) -> None:
+        result = run(["DEC-001", "--json"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertEqual(payload[0]["id"], "DEC-001")
+        self.assertIn("decision-log.md#L", payload[0]["anchor"])
+
+    def test_search_by_topic(self) -> None:
+        result = run(["归档", "分片", "--json"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertTrue(payload)
+
+    def test_search_no_result_exits_one(self) -> None:
+        result = run(["绝对不存在的关键词zzzqqq"], self.root)
+        self.assertEqual(result.returncode, 1)
+
+    def test_status_filter(self) -> None:
+        result = run(["--status", "open", "--json"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertTrue(payload)
+        self.assertTrue(all(r["status"] == "open" for r in payload))
+
+    def test_kind_filter(self) -> None:
+        result = run(["--kind", "bug", "--json"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertTrue(all(r["kind"] == "bug" for r in payload))
+
+    def test_needs_review_lists_pending_decisions(self) -> None:
+        result = run(["--needs-review", "--json"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertTrue(all(r["status"] == "needs-review" for r in payload))
+
+
+class CliContractTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = make_project(Path(self._tmp.name))
+        self.addCleanup(self._tmp.cleanup)
+
+    def test_help_exits_zero(self) -> None:
+        result = run(["--help"], self.root)
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("--build", result.stdout)
+
+    def test_no_args_prints_help_and_exits_two(self) -> None:
+        result = run([], self.root)
+        self.assertEqual(result.returncode, 2)
+
+    def test_build_and_check_together_is_input_error(self) -> None:
+        result = run(["--build", "--check"], self.root)
+        self.assertEqual(result.returncode, 2)
+
+    def test_missing_root_is_input_error(self) -> None:
+        empty = Path(self._tmp.name) / "empty"
+        empty.mkdir()
+        result = run(["--root", str(empty), "--build"], empty)
+        self.assertEqual(result.returncode, 2)
+
+    def test_missing_index_check_exits_one(self) -> None:
+        result = run(["--check"], self.root)
+        self.assertEqual(result.returncode, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

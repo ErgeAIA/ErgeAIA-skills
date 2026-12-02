@@ -1,9 +1,9 @@
 ---
 name: vibe-buddy
-description: "固化项目协作契约、进度与跨会话交接，产出开发项目只读审查、档案体检与 EARS 需求澄清结论。Use when 用户说初始化项目、生成 AGENTS.md、同步进度、把踩的坑记下来、写交接文档、经验蒸馏、审查项目、审这次改动、只看安全、发版前检查、体检档案、需求澄清、写成需求、EARS 或收尾，或直呼 vibe- 命令。"
+description: "固化项目协作契约、进度与跨会话交接，产出开发项目只读审查、档案体检、档案检索与 EARS 需求澄清结论。Use when 用户说初始化项目、生成 AGENTS.md、同步进度、把踩的坑记下来、写交接文档、经验蒸馏、审查项目、审这次改动、只看安全、发版前检查、体检档案、查档案、找决策、哪条决策还有效、需求澄清、写成需求、EARS 或收尾，或直呼 vibe- 命令。"
 metadata:
   author: ErgeAIA
-  version: "1.12.0"
+  version: "1.13.0"
 ---
 
 # vibe-buddy
@@ -46,14 +46,16 @@ Core Task：
 | 发版前检查、定版本依据、记发布记录与回滚点 | 「准备发版」「发版前检查」「这次发布记一下」「vibe-release」 | `references/release-checklist.md`（**只持契约，不执行命令**） |
 | 把口语需求归类成可验收的 EARS 条目 | 「需求澄清」「写成需求」「EARS」「vibe-req」 | `references/ears-clarify.md`（**只问改变归类的问题，不追问、不产出任务**） |
 | 只想看协作档案健不健康：`updated` 过期、编号断裂、台账不一致、产物超阈值 | 「体检」「检查项目档案」「文档是不是过期了」「vibe-check」 | `references/check-artifacts.md`（**只读，不写任何文件**） |
+| 要回查已归档的旧条目：找某条决策、问某条是否还有效、查某个坑修没修 | 「查档案」「找决策」「哪条决策还有效」「之前为什么这么定」「这条问题修了吗」「vibe-find」 | `references/find-archive.md`（**只读检索**） |
 | 一轮开发结束要收尾（同步进度 + 总结经验 + 留交接 + 文档同步） | 「收尾」「会话收尾」「vibe-wrap」 | 先自审，再按下方 triage 表**串行执行** `vibe-sync` → `vibe-distill` → `vibe-handoff`，中途不停 |
 
-**对象分流（防抢）**：`vibe-check` 看**档案**，`vibe-audit` 看**代码**，`vibe-req` 把**口语需求归类成 EARS 条目**——追问是 `grilling` 的活，编译任务归 `qiao`。用户只说「检查一下这个项目」时**问一句**查档案还是查代码，不自行归类。含 `SKILL.md` 的项目要审质量 → 转 skill-workshop。
+**对象分流（防抢）**：`vibe-check` 看**档案健不健康**，`vibe-find` 看**档案里记了什么**，`vibe-audit` 看**代码**，`vibe-req` 把**口语需求归类成 EARS 条目**——追问是 `grilling` 的活，编译任务归 `qiao`。用户只说「检查一下这个项目」时**问一句**查档案还是查代码，不自行归类。含 `SKILL.md` 的项目要审质量 → 转 skill-workshop。
 
 ### @步骤2: 强规则摘要
 
 - 🔴 **自审闸 · 唯一的前置停顿**：识别触发后先输出一次自审，再动手——① 本轮将写的产物清单；② 每项依据（哪条事实触发它）；③ 是否触及高风险（覆盖既有文件 / 删除源文件 / CLAUDE 迁移 / 写白名单外路径）；④ 显式跳过的产物与原因码。**无高风险 → 连续执行到完，中途不再停**；有高风险 → 只针对那一件事停一次。🛑 本技能的「停」= 只输出文字、不碰任何文件。
 - **分片先于写入**：任一过程产物超阈值（阈值见 `references/workflow-protocol.md` P10，路径按项目 `AGENTS.md` 约定，`docs/agents/` 或 `docs/.ai/` 都适用），**先归档再写新条目**；归档只追加、总条目守恒、编号取「活跃+归档」最大值。终止回复必须报「归档 N 条 / 活跃剩 M 条」——只写不归档等于没做。
+- **索引是生成物**：归档索引（`docs/agents/archive/index.jsonl` + `INDEX.md`）由 `scripts/vibe_find.py --build` 生成，**禁止手改**；状态补录只写 `archive/status.jsonl`，**不改写历史正文**，**不按日期新旧自动判取代**（口径见 P10）。
 - **任务分级决定自审长度与停顿**（三档见 `references/workflow-protocol.md` P11）：**T1** 单产物只读或纯追加 → 自审 ≤2 行、0 停顿；**T2** 2–3 产物串行或 1 次委托 → ≤4 行、0 停顿；**T3** 触高风险 / 跨契约 / ≥4 产物 / 需并行 → ≤6 行、高风险那一步停 1 次、**每阶段必须落一个可复核产物**。判定只认四项输入（产物数 / 是否触高风险 / 是否需外部技能 / 是否跨会话），分级判错时允许用户一句话改档。
 - 🛑 **STOP · 目标类型前置判定（`vibe-audit` / `vibe-check`）**：执行前先判目标。`vibe-audit` 命中「含 `SKILL.md` 且 frontmatter 有 `name`」→ 停止自审，只输出转交说明（目标路径 / 已观测 frontmatter 字段 / 是否含 `scripts/` / 判定依据一句话）并指向 skill-workshop。`vibe-check` 只查档案，目标含 `SKILL.md` 且要审质量 → 同样转交。无法判定 → 停下问用户，不猜、不自审。
 - **写入前声明并入自审**：操作类型 / 目标路径 / 是否覆盖 / 风险等级一次说完，不逐文件重复声明。**只有高风险四类**（覆盖既有文件、删除源文件、`CLAUDE.md` 迁移、跨白名单写入）必须拿到用户点头，其余动作不按触发词逐个确认；「同步并交接」这类组合意图在自审里列全，通过后串行执行。
@@ -63,7 +65,7 @@ Core Task：
 - **产物必须脱敏（单一真源）**：密钥、token、凭据、连接串、个人隐私一律不写入任何产物；发现即替换为占位符，无法安全脱敏则拒绝写入并说明原因。命令输出的截断与脱敏细则见 `references/command-policy.md`，各工作流只引用本条，不复述。
 - **不重复已有产物**：规格、计划、决策、提交、diff 已有的内容，用路径引用。
 - **契约区与事实区**：`AGENTS.md` 的契约区（Permissions / Conventions / References / 章节结构）只由 `vibe-init` 写，任何改动都必须在 `docs/agents/agents-changelog.md` 留一行；事实区（Toolchain / Commands 表数据）可由 `vibe-sync` 回填，属填事实不必留痕。
-- 🔴 **CHECKPOINT · AGENTS.md 唯一源**：`AGENTS.md` 是唯一项目级协作契约源。`vibe-init` 按五状态机（A–E，见 `references/init-agents-md.md`）执行，任何路径都**不创建、不维护、不镜像 `CLAUDE.md`**；旧 `CLAUDE.md` 走受控迁移并入 `AGENTS.md`，安全闸全过后才删除源文件，迁移失败则保留源并如实报告。
+- 🔴 **CHECKPOINT · AGENTS.md 唯一源**：`AGENTS.md` 是唯一项目级协作契约源。`vibe-init` 按五状态机（A–E，见 `references/init-agents-md.md`）执行，任何路径都**不创建、不维护、不镜像 `CLAUDE.md`**（迁移完成后不得靠新建空 `CLAUDE.md` 或指针文件解决兼容问题）；旧 `CLAUDE.md` 走受控迁移并入 `AGENTS.md`，安全闸全过后才删除源文件，迁移失败则保留源并如实报告。
 - **记录与提炼分开**：`vibe-sync` 记录流水事实（进度 / 决策 / 调试）并可选追加 `CHANGELOG.md` 用户可见变更，`vibe-distill` 提炼可复用规则（`docs/agents/experience/`），互不代做。
 - **契约只收约束**：`AGENTS.md` 是每会话自动注入的 system prompt，只留「不这样就会做错」的规则。变更日志、人读说明、决策叙事、日期化裁决出处、执行流水一律不写进去，按 `references/agents-md-generator.md` §6b 迁往各自归宿；有效规则写错位置的走 `relocate`（原文进新落点、原处留指针、留痕），不走 `drop`。增量维护时必扫存量杂音，扫完必须让产物自带反杂音义务行，否则下一轮重新积灰。
 - **仓库文档只委托不自写**：`README.md` 生成或优化 → `shuxu`；`CHANGELOG.md` 的建立、结构变更与版本归档 → `changelog-manager`；`.gitignore` 新增或修正 → `git-manager`。三者缺失时由 `vibe-init` 检测、委托并验收，未完成标「待补」，不得代写。
@@ -76,12 +78,10 @@ Core Task：
 | 产物 | 写 | 跳过（原因码） |
 |---|---|---|
 | `project-progress.md` | 有可核实的改动 | `no-change`（纯问答、未动文件） |
-| `decision-log.md` | 出现口径变更、取舍、被否方案 | `no-decision` |
-| `debug-log.md` | 定位到根因 | `no-root-cause`（只有现象） |
+| `decision-log.md` / `debug-log.md` | 出现口径变更、取舍、被否方案；定位到根因 | `no-decision` / `no-root-cause`（只有现象） |
 | `experience/` | 同一做法有**第二条事实源**支撑 | `single-occurrence` / `covered-by:<条目>` |
 | `docs/handoff/` | 换窗口、换 agent、上下文将满 | `same-session`（同一会话继续） |
-| `README.md` | 入口 / 命令 / 能力边界发生结构性变化 | `no-surface-change`（**默认跳过**） |
-| `CHANGELOG.md` | 发版时由 `changelog-manager` 归档 | `release-only`（**收尾流程一律不写**） |
+| `README.md` / `CHANGELOG.md` | 入口 / 命令 / 能力边界发生结构性变化；发版时由 `changelog-manager` 归档 | `no-surface-change`（**默认跳过**） / `release-only`（**收尾流程一律不写**） |
 | `archive/` | 任一产物超 `workflow-protocol.md` P10 阈值 | `no-threshold-hit`（未超阈值） |
 
 **依据优先级**：项目 `AGENTS.md` 的收尾义务 > 本表 > 各 references 的默认动作。项目契约要求写而本表判跳过的，按项目契约写。
@@ -95,6 +95,7 @@ Core Task：
 | 契约变更记录 / 初始化报告 | `docs/agents/agents-changelog.md` · `init-report.md` | `vibe-init` 独占 |
 | 项目概览（可选） | `docs/agents/project-overview.md` | `vibe-init`；建则须含分层 / 依赖方向 / 禁跨层 / 例外四段 |
 | 超阈值产物归档落点 | `docs/agents/archive/` | `vibe-sync` 首次归档时建；`handoff` / `audit` 各自目录另有 `archive/` |
+| 归档索引（生成物，勿手改） | `docs/agents/archive/index.jsonl`（机读）· `INDEX.md`（人读） | `vibe-sync` 归档后跑 `scripts/vibe_find.py --build` 生成；`vibe-check` 与 `vibe-find` 只读 |
 | 可复用经验库，按领域分目录 | `docs/agents/experience/` | `vibe-init` 建空目录；内容与两份台账（`changelog.md` / `.distill-index.json`）由 `vibe-distill` 写 |
 | 会话交接 / 审计报告 | `docs/handoff/handoff-YYYY-MM-DD[-slug].md` · `docs/agents/audit/audit-YYYY-MM-DD[-slug].md` | `vibe-handoff` · `vibe-audit`（目录缺失时首次执行建，含 `.gitkeep`） |
 | 发布记录（不落独立文件） | `docs/agents/project-progress.md` 的一条 | `vibe-sync` 写；契约见 `references/release-checklist.md` |
@@ -114,7 +115,7 @@ Core Task：
 - 要生成交接文档 → `references/handoff-context.md`
 - 要蒸馏可复用经验 → `references/distill-experience.md`
 - 要审查开发类项目（全项目 / 变更集 / 只看安全） → `references/audit-project.md` + `references/audit-checklist.md`
-- 要发版前检查、定版本依据、记发布与回滚点 → `references/release-checklist.md`；只读档案体检 → `references/check-artifacts.md`；口语需求归类成 EARS 条目 → `references/ears-clarify.md`
+- 要发版前检查、定版本依据、记发布与回滚点 → `references/release-checklist.md`；只读档案体检 → `references/check-artifacts.md`；只读检索档案条目 → `references/find-archive.md`；口语需求归类成 EARS 条目 → `references/ears-clarify.md`
 - 改过 description 要回归触发 → `references/trigger-test-set.md`
 
 ## 本文件写入闸
@@ -129,8 +130,7 @@ Core Task：
 | `vibe-init` 遇到已有文档 | 普通路径只补缺失项，已存在的文件一字不动；受控迁移（状态 C / D）按迁移契约执行 | 内容冲突且无法判定 → 停下请用户裁决 |
 | CLAUDE 迁移与唯一源校验的五种失败 | 见 `references/init-agents-md.md` 的「失败处理」节 | 同上 |
 | 同日已有同名交接文档 | 加语义后缀（`handoff-YYYY-MM-DD-<slug>.md`） | 后缀仍冲突 → 加两位序号（`-02`），不回头打扰用户 |
-| `vibe-audit` 的四类失败（Skill 项目 / 类型不明 / 证据读不到 / 报告撞名） | 见 `references/audit-project.md` 的「失败处理」节 | 同上 |
-| `vibe-check` / `vibe-release` 的失败（档案不可读 / 未初始化 / 前置不通过 / tag 冲突） | 分别见 `references/check-artifacts.md` 与 `references/release-checklist.md` 的「失败处理」节 | 同上 |
+| `vibe-audit` / `vibe-check` / `vibe-release` / `vibe-find` 的失败（类型不明 / 证据读不到 / 档案不可读 / 前置不通过 / tag 冲突） | 分别见各 references 的「失败处理」节 | 同上 |
 | 本次会话无可交接内容 | 明说「没有可交接的实质进展」，不生成空文档 | 用户坚持 → 只写有对话依据的条目，宁缺勿造 |
 | 关键事实采集不到（项目定位、命令、权限边界） | 停下问用户，不猜、不编造 | 用户未答 → 写占位并在终止回复列为待确认项 |
 | 白名单命令失败（`git init` / `codegraph init`） | 记「失败 + 原因」，继续后续步骤 | 仍失败 → 不自动重试，在报告建议里提示手动执行 |
@@ -147,10 +147,9 @@ Core Task：
 
 - `AGENTS.md` 是**规则契约**，不承载进度与待办（进度写 `docs/agents/project-progress.md`）；它是每会话自动注入的 system prompt，进来的每行都花上下文——「看着有用但删了也不会让 AI 做错」的段落就是杂音，判据是 §6b 的 N1–N6。
 - `docs/agents/` 的**进度 / 决策 / 调试**三份只追加；决策冲突时把旧条目改标 `superseded`，不删除历史条目。它是**过程档案区**不是人类文档区，人类项目文档（README、设计稿）不放这里。
-- `CLAUDE.md` 迁移完成后不得继续作为项目级协作契约存在，也不得靠新建空 `CLAUDE.md` / 指针文件解决兼容问题。
-- 交接文档写给**另一个 agent**：能从 `git log`、diff、规格文档里读到的，写路径，不复述。过程文档的 frontmatter `updated` 必须随每次修改同步改当日；漏改等于让 `updated` 说谎。
-- `vibe-init` 对半程项目**只补齐缺失文档**，绝不重写已有文件（受控迁移是唯一例外，且必须可追溯）；不新增 `AGENTS.md` 章节，文档义务写进固定的 `Permissions` 与 `Conventions`。
 - `docs/agents/experience/` 是**可移植产物**，不是项目过程档案：**正文可改写**（错的规则留着会持续误导），历史靠 `changelog.md` 保追溯；`docs/agents/` 其余三份则严格**只追加**。经验条目**五要素缺一不可**（主张 / 适用 / Why / How / 反例），写不出反例说明还没想清楚；主题名用领域名（`ui` / `frontend` / `motion` / …），不另造词——外送汇总时它就是分域依据。
+- 交接文档写给**另一个 agent**：能从 `git log`、diff、规格文档里读到的，写路径，不复述。过程文档的 frontmatter `updated` 必须随每次修改同步改当日；漏改等于让 `updated` 说谎。归档后想找回旧条目走 `vibe-find`，别靠翻文件。
+- `vibe-init` 对半程项目**只补齐缺失文档**，绝不重写已有文件（受控迁移是唯一例外，且必须可追溯）；不新增 `AGENTS.md` 章节，文档义务写进固定的 `Permissions` 与 `Conventions`。
 
 ## 反例黑名单（已知会犯错的写法）
 
@@ -181,5 +180,6 @@ Core Task：
 | `vibe-distill` | 条目五要素齐全且各有事实源；编号在主题内递增；`changelog.md` 与 `.distill-index.json` **同轮各写一条**且区间一致；跳过项有原因码；冲突已标出而非自行取舍 |
 | `vibe-audit` | 每条结论带 `路径:行` 或明写「证据不足」；报告落入 `docs/agents/audit/` 且 `updated` 为当日；未改动被审项目任何文件；Skill 项目已转交而非自审；变更集模式写明基线与未覆盖项；`mode=security` 首行写「静态检查，非安全认证」 |
 | `vibe-check` | 逐项给出通过 / 问题 / 证据不足三态；每条问题带 `路径:行` 与修复入口（该跑哪个触发词）；**写入文件数 = 0**；不产待办 |
+| `vibe-find` | 命中条目逐条给 ID + 日期 + 状态 + `anchor`；未命中明说未命中并给改写建议；`needs-review` 条目明说「尚未裁决现行与否」；**写入文件数 = 0** |
 | `vibe-release` | 六步闸按需分段执行；前置不通过即停且逐条给证据；版本依据可追溯到 `[Unreleased]` 分类；回滚点四项齐全；**0 次写 CHANGELOG、0 次 commit、0 次 tag** |
 | `vibe-req` | 每条需求前缀 `U`/`E`/`S`/`O`/`U*` 且句式完整；每条过三问（触发可见 / 响应具体 / 能判定通过）；空类不写；**不追问超过 3 问**（转 grilling）、**不产出开发任务**（那是 qiao）、**不落盘**（除非用户给路径） |

@@ -40,9 +40,9 @@ known-limits: 只读，不写任何文件；不产待办；不代跑修复；不
 | C3 | `References` 指针形态 | 每条为 `- <何时读> → 见 <path>：<用途>`；出现裸 `见 path` 或无触发条件即报 | `vibe-init` 改写指针 |
 | C4 | `References` / `Permissions` 里的路径真实存在 | 逐条核文件是否存在；不存在即报（这是最硬的一类，指针断链） | `vibe-init` 修正或删项 |
 | C5 | 各产物 frontmatter `updated` | 与文件内容的最新日期一致；明显滞后（如内容有 2026-11 的条目而 `updated` 是 2026-09）即报 | `vibe-sync` 改 `updated` |
-| C6 | 编号连续性 | `DEC-NNN` / `BUG-NNN` 在「活跃 + archive/」全域无跳号、无重号 | 跳号 → `vibe-sync` 补条目或说明；重号 → 先修编号 |
+| C6 | 编号连续性 | `DEC-NNN` / `BUG-NNN` 在「活跃 + archive/」全域无跳号、无重号。**已知重号豁免**：历史正文里已存在的重号（如两条 `DEC-022`）按「不改写历史正文」处理，索引层以「`id` + 标题」双键消歧即视为合规，**不报问题**；只有**新增**重号才报 | 跳号 → `vibe-sync` 补条目或说明；新增重号 → `vibe-sync` 修编号 |
 | C7 | 蒸馏双台账一致 | `experience/changelog.md` 与 `.distill-index.json` 的区间集合一致 | `vibe-distill` 修台账（先修台账再蒸） |
-| C8 | 产物是否超阈值 / 分片有无索引 | 按 `workflow-protocol.md` P10 的 8 项阈值逐个核；超限即报；已分片的文件核 `archive/INDEX.md` 是否存在且区间可回查 | 超限 → 说「分片」并指明产物（`vibe-sync` 无需新进展也能分片）；索引缺失 → 说「补 INDEX」 |
+| C8 | 产物是否超阈值 / 索引能否回查 | **双判据**：① 按 `workflow-protocol.md` P10 的 8 项阈值逐个核（**行数与字节数都核**，只报行数等于漏判）；② 索引可回查——跑 `python <技能目录>/scripts/vibe_find.py --check --root <项目根>` 退出码为 0，且至少用一条真实 `DEC-NNN` 试查能拿到状态与 `anchor` | 超限 → 说「分片」并指明产物与实测字节数（`vibe-sync` 无需新进展也能分片）；索引漂移或查不到 → 说「重建索引」并指向 `vibe-find` |
 | C9 | 交接文档可取最新 | `docs/handoff/` 有文件时，按文件名日期能唯一定出最新一份；`archive/` 未混入候选 | `vibe-handoff` 规范命名 |
 | C10 | 过程文档的写者边界 | 不该被改的文件是否被改（如 `agents-changelog.md` 出现非契约变更记录） | 只报，交用户判断 |
 

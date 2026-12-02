@@ -6,12 +6,29 @@
 
 ## [Unreleased]
 
+## v1.13.0 (2026-12-02)
+
+### Added
+
+- Tenth trigger `vibe-find`: **read-only retrieval** over archived entries. Look up by ID, topic, status, area, or date range; every hit returns ID + date + status + a locating anchor. No rewriting, no status adjudication, no file writes.
+- `scripts/vibe_find.py`: generated index plus retrieval (`--build` / `--check` / search), zero third-party dependencies, with 25 unit tests (`scripts/tests/test_vibe_find.py`).
+- Archive index layer: `docs/agents/archive/index.jsonl` (machine-readable) and `INDEX.md` (human-readable), both script-generated; shard entries carry `coverage` (date range), `id_range` (ID range), `n_entries`, `bytes`.
+- Status layer `docs/agents/archive/status.jsonl`: manually recorded supersede relations, explicit evidence only.
+- Decision and bug templates gained a `状态` field (decisions also get `取代`), so new entries are inherently adjudicable.
+
 ### Fixed
 
 - Archive paths are no longer hard-coded to `docs/agents/`: the target project's `AGENTS.md` decides (`docs/agents/` or `docs/.ai/`); archives go under `archive/` in the same root.
 - Routing and hard rules now expose an explicit "archive / shard" entry: archive before writing past a threshold and report counts in the final reply — previously archiving was hidden inside the sync contract.
-- Sharding now requires an **index**: `archive/INDEX.md` records ID ranges / date ranges and counts; active files carry a back-pointer. DEC/BUG entries are retrievable by range; sharding without an index is incomplete.
+- Sharding now requires an **index**: `archive/INDEX.md` records ID ranges / date ranges and counts; active files carry a back-pointer. DEC/BUG entries are retrievable by range; sharding without an index is incomplete. The index is now **script-generated** and must not be hand-edited (hand edits are reported as drift by `--check`).
 - Sharding handles legacy files: `vibe-check` C8 offers a "shard" fix, and `vibe-sync` can shard without a new write — fixing "new feature only handles new writes, old files never get processed".
+- P10 thresholds gained a **byte constraint** (≤200KB per archive file): previously only line counts were checked, so `progress-2026-10.md` at 281KB still passed.
+- C6 gained a "known duplicate exemption": historical duplicate IDs (e.g. two `DEC-022`) are compliant when disambiguated by "ID + title" — **history is not rewritten** and no false problem is reported.
+- C8 widened to two criteria: over-threshold **and** index retrievable.
+
+### Changed
+
+- Supersede relations live **only in the index layer**; history is not rewritten. Supersession is **never inferred from recency** — when only a sub-clause is voided the status stays `needs-review` with the scope noted, so still-valid parts are not misflagged.
 
 ## v1.12.0 (2026-11-27)
 

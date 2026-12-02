@@ -37,6 +37,15 @@ known-limits: 白名单是文档自律，无运行时拦截；不覆盖各 IDE �
 | `codegraph status` | 补充索引信息，不作判定依据 | 只读 | `vibe-init` |
 | `git init` | 本项目非仓库时初始化 | 写 | `vibe-init` |
 | `codegraph init` | 已装且本项目无索引时建索引 | 写 | `vibe-init` |
+| `python <技能目录>/scripts/vibe_find.py --build --root <项目根>` | 重建归档索引（`archive/index.jsonl` + `archive/INDEX.md`） | 写 | `vibe-sync` |
+| `python <技能目录>/scripts/vibe_find.py --check --root <项目根>` | 校验索引与记录层是否漂移 | 只读 | `vibe-check`、`vibe-find` |
+| `python <技能目录>/scripts/vibe_find.py <检索词> --root <项目根>`（含 `--area` / `--status` / `--kind` / `--since` / `--until` / `--needs-review` / `--json`） | 按 ID、主题、状态、领域、时间区间回查档案条目 | 只读 | `vibe-check`、`vibe-find` |
+
+索引脚本的三条纪律：
+
+1. **只在技能目录内执行**（`scripts/vibe_find.py`），用 `--root <项目根>` 指向目标项目；**不把脚本复制进目标项目**。
+2. **`--build` 只归 `vibe-sync`**（写入职责）；`vibe-check` / `vibe-find` 只跑 `--check` 与检索，索引漂移时**报缺口 + 给重建入口，不代跑 `--build`**。
+3. `--build` 后必须再跑一次 `--check` 确认无漂移，两步都过才算归档完成。
 
 ### diff 取证的边界（必须遵守）
 

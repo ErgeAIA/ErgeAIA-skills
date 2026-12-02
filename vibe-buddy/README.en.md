@@ -20,7 +20,7 @@ vibe-buddy turns those answers into files:
 
 It manages **one project's** collaboration state, not the agent's own memory: every artifact lands inside the project; runtime memory directories and cross-project knowledge bases are never touched.
 
-## Nine triggers
+## Ten triggers
 
 | Trigger | Say it like this | What it does |
 |---|---|---|
@@ -32,6 +32,7 @@ It manages **one project's** collaboration state, not the agent's own memory: ev
 | `vibe-check` | Check up the archive / are docs stale / is numbering broken | **Read-only** checkup: `AGENTS.md` structure and size, broken `References`, stale `updated`, numbering gaps, dual-ledger mismatch, oversized artifacts; every issue comes with evidence and a fix entry point; **writes no files**. |
 | `vibe-release` | Check before release / record this release | Release governance contract: six gates (preflight → version decision → archive → commit and tag → rollback point → release record), any single gate can run alone; **no commit / tag / push, no CHANGELOG writes**. |
 | `vibe-req` | Clarify a requirement / write it as requirements / EARS | Uses **four elevation questions** to deepen a casual request, then EARS' five sentence patterns (U/E/S/O/U*) to produce testable items; **no relentless questioning, no dev task, no file writes**. |
+| `vibe-find` | Search the archive / find a decision / is that decision still valid / why did we decide that | **Read-only** retrieval over a generated index of the process archive: look up archived entries by ID, topic, status, area, or date range and get back ID + date + status + a locating anchor; **no rewriting, no status adjudication, no file writes**. |
 | `vibe-wrap` | Wrap up the session | After one self-review, runs in sequence: `vibe-sync` → `vibe-distill` only with a second fact source → `vibe-handoff` only when switching sessions; skipped artifacts carry reason codes; no per-item prompting. |
 
 ## How to use it
@@ -108,7 +109,7 @@ Reason: `AGENTS.md` is injected into the runtime every session — **the only la
 | `AGENTS.md` is the single contract source | It is auto-injected every session, the only layer that works when no skill is invoked. Extra contract sources drift. |
 | Audit is read-only; Skill projects are handed off | The audit rubric (quality / architecture / stack) does not apply to Skills; skill-workshop owns that. |
 | Triggers over slash commands | All 47 skills in this vault use trigger words; adding a command layer would create a second dispatch and debugging path. |
-| Nine triggers | Early nine collapsed to four ("save progress" / "compaction" shared a destination, "record pitfall" was a sync subcase, "knowledge integration" was low-value, "take over" was not a trigger). v1.1.0 added `vibe-audit`, v1.11.0 added `vibe-check` and `vibe-release`, v1.12.0 added `vibe-req`. |
+| Ten triggers | Early nine collapsed to four ("save progress" / "compaction" shared a destination, "record pitfall" was a sync subcase, "knowledge integration" was low-value, "take over" was not a trigger). v1.1.0 added `vibe-audit`, v1.11.0 added `vibe-check` and `vibe-release`, v1.12.0 added `vibe-req`, v1.13.0 added `vibe-find` (read-only retrieval, split from `vibe-check`'s health checkup). |
 
 ## Boundaries with adjacent skills
 
@@ -142,6 +143,9 @@ vibe-buddy/
 │   └── experience/                       # Experience templates, copied verbatim on first distill
 │       ├── README.md
 │       └── changelog.md
+├── scripts/
+│   ├── vibe_find.py                      # Archive index generation + retrieval (--build / --check / search)
+│   └── tests/test_vibe_find.py           # Unit tests for the index script
 └── references/
     ├── workflow-protocol.md              # Shared workflow protocol
     ├── init-agents-md.md                 # Init execution contract
@@ -155,10 +159,11 @@ vibe-buddy/
     ├── audit-checklist.md                # Audit checklist: 10 code smells + 12 security checks
     ├── release-checklist.md              # Release governance contract
     ├── check-artifacts.md                # Read-only archive checkup (10 items)
+    ├── find-archive.md                   # vibe-find: read-only retrieval over archive entries
     ├── ears-clarify.md                   # vibe-req: four elevation questions + EARS patterns
     └── trigger-test-set.md               # Trigger regression set
 ```
 
 ## Version
 
-Current version: **v1.12.0** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).
+Current version: **v1.13.0** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).
