@@ -104,6 +104,20 @@ def _read_lines(path: Path) -> list[str]:
         raise VibeFindError(f"读不到 {path}（{exc.strerror or exc}）") from exc
 
 
+def _norm_bytes(path: Path) -> int:
+    """按 LF 规范化后的字节数——与检出方式无关。
+
+    同一份内容在不同工作区可能被检出成 LF 或 CRLF（git 的 autocrlf），
+    原始字节数随之变化。若把磁盘原始字节写进索引，同一提交在两个工作区
+    就会互判漂移。索引里的体积口径统一取「规范化后大小」。
+    """
+    try:
+        data = path.read_bytes()
+    except OSError as exc:
+        raise VibeFindError(f"读不到 {path}（{exc.strerror or exc}）") from exc
+    return len(data.replace(b"\r\n", b"\n"))
+
+
 def _first_sentence(text: str, limit: int = 120) -> str:
     text = text.strip()
     for sep in ("。", "；", "！", "?", "？"):
@@ -476,7 +490,7 @@ def collect(root: Path) -> tuple[list[dict], list[dict]]:
                 "coverage": f"{dates[0]}..{dates[-1]}" if dates else "",
                 "id_range": f"{ids[0]}..{ids[-1]}" if ids else "",
                 "n_entries": len(chunk),
-                "bytes": path.stat().st_size,
+                "bytes": _norm_bytes(path),
             }
         )
 

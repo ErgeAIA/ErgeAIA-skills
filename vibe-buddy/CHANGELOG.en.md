@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Shard sizes in the index were recorded as raw on-disk bytes. The same content checked out as LF or CRLF (git `autocrlf`) therefore had different byte counts, and the same commit reported "index drift" in one worktree but not the other. Sizes are now measured **after LF normalization**, making them reproducible across checkouts; a regression test locks the behavior in.
+
 ## v1.13.1 (2026-12-02)
 
 ### Fixed

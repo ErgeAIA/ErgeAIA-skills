@@ -241,6 +241,27 @@ class BuildIndexTest(unittest.TestCase):
         self.assertIn("字节闸", result.stdout + result.stderr)
         self.assertIn("progress-2026-10.md", result.stdout + result.stderr)
 
+    def test_bytes_are_line_ending_independent(self) -> None:
+        """索引里的体积口径必须与检出方式无关：CRLF 工作区不能被判漂移。"""
+        target = self.root / "docs/agents/archive/progress-2026-10.md"
+        lf_text = (
+            "---\ntype: project-progress-archive\n---\n\n# Archive\n\n"
+            "- **最后更新**：2026-10-01 条目\n  - 说明：占位\n"
+        )
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(lf_text, encoding="utf-8", newline="")
+        run(["--build"], self.root)
+        lf_index = (self.root / "docs/agents/archive/index.jsonl").read_text(encoding="utf-8")
+        # 换成 CRLF 检出形态重建，索引必须逐字节一致
+        target.write_bytes(lf_text.encode("utf-8").replace(b"\n", b"\r\n"))
+        self.assertGreater(target.stat().st_size, len(lf_text.encode("utf-8")))
+        result = run(["--build"], self.root)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        crlf_index = (self.root / "docs/agents/archive/index.jsonl").read_text(encoding="utf-8")
+        self.assertEqual(lf_index, crlf_index)
+        check = run(["--check"], self.root)
+        self.assertEqual(check.returncode, 0, check.stdout + check.stderr)
+
 
 class OverrideTest(unittest.TestCase):
     def setUp(self) -> None:
