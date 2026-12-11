@@ -17,6 +17,7 @@
 命令：
   vibe_find.py --build                 重建索引（幂等，可重复执行）
   vibe_find.py --check                 校验索引与记录层是否漂移；漂移退 1
+  vibe_find.py --map                   只读输出当前状态与分片地图；缺索引/漂移退 1
   vibe_find.py DEC-070                 按 ID / 主题检索
   vibe_find.py --area tuhua --status superseded
   vibe_find.py --kind decision "品牌主题"
@@ -95,6 +96,8 @@ BODY_CHARS = 4000
 # P10 字节闸：单份归档文件上限 200KB（204800 bytes）。只看行数会漏判——
 # 2026-10 的 progress 归档条目数正常，体积却达 281KB。
 ARCHIVE_MAX_BYTES = 200 * 1024
+MAP_MAX_CHARS = 12000
+MAP_STATUS_CHARS = 6000
 
 
 class VibeFindError(Exception):
@@ -813,6 +816,98 @@ def check(root: Path) -> int:
     return 0
 
 
+def _index_drift(root: Path, entries: list[dict], shards: list[dict]) -> list[str]:
+    archive = docs_root(root) / "archive"
+    problems: list[str] = []
+    for name, expected in (
+        ("index.jsonl", render_jsonl(entries, shards)),
+        ("INDEX.md", render_index_md(entries, shards)),
+    ):
+        path = archive / name
+        if not path.is_file():
+            problems.append(f"缺 archive/{name}")
+        elif path.read_text(encoding="utf-8") != expected:
+            problems.append(f"archive/{name} 与记录层漂移")
+    return problems
+
+
+def _current_status(root: Path) -> dict | None:
+    path = docs_root(root) / "project-progress.md"
+    if not path.is_file():
+        return None
+    lines = _read_lines(path)
+    head = next((i for i, line in enumerate(lines) if re.match(r"^##\s+当前状态\s*$", line)), None)
+    if head is None:
+        return None
+    end = next((i for i in range(head + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    text = "\n".join(lines[head:end]).strip()
+    truncated = len(text) > MAP_STATUS_CHARS
+    return {
+        "file": path.relative_to(root).as_posix(),
+        "line": head + 1,
+        "end_line": end,
+        "text": text[:MAP_STATUS_CHARS].rstrip() + ("\n…[当前状态已截断，读 Full 锚点]" if truncated else ""),
+        "truncated": truncated,
+    }
+
+
+def document_map(root: Path, limit: int, as_json: bool) -> int:
+    if limit < 1:
+        print("--limit 必须大于 0", file=sys.stderr)
+        return 2
+    entries, shards = collect(root)
+    problems = apply_overrides(entries, load_overrides(root)) + validate(entries, shards)
+    drift = _index_drift(root, entries, shards)
+    status = _current_status(root)
+    attention = sorted(
+        (e for e in entries if e["status"] in ("open", "needs-review")),
+        key=lambda e: (e["date"] or "", e["line"]),
+        reverse=True,
+    )
+    payload = {
+        "current_status": status,
+        "shards": shards[:limit],
+        "shard_total": len(shards),
+        "attention": [entry_record(e) for e in attention[:limit]],
+        "attention_total": len(attention),
+        "index": {
+            "status": "stale" if drift else "ok",
+            "path": (docs_root(root) / "archive" / "index.jsonl").relative_to(root).as_posix(),
+            "problems": problems + drift,
+        },
+        "lookup": "python <技能目录>/scripts/vibe_find.py <关键词> --root <项目根>",
+    }
+    if as_json:
+        text = json.dumps(payload, ensure_ascii=False, indent=1)
+    else:
+        out = ["# 文档地图（只读；记录层与 AGENTS.md 仍是唯一事实源）", ""]
+        if status:
+            out += [status["text"], "", f"Full: {status['file']}#L{status['line']}", ""]
+        else:
+            out += ["当前状态：未找到 project-progress.md 的「## 当前状态」章节。", ""]
+        out += [f"分片：{len(shards)} 份（显示 {min(limit, len(shards))} 份）"]
+        for shard in shards[:limit]:
+            out.append(
+                f"- {shard['file']} | {shard['coverage'] or '无日期范围'} | "
+                f"{shard['id_range'] or '无编号范围'} | {shard['n_entries']} 条 | {shard['bytes']} bytes"
+            )
+        out += ["", f"需关注：{len(attention)} 条（open / needs-review，显示 {min(limit, len(attention))} 条）"]
+        for entry in attention[:limit]:
+            out.append(f"- {entry['id']} [{entry['status']}] {entry['title']} | {entry['file']}#L{entry['line']}")
+        out += ["", f"索引：{payload['index']['status']}"]
+        out.extend(f"- {problem}" for problem in payload["index"]["problems"])
+        out += ["", f"Lookup: {payload['lookup']}"]
+        text = "\n".join(out)
+    if len(text) > MAP_MAX_CHARS:
+        print(f"地图超过 {MAP_MAX_CHARS} 字符；请减小 --limit", file=sys.stderr)
+        return 2
+    print(text)
+    if problems or drift:
+        print("索引缺失或漂移；本次未写文件。由 vibe-sync 执行 --build 修复。", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _body_of(entry: dict, root: Path, cache: dict[str, list[str]]) -> str:
     if entry["file"] not in cache:
         cache[entry["file"]] = _read_lines(root / entry["file"])
@@ -1081,6 +1176,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--root", help="项目根目录（默认从当前目录向上找 docs/agents/ 或 docs/.ai/）")
     parser.add_argument("--build", action="store_true", help="重建 index.jsonl 与 INDEX.md")
     parser.add_argument("--check", action="store_true", help="校验索引是否漂移；漂移退 1")
+    parser.add_argument("--map", action="store_true", help="只读输出当前状态、分片与关注项；缺索引/漂移退 1")
     parser.add_argument("--kind", choices=ENTRY_KINDS + ("shard",), help="按条目类型过滤（含分片层 shard）")
     parser.add_argument("--area", help="按技能 / 领域过滤")
     parser.add_argument("--status", help="按状态过滤：active / superseded / fixed / open / logged / needs-review")
@@ -1103,13 +1199,29 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         root = detect_root(args.root)
-        if args.build and args.check:
-            print("--build 与 --check 不能同时用", file=sys.stderr)
+        if sum(bool(mode) for mode in (args.build, args.check, args.map)) > 1:
+            print("--build、--check 与 --map 互斥", file=sys.stderr)
             return 2
         if args.build:
             return build(root)
         if args.check:
             return check(root)
+        if args.map:
+            if args.query or any(
+                (
+                    args.kind,
+                    args.area,
+                    args.status,
+                    args.superseded,
+                    args.supersedes,
+                    args.needs_review,
+                    args.since,
+                    args.until,
+                )
+            ):
+                print("--map 不接受检索词或检索过滤条件", file=sys.stderr)
+                return 2
+            return document_map(root, args.limit, args.json)
         if not args.query and not any(
             (
                 args.kind,

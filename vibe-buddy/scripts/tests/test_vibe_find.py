@@ -94,6 +94,13 @@ updated: 2026-11-20
 
 # Project Progress
 
+## 当前状态
+
+- **阶段**：只读地图基线。
+- **下一步**：按需回查历史。
+
+## 近期更新
+
 - **最后更新**：2026-11-19 **索引脚本落地**
   - **范围**：新增 `vibe_find.py`。
   - **结论**：分片归档必须带索引。
@@ -470,6 +477,88 @@ class CliContractTest(unittest.TestCase):
     def test_missing_index_check_exits_one(self) -> None:
         result = run(["--check"], self.root)
         self.assertEqual(result.returncode, 1)
+
+
+class DocumentMapTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = make_project(Path(self._tmp.name))
+        self.addCleanup(self._tmp.cleanup)
+
+    def snapshot(self) -> dict[str, str]:
+        return {
+            str(path.relative_to(self.root)): sha(path)
+            for path in self.root.rglob("*")
+            if path.is_file()
+        }
+
+    def test_map_reuses_shards_current_status_and_attention(self) -> None:
+        self.assertEqual(run(["--build"], self.root).returncode, 0)
+        result = run(["--map", "--json", "--limit", "2"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        payload = json.loads(result.stdout)
+        self.assertIn("## 当前状态", payload["current_status"]["text"])
+        self.assertNotIn("索引脚本落地", payload["current_status"]["text"])
+        self.assertEqual(len(payload["shards"]), 2)
+        self.assertGreater(payload["shard_total"], 2)
+        self.assertIn("coverage", payload["shards"][0])
+        self.assertTrue(all(row["status"] in ("open", "needs-review") for row in payload["attention"]))
+        self.assertEqual(payload["index"]["status"], "ok")
+
+    def test_map_missing_index_reports_without_writing(self) -> None:
+        before = self.snapshot()
+        result = run(["--map"], self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("index.jsonl", result.stdout)
+        self.assertIn("未写文件", result.stderr)
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse((self.root / "docs/agents/archive/index.jsonl").exists())
+
+    def test_map_drift_reports_without_writing(self) -> None:
+        self.assertEqual(run(["--build"], self.root).returncode, 0)
+        write(self.root / "docs/agents/decision-log.md", DECISION_LOG + "\n## DEC-003: 漂移\n- **日期**：2026-12-01\n")
+        before = self.snapshot()
+        result = run(["--map", "--json"], self.root)
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout)["index"]["status"], "stale")
+        self.assertEqual(before, self.snapshot())
+
+    def test_map_output_is_bounded(self) -> None:
+        self.assertEqual(run(["--build"], self.root).returncode, 0)
+        write(
+            self.root / "docs/agents/decision-log.md",
+            DECISION_LOG + "\n## DEC-099: " + "超长决策" * 4000 + "\n- **日期**：2026-12-01\n- **状态**：待裁决\n",
+        )
+        self.assertEqual(run(["--build"], self.root).returncode, 0)
+        result = run(["--map"], self.root)
+        self.assertEqual(result.returncode, 2)
+        self.assertLessEqual(len(result.stdout), 12000)
+        self.assertIn("减小 --limit", result.stderr)
+
+    def test_map_truncates_long_current_status(self) -> None:
+        self.assertEqual(run(["--build"], self.root).returncode, 0)
+        progress = self.root / "docs/agents/project-progress.md"
+        text = progress.read_text(encoding="utf-8").replace("## 近期更新", "长状态" * 3000 + "\n\n## 近期更新")
+        progress.write_text(text, encoding="utf-8")
+        self.assertEqual(run(["--build"], self.root).returncode, 0)
+        result = run(["--map", "--json"], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertLessEqual(len(result.stdout), 12000)
+        self.assertTrue(json.loads(result.stdout)["current_status"]["truncated"])
+
+    def test_map_rejects_search_filters_and_other_modes(self) -> None:
+        for args in (["--map", "DEC-001"], ["--map", "--kind", "shard"], ["--map", "--build"]):
+            with self.subTest(args=args):
+                self.assertEqual(run(args, self.root).returncode, 2)
+
+    def test_map_uses_legacy_docs_root_in_index_path(self) -> None:
+        legacy = self.root / "legacy"
+        make_project(legacy)
+        (legacy / "docs/agents").rename(legacy / "docs/.ai")
+        self.assertEqual(run(["--build"], legacy).returncode, 0)
+        result = run(["--map", "--json"], legacy)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["index"]["path"], "docs/.ai/archive/index.jsonl")
 
 
 if __name__ == "__main__":
