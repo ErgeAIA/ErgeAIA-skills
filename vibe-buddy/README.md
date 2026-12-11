@@ -32,7 +32,7 @@ vibe-buddy 把这些答案固化成文件：
 | `vibe-check` | 体检 / 检查项目档案 / 文档过期了吗 / 编号断了吗 | **只读**体检档案：`AGENTS.md` 结构与体量、`References` 断链、`updated` 滞后、编号连续性、双台账一致、产物超阈值；每条给「问题 + 证据 + 修复入口」，**一个文件都不写** |
 | `vibe-release` | 发版前检查 / 这次发布记一下 | 发布治理**契约**：六步闸（前置检查 → 版本决策 → 归档 → 提交打 tag → 回滚点 → 发布记录），可按需只跑某一步；**不执行 commit / tag / push，不写 CHANGELOG** |
 | `vibe-req` | 需求澄清 / 写成需求 / EARS | 把口语需求用**升维四问**补到专业深度，再用 EARS 五类句式（U/E/S/O/U*）归类成可测试条目；**不追问、不产出开发任务、不落盘** |
-| `vibe-find` | 查档案 / 找决策 / 哪条决策还有效 / 之前为什么这么定 | **只读**检索过程档案的生成式索引：按 ID、主题、状态、领域、时间区间回查已归档条目，逐条给 ID + 日期 + 状态 + 定位锚点；**不改写正文、不代裁决状态、一个文件都不写** |
+| `vibe-find` | 查档案 / 找决策 / 哪条决策还有效 / 之前为什么这么定 | **只读**检索过程档案的生成式索引：`vibe_find.py --map` 输出有界文档地图（当前状态、分片、关注项与索引漂移），也可按 ID、主题、状态、领域、时间区间回查条目；逐条给 ID + 日期 + 状态 + 定位锚点；**不改写正文、不代裁决状态、一个文件都不写** |
 | `vibe-wrap` | 收尾 / 会话收尾 | 一次自审后按 triage 表**串行执行**：`vibe-sync` → 有第二条事实源时才 `vibe-distill` → 换会话时才 `vibe-handoff`；跳过的产物给原因码，中途不再逐项停顿 |
 
 ## 怎么用
@@ -170,7 +170,7 @@ vibe-buddy/
 │       ├── README.md
 │       └── changelog.md
 ├── scripts/
-│   ├── vibe_find.py                      # 归档索引生成与检索（--build / --check / 检索），零第三方依赖
+│   ├── vibe_find.py                      # 归档索引生成、文档地图与检索（--build / --check / --map / 检索）
 │   └── tests/test_vibe_find.py           # 索引脚本单元测试
 └── references/
     ├── workflow-protocol.md              # 公共协议：触发顺序 / 事实源 / 变更集 / 完成判据 / 原因码 / 归档阈值 / 分级
@@ -192,4 +192,4 @@ vibe-buddy/
 
 ## 版本
 
-当前版本：**v1.13.1**，详见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md)。
+当前版本：**v1.14.0**，详见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md)。

@@ -6,6 +6,8 @@
 
 ## [Unreleased]
 
+## v1.14.0 (2026-12-11)
+
 ### Added
 
 - `vibe_find.py --map` provides a bounded, read-only session document map from the existing shard index: current-status head, shard summaries, `open` / `needs-review` attention items, index drift, and lookup entry point. It adds no index and does not change archive thresholds, 200KB splitting, or active-file trimming.

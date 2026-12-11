@@ -32,7 +32,7 @@ It manages **one project's** collaboration state, not the agent's own memory: ev
 | `vibe-check` | Check up the archive / are docs stale / is numbering broken | **Read-only** checkup: `AGENTS.md` structure and size, broken `References`, stale `updated`, numbering gaps, dual-ledger mismatch, oversized artifacts; every issue comes with evidence and a fix entry point; **writes no files**. |
 | `vibe-release` | Check before release / record this release | Release governance contract: six gates (preflight → version decision → archive → commit and tag → rollback point → release record), any single gate can run alone; **no commit / tag / push, no CHANGELOG writes**. |
 | `vibe-req` | Clarify a requirement / write it as requirements / EARS | Uses **four elevation questions** to deepen a casual request, then EARS' five sentence patterns (U/E/S/O/U*) to produce testable items; **no relentless questioning, no dev task, no file writes**. |
-| `vibe-find` | Search the archive / find a decision / is that decision still valid / why did we decide that | **Read-only** retrieval over a generated index of the process archive: look up archived entries by ID, topic, status, area, or date range and get back ID + date + status + a locating anchor; **no rewriting, no status adjudication, no file writes**. |
+| `vibe-find` | Search the archive / find a decision / is that decision still valid / why did we decide that | **Read-only** retrieval over a generated index of the process archive: `vibe_find.py --map` returns a bounded document map (current status, shards, attention items, and index drift), while ID, topic, status, area, and date-range searches return ID + date + status + a locating anchor; **no rewriting, no status adjudication, no file writes**. |
 | `vibe-wrap` | Wrap up the session | After one self-review, runs in sequence: `vibe-sync` → `vibe-distill` only with a second fact source → `vibe-handoff` only when switching sessions; skipped artifacts carry reason codes; no per-item prompting. |
 
 ## How to use it
@@ -144,7 +144,7 @@ vibe-buddy/
 │       ├── README.md
 │       └── changelog.md
 ├── scripts/
-│   ├── vibe_find.py                      # Archive index generation + retrieval (--build / --check / search)
+│   ├── vibe_find.py                      # Archive index generation, document maps + retrieval
 │   └── tests/test_vibe_find.py           # Unit tests for the index script
 └── references/
     ├── workflow-protocol.md              # Shared workflow protocol
@@ -166,4 +166,4 @@ vibe-buddy/
 
 ## Version
 
-Current version: **v1.13.1** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).
+Current version: **v1.14.0** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).
