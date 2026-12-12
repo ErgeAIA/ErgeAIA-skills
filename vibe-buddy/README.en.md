@@ -166,4 +166,4 @@ vibe-buddy/
 
 ## Version
 
-Current version: **v1.14.0** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).
+Current version: **v1.14.1** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).

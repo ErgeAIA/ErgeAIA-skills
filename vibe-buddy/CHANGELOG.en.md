@@ -6,6 +6,17 @@
 
 ## [Unreleased]
 
+## v1.14.1 (2026-12-11)
+
+### Fixed
+
+- Resolved 11 cross-file contract drifts: added `vibe_find.py --map` / `--limit` and `vibe-release` read-only Git whitelist entries in `command-policy.md`; aligned read-only command wording in `release-checklist.md` and `audit-project.md`; unified superseded wording across `SKILL.md`, `init-agents-md.md`, and `sync-progress.md`; completed the five-state `relocate` format across `agents-changelog.md`, `init-report.md`, and `init-agents-md.md`; fixed step numbering in `distill-experience.md`, `sync-progress.md`, and `check-artifacts.md` plus a punctuation typo in `debug-log.md`.
+
+### Changed
+
+- Slimmed `SKILL.md` by removing summary tables already owned by `references/*.md`, reducing size from 187 lines / 27.2 KB to 107 lines / 11.68 KB with a dual gate (`≤120` lines and `≤12 KB`); all 10 trigger routes and core invariants remain intact.
+- Converged the target-project `AGENTS.md` template in `references/agents-md-generator.md` §5 (synced with `init-agents-md.md`): trimmed `Permissions` from 13 to 7 lines and merged `Conventions` from 10 to 5 rows, eliminating N6 duplication in favor of goal-oriented minimal invariants.
+
 ## v1.14.0 (2026-12-11)
 
 ### Added

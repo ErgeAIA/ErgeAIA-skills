@@ -6,6 +6,17 @@
 
 ## [Unreleased]
 
+## v1.14.1 (2026-12-11)
+
+### 修复
+
+- 修复 11 处跨文件契约漂移：`command-policy.md` 补齐 `vibe_find.py --map` / `--limit` 与 `vibe-release` 只读 Git 白名单；`release-checklist.md` / `audit-project.md` 对齐只读命令口径；`SKILL.md` / `init-agents-md.md` / `sync-progress.md` 统一「已被取代（索引层映射为 `superseded`）」口径；`agents-changelog.md` / `init-report.md` / `init-agents-md.md` 补全 `relocate` 五态；修正 `distill-experience.md` / `sync-progress.md` / `check-artifacts.md` 步骤编号与 `debug-log.md` 标点错误。
+
+### 变更
+
+- 精简 `SKILL.md`：移除已由 `references/*.md` 承接的冗余摘要表，体积由 `187` 行 / `27.2 KB` 压至 `107` 行 / `11.68 KB`，设立 `≤120` 行且 `≤12 KB` 双重门禁；所有 10 条触发路由与核心硬规则保持不变。
+- 收敛目标项目 `AGENTS.md` 生成模板（`references/agents-md-generator.md` §5，同步 `init-agents-md.md`）：`Permissions` 由 `13` 行精简至 `7` 行、`Conventions` 由 `10` 行合并为 `5` 行，消除 N6 重复并转向目标导向的最小不变量。
+
 ## v1.14.0 (2026-12-11)
 
 ### 新增
