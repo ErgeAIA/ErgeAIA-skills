@@ -200,8 +200,8 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 
 | 位置 | 写什么 |
 |---|---|
-| `Permissions` | **接管义务**：会话开始先读 `docs/agents/` 三件套与 `docs/handoff/` 最新一份；先复述现状与待确认项再动手。**文档义务**：改码前先读项目文档与 `decision-log`；每次会话更新 `project-progress.md`；改 AGENTS.md 前先读、改后追加 `agents-changelog.md`；改某领域代码前先读 `docs/agents/experience/<领域>/`。**常驻纪律**：一阶段一停等验证；不得自行宣称已修复，须由用户验证；既有文件只做最小精确补丁。**反杂音义务**：一行禁止（变更日志 / 人读说明 / 决策叙事不得进本文件）。另含 `IMPORTANT` 定位一句与 `禁止` 两类 |
-| `Conventions` | 会话文档体系、bug 追加（`vibe-sync` 写）、交接命名、交接文档同日多份的取新判据、改文档须同步 `updated`、改 AGENTS.md 须留变更记录、经验库按领域分目录且正文可改写、**AGENTS.md 杂音归宿表** |
+| `Permissions` | **接管义务**：先读 `docs/agents/` 三件套与 `docs/handoff/` 最新一份，核对现状与待确认项再行动。**文档义务**：改码前核对项目文档、`decision-log` 与对应 `experience/<领域>/`；会话收尾更新 `project-progress.md`；改 `AGENTS.md` 前后读并追加 `agents-changelog.md`。**常驻纪律**：分阶段交付、经实测或用户验证才宣称完成、既有文件仅做最小必要改动。**反杂音义务**：一行禁止（变更日志 / 人读说明 / 决策叙事不得进本文件）。另含 `IMPORTANT` 定位一句与范围红线 `禁止` 一行 |
+| `Conventions` | `docs/agents/` 写入纪律（只追加 vs 经验库可改写 + 同步 `updated`）、交接命名与同日多份取新判据、档案超阈值归档、**AGENTS.md 杂音归宿**、仓库文档归属 |
 | `References` | 项目自带文档 + `docs/agents/` 各过程文档（含 `docs/agents/experience/`）+ `docs/handoff/`，逐条**条件式指针** `- <何时读> → 见 <path>`；触发条件按使用场景登记，不按目录罗列 |
 
 **接管为什么写在 `Permissions` 而不是做成触发词**：触发词要求用户先想起它，A 层义务每会话自动生效。写进去之后，「新会话先弄清现状」不再依赖任何人记得敲命令——这是本技能对「AI 未调用技能」这个前提的唯一覆盖手段。

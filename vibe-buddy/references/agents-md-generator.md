@@ -179,18 +179,12 @@ AGENTS.md 每行必须且仅能命中五种句式之一，越界行删除或改�
 ## Permissions
 
 IMPORTANT: <一句话项目定位与最硬边界>
-YOU MUST 会话开始先读 docs/agents/ 三件套与 docs/handoff/ 最新一份
-YOU MUST 先复述现状与待确认项，再动手
-YOU MUST 改码前先读 <项目文档，如 PRD.md> 与 docs/agents/decision-log.md
-YOU MUST 每次会话更新 docs/agents/project-progress.md
-YOU MUST 改 AGENTS.md 前先读、改后追加 docs/agents/agents-changelog.md
-YOU MUST 改某领域代码前先读 docs/agents/experience/<领域>/（存在时）
-YOU MUST 每次只推进一个阶段，完成即停，等用户验证
-禁止自行宣称已修复，修复结果须由用户验证
-禁止整文件重写既有文件，只做最小精确补丁
+YOU MUST 接管先读 docs/agents/ 三件套与 docs/handoff/ 最新一份，核对现状与待确认项再行动
+YOU MUST 改码前核对 <项目文档，如 PRD.md>、decision-log 与对应 experience/<领域>/（存在时）
+YOU MUST 会话收尾更新 project-progress.md；改本文件前后读并追加 agents-changelog.md
+YOU MUST 分阶段交付并经实测或用户验证后才宣称完成，既有文件仅做最小必要改动
 禁止 <P0 范围外的事>
 禁止把变更日志、人读说明、决策叙事写进本文件
-禁止不记录就改动 AGENTS.md 的约定
 
 ## Toolchain
 
@@ -206,16 +200,11 @@ YOU MUST 每次只推进一个阶段，完成即停，等用户验证
 
 | 观察到的现象 | 要求 Agent 的行为 |
 | ------------ | ----------------- |
-| 会话文档体系固定 | 进度写 docs/agents/project-progress.md；决策写 docs/agents/decision-log.md；两者只追加不删历史 |
-| bug 追加 docs/agents/debug-log.md | 格式 BUG-NNN；只追加不删历史 |
-| 交接写 docs/handoff | 命名 handoff-YYYY-MM-DD-*.md |
-| 交接文档同日多份 | 按文件名里的日期取最新（兼容 `YYYY-MM-DD` 与 `YYYYMMDD` 两种写法）；同日多份再取 frontmatter `updated` 最新者，仍不可判则列出问用户 |
-| 改 docs/agents 或 handoff 须同步 updated | 改完立刻把 frontmatter updated 改为当日 |
-| 改 AGENTS.md 须留一行变更记录 | 在 docs/agents/agents-changelog.md 追加「旧值 → 处置 → 去处」，无记录视为静默丢失 |
-| 经验库按领域分目录 | 可复用经验落 docs/agents/experience/<领域>/；正文可改写、历史靠 changelog.md，与 docs/agents 其余三份的「只追加」不同 |
-| 档案超阈值须归档 | 进度 >300 行、决策 >200 条、bug >100 条、handoff >30 份、audit >20 份时，先归档到 docs/agents/archive/ 再写新条目；归档只追加，归档+活跃条数守恒，编号取两者最大值 |
-| AGENTS.md 杂音归宿 | 变更日志 → CHANGELOG.md（无则 decision-log.md）；人读说明 → README.md（无则不写）；决策叙事与踩坑 → decision-log.md 与 debug-log.md；执行流水 → init-report.md 与 project-progress.md |
-| 仓库文档归属 | README 生成或优化 → shuxu；CHANGELOG 建立、改结构、归档版本 → changelog-manager，日常只按既有格式追加 `[Unreleased]`；.gitignore 新增或修正 → git-manager；其他角色只报告缺口，不代写 |
+| docs/agents/ 写入纪律 | 进度/决策/bug/变更记录只追加不删历史（bug 用 BUG-NNN，契约变更记「旧值 → 处置 → 去处」）；experience/<领域>/ 正文可改写、历史记 changelog.md；改动任意文档同步 frontmatter updated 为当日 |
+| 交接文档同日多份 | 交接落 docs/handoff/handoff-YYYY-MM-DD-*.md；按文件名日期取最新（兼容 `YYYY-MM-DD` 与 `YYYYMMDD`），同日再取 frontmatter `updated` 最新者，仍不可判则列出问用户 |
+| 档案超阈值须归档 | 进度 >300 行、决策 >200 条、bug >100 条、handoff >30 份、audit >20 份时，先归档至 docs/agents/archive/ 再写新条目；归档只追加、总条数守恒、编号取全域最大 |
+| AGENTS.md 杂音归宿 | 变更日志 → CHANGELOG.md（无则 decision-log.md）；人读说明 → README.md（无则不写）；决策与踩坑 → decision-log.md / debug-log.md；执行流水 → init-report.md / project-progress.md |
+| 仓库文档归属 | README → shuxu；CHANGELOG 建骨架/改结构/归档 → changelog-manager（日常仅追加 `[Unreleased]`）；.gitignore → git-manager；其余角色只报缺口不代写 |
 
 ## References
 
