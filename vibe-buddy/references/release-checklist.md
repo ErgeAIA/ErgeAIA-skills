@@ -1,15 +1,15 @@
 ---
 name: release-checklist
-description: 发布治理契约：发版前的六步闸、每步的交接口与回滚点字段。只持有契约与记录，不执行命令、不写 CHANGELOG、不打 tag。
+description: 发布治理契约：发版前的六步闸、每步的交接口与回滚点字段。只持有契约与记录，不执行写命令与构建、不写 CHANGELOG、不打 tag。
 trigger-when: 用户说「准备发版」「发版前检查」「记一下这次发布」，或 vibe-wrap / vibe-sync 走到发版边界时
 role: workflow
 consumed-by: references/sync-progress.md、SKILL.md
-known-limits: 不执行任何命令；不写 CHANGELOG；不打 tag；不调发布平台 API
+known-limits: 不执行写命令与构建/测试（仅允许白名单只读 Git 核对）；不写 CHANGELOG；不打 tag；不调发布平台 API
 ---
 
 # release · 发布治理契约
 
-> **关于入口**：本契约有独立触发词 `vibe-release`（`vibe-init` 之外的第八个入口），但它**不是一个新工作流**——没有自己的产物落点、不执行命令、不写 CHANGELOG。它存在的理由是「发布」这件事跨三个技能且有不可逆步骤，需要一个持有顺序与留痕的地方。计划原文写「不新增触发词」，落地时改为「不新增工作流、但给一个可直达的入口」，因为用户说「发版前检查一下」时若无入口就会被 `changelog-manager` 的「发版」抢走，反而给出半截建议。
+> **关于入口**：本契约有独立触发词 `vibe-release`（`vibe-init` 之外的第八个入口），但它**不是一个新工作流**——没有自己的产物落点、不执行写命令与构建、不写 CHANGELOG。它存在的理由是「发布」这件事跨三个技能且有不可逆步骤，需要一个持有顺序与留痕的地方。计划原文写「不新增触发词」，落地时改为「不新增工作流、但给一个可直达的入口」，因为用户说「发版前检查一下」时若无入口就会被 `changelog-manager` 的「发版」抢走，反而给出半截建议。
 
 ## 为什么需要这份契约
 
@@ -25,7 +25,7 @@ known-limits: 不执行任何命令；不写 CHANGELOG；不打 tag；不调发�
 
 ## 边界（硬）
 
-- **不执行任何命令**：不 commit、不 tag、不 push、不跑构建。
+- **不执行写命令与构建/测试**：不 commit、不 tag、不 push、不跑构建（前置检查与回滚点采集仅使用 `references/command-policy.md` 白名单内的只读 Git 命令）。
 - **不写 `CHANGELOG.md`**：归档交 `changelog-manager`。
 - **不调发布平台 API**。
 - **产物只有 `project-progress.md` 一条发布记录**（版本策略有变时另加 `decision-log.md` 一条）。

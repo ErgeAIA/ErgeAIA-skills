@@ -190,7 +190,7 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 | `docs/agents/experience/` | 可复用经验库，按领域分目录；初始化只建空目录，内容由首次蒸馏时按 `assets/experience/` 模板建立 | `vibe-distill` |
 | `docs/handoff/` | 交接文档，命名 `handoff-YYYY-MM-DD-*.md`；活跃有份数上限 | `vibe-handoff` |
 
-**只追加**（下表各文件的「当前状态」可变块除外）：`decision-log` / `debug-log` / `init-report` / `agents-changelog` 的历史条目永不删除或改写，决策冲突时把旧条目标 `superseded`；`project-progress.md` 的「当前状态」块按可变区覆盖、进展条目只追加；`experience/` 是**可移植产物**——正文可改写（错的规则留着会持续误导），历史靠其 `changelog.md` 追溯。
+**只追加**（下表各文件的「当前状态」可变块除外）：`decision-log` / `debug-log` / `init-report` / `agents-changelog` 的历史条目永不删除或改写，决策冲突时把旧条目标「已被取代」（索引层映射为 `superseded`）；`project-progress.md` 的「当前状态」块按可变区覆盖、进展条目只追加；`experience/` 是**可移植产物**——正文可改写（错的规则留着会持续误导），历史靠其 `changelog.md` 追溯。
 
 ## AGENTS.md 的文档义务（必做）
 
@@ -300,7 +300,7 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 
 - `AGENTS.md` 已创建 / 更新成功
 - `AGENTS.md` 重新实读通过（内容完整、可读）
-- 迁移内容校验通过（每条有效规则已落入 keep / merge，或已有 drop 留痕）
+- 迁移内容校验通过（每条有效规则已落入 `keep / update / merge / relocate / drop` 五态之一，且 `update / relocate / drop` 均有留痕）
 - `docs/agents/agents-changelog.md` 已成功写入迁移记录
 
 闸门不过时，终止回复必须写明：**迁移未完成，原 CLAUDE.md 保留**。后续步骤照常继续，但不得宣称迁移完成。

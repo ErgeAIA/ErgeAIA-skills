@@ -51,7 +51,7 @@ known-limits: 只读，不写任何文件；不产待办；不代跑修复；不
 - 不检查代码质量、架构、依赖（那是 `vibe-audit`）。
 - 不检查 `CHANGELOG.md` 的格式（那是 `changelog-manager`）。
 - 不检查 `.gitignore` 规则是否合理（那是 `git-manager`）。
-- 不评价内容写得好不好（语义质量属人工项，见 `workflow-protocol.md` P7）。
+- 不评价内容写得好不好（语义质量属人工项，见 `workflow-protocol.md` P6）。
 
 ## 输出
 

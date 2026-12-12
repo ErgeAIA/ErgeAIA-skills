@@ -19,10 +19,10 @@ known-limits: 白名单是文档自律，无运行时拦截；不覆盖各 IDE �
 
 | 命令 | 用途 | 性质 | 允许的触发词 |
 | ---- | ---- | ---- | ------------ |
-| `git rev-parse --is-inside-work-tree` | 判断是否在 Git 仓库内 | 只读 | `vibe-init`、`vibe-sync`、`vibe-handoff`、`vibe-distill`、`vibe-audit` |
+| `git rev-parse --is-inside-work-tree` | 判断是否在 Git 仓库内 | 只读 | `vibe-init`、`vibe-sync`、`vibe-handoff`、`vibe-distill`、`vibe-audit`、`vibe-release` |
 | `git rev-parse --show-toplevel` | 定位仓库根 | 只读 | `vibe-init`、`vibe-sync`、`vibe-handoff`、`vibe-distill`、`vibe-audit` |
-| `git status --short` | 核对工作区改动（未提交改动的主力） | 只读 | `vibe-sync`、`vibe-handoff`、`vibe-distill`、`vibe-audit` |
-| `git log --oneline -n <N>` / `git log --oneline <base>..HEAD` | 核对已有提交；区间形态用于取变更集 | 只读 | `vibe-sync`、`vibe-handoff`、`vibe-distill`、`vibe-audit` |
+| `git status --short` | 核对工作区改动（未提交改动的主力） | 只读 | `vibe-sync`、`vibe-handoff`、`vibe-distill`、`vibe-audit`、`vibe-release` |
+| `git log --oneline -n <N>` / `git log --oneline <base>..HEAD` | 核对已有提交；区间形态用于取变更集 | 只读 | `vibe-sync`、`vibe-handoff`、`vibe-distill`、`vibe-audit`、`vibe-release` |
 | `git diff --stat` | 核对**已跟踪**文件的未提交改动（不含未跟踪文件） | 只读 | `vibe-sync`、`vibe-handoff`、`vibe-distill`、`vibe-audit` |
 | `git diff --numstat` | 变更集规模判定（增删行数 / 是否二进制），**不暴露内容** | 只读 | `vibe-sync`、`vibe-audit` |
 | `git diff --name-status` | 变更集范围与变更类型（A/M/D/R） | 只读 | `vibe-sync`、`vibe-audit` |
@@ -32,14 +32,15 @@ known-limits: 白名单是文档自律，无运行时拦截；不覆盖各 IDE �
 | `git status --ignored --porcelain` | 核对忽略状态与未跟踪文件 | 只读 | `vibe-init` |
 | `git ls-files -ci --exclude-standard` | 查已追踪且被忽略规则命中的文件 | 只读 | `vibe-init` |
 | `git check-ignore -v <path>` | 追溯单条忽略规则的来源行 | 只读 | `vibe-init` |
-| `git tag --list` | 判断是否已有发布 tag（决定 CHANGELOG 能否归档） | 只读 | `vibe-init` |
+| `git tag --list` | 判断是否已有发布 tag（决定 CHANGELOG 能否归档或取回滚点上一版本 tag） | 只读 | `vibe-init`、`vibe-release` |
 | `codegraph --version` | 判断是否已安装 | 只读 | `vibe-init` |
 | `codegraph status` | 补充索引信息，不作判定依据 | 只读 | `vibe-init` |
 | `git init` | 本项目非仓库时初始化 | 写 | `vibe-init` |
 | `codegraph init` | 已装且本项目无索引时建索引 | 写 | `vibe-init` |
 | `python <技能目录>/scripts/vibe_find.py --build --root <项目根>` | 重建归档索引（`archive/index.jsonl` + `archive/INDEX.md`） | 写 | `vibe-sync` |
 | `python <技能目录>/scripts/vibe_find.py --check --root <项目根>` | 校验索引与记录层是否漂移 | 只读 | `vibe-check`、`vibe-find` |
-| `python <技能目录>/scripts/vibe_find.py <检索词> --root <项目根>`（含 `--area` / `--status` / `--superseded` / `--supersedes` / `--kind` / `--since` / `--until` / `--needs-review` / `--json`） | 按 ID、主题、状态、取代关系、领域、时间区间回查档案条目与分片；`--needs-review` 只列正文显式待定的条目（只读，不改状态） | 只读 | `vibe-check`、`vibe-find` |
+| `python <技能目录>/scripts/vibe_find.py --map [--limit <N>] [--json] --root <项目根>` | 只读输出当前状态、分片与关注项地图（不建索引、不改文件） | 只读 | `vibe-check`、`vibe-find` |
+| `python <技能目录>/scripts/vibe_find.py <检索词> --root <项目根>`（含 `--area` / `--status` / `--superseded` / `--supersedes` / `--kind` / `--since` / `--until` / `--needs-review` / `--limit` / `--json`） | 按 ID、主题、状态、取代关系、领域、时间区间回查档案条目与分片；`--needs-review` 只列正文显式待定的条目（只读，不改状态） | 只读 | `vibe-check`、`vibe-find` |
 
 索引脚本的三条纪律：
 

@@ -194,7 +194,7 @@ description: >
 - **不代写过程文档**：`project-progress.md` / `decision-log.md` / `debug-log.md` / `experience/` / `agents-changelog.md` / `init-report.md` 一律不碰；若有应记事项，在终止回复中建议用户跑 `vibe-sync` 或 `vibe-distill`。
 - **只给问题 + 证据 + 方向**；不生成待办、排期、整改清单、检查表。
 - **脱敏**：见 `SKILL.md` 的「产物必须脱敏」一条（单一真源）；报告只引 `路径:行` 与一句描述，不贴原文。
-- **只跑白名单内的只读 Git 命令**（`rev-parse` / `status` / `log` / `diff --stat`）；构建、测试、依赖安装与任何写命令都不跑。
+- **只跑白名单内的只读 Git 命令**（详见 `references/command-policy.md`，含变更集模式所需的 `--numstat` / `--name-status` / 逐文件 `-U3` / `--cached` / `merge-base`）；构建、测试、依赖安装与任何写命令都不跑。
 - **Skill 项目不自审**，只转交。
 
 ## 不写什么
