@@ -24,7 +24,7 @@ vibe-buddy 把这些答案固化成文件：
 
 | 触发词 | 说什么 | 做什么 |
 |---|---|---|
-| `vibe-init` | 初始化项目 / 生成 AGENTS.md / 把 CLAUDE.md 迁移整理成 AGENTS.md | 检查 Git 仓库（缺则 `git init`）、按需建 codegraph 索引、建立 `AGENTS.md` 与 `docs/agents/` 各过程文档、`docs/handoff/`；项目已有 `CLAUDE.md` 时走受控迁移（并入 `AGENTS.md`、验证后删源）；半程项目先做决策保全，再只补齐缺失文档；最后出初始化报告；缺 `.gitignore` / `CHANGELOG.md` / `README.md` 时按归属委托（git-manager / changelog-manager / shuxu）并验收 |
+| `vibe-init` | 初始化项目 / 生成 AGENTS.md / 把 CLAUDE.md 迁移整理成 AGENTS.md | **默认窄职责（核心 7 步）**：只读探测环境与外围缺口，建立 `AGENTS.md` 与 `docs/agents/`、`docs/handoff/`；已有 `CLAUDE.md` 时走受控迁移（并入 `AGENTS.md`、验证后删源）；半程项目先做决策保全与杂音清扫，再补缺并出初始化报告。Git / Codegraph 与 `.gitignore` / `CHANGELOG.md` / `README.md` 委托默认只检不代跑，仅用户显式要求时执行；写类工作流遇未初始化项目确认后自动跑窄版并同轮续跑 |
 | `vibe-sync` | 同步进度 / 更新项目进度 / 更新日志 | 把任务状态与验证结果写进 `project-progress.md`（末尾附机读台账），决策追加到 `decision-log.md`，调试定位到根因时记进 `debug-log.md`，并按需回填 `AGENTS.md` 的 Toolchain / Commands 表；产物超阈值时先归档再写 |
 | `vibe-handoff` | 交接上下文 / 写交接文档 | 生成 `docs/handoff/handoff-YYYY-MM-DD[-slug].md`：只展开「别处读不到」的四类（验证状态、下一步聚焦点、卡点与失败路径、待拍板项），其余写指针；目录超 30 份先按季归档 |
 | `vibe-distill` | 经验蒸馏 / 提炼可复用经验 | 把一轮开发里**反复成立**的做法提炼成按领域组织的经验条目（主张 / 适用 / Why / How / 反例，分 🔴🟡🟢），落 `docs/agents/experience/` |
@@ -41,8 +41,8 @@ vibe-buddy 管单个项目的协作档案：初始化契约、同步进度与决
 
 | 能力 / 场景 | 一句话方法 | 示例用法提示词 |
 | --- | --- | --- |
-| 初始化项目协作档案 | 检查 Git、建 `AGENTS.md` 与 `docs/agents/` 全套 | `初始化这个项目的协作档案` |
-| 补齐仓库卫生 | 检测 `.gitignore` / `CHANGELOG.md` / `README.md`，按归属委托并验收 | `初始化这个项目，缺的 .gitignore 和 CHANGELOG 一起补齐` |
+| 初始化项目协作档案 | 建 `AGENTS.md` 与 `docs/agents/` 核心集，外围缺口只检不代跑 | `初始化这个项目的协作档案` |
+| 显式补齐仓库卫生 | 显式要求时委托补齐 `.gitignore` / `CHANGELOG.md` / `README.md` 并验收 | `初始化这个项目，顺便把缺的 .gitignore 和 CHANGELOG 一起补齐` |
 | 同步进度与决策 | 把本轮进展 / 决策 / 踩坑写进 `docs/agents/` | `同步一下这轮的进度和决策` |
 | 写跨会话交接 | 上下文将满时落一份自包含交接文档 | `上下文快满了，写份交接文档给下一个会话` |
 | 蒸馏可复用经验 | 把反复成立的做法提炼成按领域组织的经验 | `把这轮反复成立的做法提炼成可复用经验` |
@@ -56,7 +56,7 @@ vibe-buddy 管单个项目的协作档案：初始化契约、同步进度与决
 | 发版前检查 | 六步闸逐项核，给版本依据与回滚点，不动仓库 | `发版前帮我检查一遍` |
 | 记录一次发布 | 把版本 / tag / HEAD / 回滚命令记进进度 | `记一下这次发布 1.2.0` |
 | 边界：Skill 项目评审 | 含 `SKILL.md` 的项目转交 skill-workshop | `审查这个 skill 项目。`（交 skill-workshop） |
-| 边界：CHANGELOG 规范化 | 建立 / 改结构 / 归档 `CHANGELOG` 交 changelog-manager；初始化时由 vibe-init 自动触发 | `把这个 CHANGELOG 按规范整理一下。`（交 changelog-manager） |
+| 边界：CHANGELOG 规范化 | 建立 / 改结构 / 归档 `CHANGELOG` 交 changelog-manager；`vibe-init` 默认只检不代跑，显式要求才委托 | `把这个 CHANGELOG 按规范整理一下。`（交 changelog-manager） |
 | 边界：README / 忽略规则 | README 生成或优化交 shuxu；`.gitignore` 新增或修正交 git-manager | `帮我写一份 README` / `把这些构建产物加进忽略`（分别交 shuxu / git-manager） |
 
 ## 记录与提炼是两件事
@@ -84,11 +84,11 @@ vibe-buddy 管单个项目的协作档案：初始化契约、同步进度与决
 ```
 项目根/
 ├── AGENTS.md                        # 规则契约（六节固定，含文档义务与指针），唯一项目级协作契约源
-├── .git/                            # 无仓库时由 vibe-init 建立
-├── .gitignore                       # 忽略规则，由 git-manager 维护
-├── CHANGELOG.md                     # 变更日志，由 changelog-manager 建立、vibe-sync 追加
-├── README.md                        # 项目说明，由 shuxu 生成或优化
-├── .codegraph/                      # 已装 codegraph 且无索引时建立
+├── .git/                            # 默认只读探测，显式要求时才 git init
+├── .gitignore                       # 忽略规则，显式要求时委托 git-manager 维护
+├── CHANGELOG.md                     # 变更日志，显式要求时委托 changelog-manager 建立
+├── README.md                        # 项目说明，显式要求时委托 shuxu 生成或优化
+├── .codegraph/                      # 默认只读探测，显式要求时才 codegraph init
 └── docs/
     ├── agents/
     │   ├── project-progress.md      # 项目进度，每次会话更新；任务开始时先读它
@@ -170,7 +170,7 @@ vibe-buddy/
 │       ├── README.md
 │       └── changelog.md
 ├── scripts/
-│   ├── vibe_find.py                      # 归档索引生成、文档地图与检索（--build / --check / --map / 检索）
+│   ├── vibe_find.py                      # 归档索引生成、上下文探针、文档地图与检索（--build / --check / --map / --context / 检索）
 │   └── tests/test_vibe_find.py           # 索引脚本单元测试
 └── references/
     ├── workflow-protocol.md              # 公共协议：触发顺序 / 事实源 / 变更集 / 完成判据 / 原因码 / 归档阈值 / 分级
@@ -184,7 +184,7 @@ vibe-buddy/
     ├── audit-project.md                  # 开发类项目只读审查契约（全项目 / 变更集 / 安全模式）
     ├── audit-checklist.md                # 审查清单：通用危险写法 10 条 + 安全 12 条
     ├── release-checklist.md              # 发布治理契约（六步闸 / 回滚点，不执行命令）
-    ├── check-artifacts.md                # 只读档案体检（10 项，一个文件都不写）
+    ├── check-artifacts.md                # 只读档案体检（10 项 + 格式/真相/阈值三类漂移分流，一个文件都不写）
     ├── find-archive.md                   # vibe-find：只读检索档案条目（按 ID / 主题 / 状态 / 领域）
     ├── ears-clarify.md                   # vibe-req：升维四问 + EARS 五类句式归类
     └── trigger-test-set.md               # 触发回归测试集
@@ -192,4 +192,4 @@ vibe-buddy/
 
 ## 版本
 
-当前版本：**v1.14.1**，详见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md)。
+当前版本：**v1.15.0**，详见 [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md)。

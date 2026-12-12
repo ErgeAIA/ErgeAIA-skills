@@ -4,7 +4,25 @@
 
 ---
 
-## [Unreleased]
+## v1.15.0 (2026-12-12)
+
+### Added
+
+- `scripts/vibe_find.py --context [--json] [--no-git]`: read-only project collaboration probe (zero writes, works on uninitialized projects) returning target type, init state (A–E), `AGENTS.md` schema version, P10 threshold hits, index status, peripheral gaps, and 1–3 routing recommendations; wired into `vibe-init` Step 1 (with fallback contract), `SKILL.md` ambiguous-intent routing, `command-policy.md`, `find-archive.md`, and `check-artifacts.md`, backed by 6 `ContextProbeTest` unit tests.
+- Three-tier drift routing in `references/check-artifacts.md` anchored on `AGENTS.md` schema 2 (`[真相漂移]` truth drift / `[阈值漂移]` threshold drift / `[格式漂移]` format drift): separates code-outgrowing-docs from P10 volume/index overflow and template metadata mismatch while keeping `vibe-check` strictly read-only.
+
+### Fixed
+
+- **Resolved sentence-contract self-contradiction and post-refactor drift**: relaxed §0 rule 3 in `references/agents-md-generator.md` to accept `IMPORTANT:` / `YOU MUST` / `禁止` or numbered imperative rule lines (≤55 chars) so §5/§9 templates pass their own gate; removed stale Step-3 delegation wording in §4b and updated `assets/docs/init-report.md` step types; replaced dangling "this skill does not edit" in `assets/docs/decision-log.md` with "AI does not edit".
+
+### Changed
+
+- **Refined generated `AGENTS.md` sections and process template headers** (`references/agents-md-generator.md`, `references/init-agents-md.md`, `assets/docs/*.md`):
+  - Replaced `<!-- mode: ... -->` in generated `AGENTS.md` headers with schema anchor `<!-- vibe-buddy:agents-schema 2 -->` (`mode` now lives only in `agents-changelog.md` and `init-report.md`).
+  - Added the 200KB byte gate and `agents-changelog`/`init-report` thresholds to `Conventions`, loosened repo-doc ownership wording from hardcoded skill names, added an optional `docs/agents/archive/INDEX.md` conditional pointer to `References`, and trimmed `Self-Maintenance` from 5 PR-bound rules to 3 workflow-agnostic rules.
+  - Deduplicated YAML `description` vs body `>` headers across all 5 `assets/docs/*.md` templates and added the 200KB byte gate plus index-rebuild guidance.
+- **Refactored `vibe-init` into a narrow 7-step core and decoupled peripheral actions** (`SKILL.md`, `references/init-agents-md.md`, `references/init-env-checks.md`, `references/workflow-protocol.md`, `references/command-policy.md`): by default creates only `AGENTS.md`, `docs/agents/`, and `docs/handoff/`; repository hygiene delegation (`.gitignore` / `CHANGELOG.md` / `README.md`) and `git init` / `codegraph init` are now probe-only by default (recorded under "Optional Follow-ups") and execute only on explicit request, without blocking core initialization completion.
+- **Added missing-prerequisite Resume Gate**: instead of a blanket hard STOP when `AGENTS.md` / `docs/agents/` is missing, write workflows (`vibe-sync` / `vibe-handoff` / `vibe-distill` / `vibe-wrap`) pause once to confirm running narrow `vibe-init` and resume in the same turn; `vibe-audit` also offers a zero-write conversational review option; read-only archive commands (`vibe-check` / `vibe-find`) keep the hard STOP.
 
 ## v1.14.1 (2026-12-11)
 

@@ -18,6 +18,7 @@
   vibe_find.py --build                 重建索引（幂等，可重复执行）
   vibe_find.py --check                 校验索引与记录层是否漂移；漂移退 1
   vibe_find.py --map                   只读输出当前状态与分片地图；缺索引/漂移退 1
+  vibe_find.py --context               只读探测项目协作状态、外围缺口与路由建议（允许未初始化项目）
   vibe_find.py DEC-070                 按 ID / 主题检索
   vibe_find.py --area tuhua --status superseded
   vibe_find.py --kind decision "品牌主题"
@@ -34,6 +35,8 @@ import hashlib
 import json
 import math
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -98,6 +101,33 @@ BODY_CHARS = 4000
 ARCHIVE_MAX_BYTES = 200 * 1024
 MAP_MAX_CHARS = 12000
 MAP_STATUS_CHARS = 6000
+CONTEXT_MAX_CHARS = 4000
+SCHEMA_TAG_RE = re.compile(r"<!--\s*vibe-buddy:agents-schema\s+(\d+)\s*-->")
+LEGACY_MODE_RE = re.compile(r"<!--\s*mode\s*:")
+SKILL_FM_RE = re.compile(r"\A\ufeff?---\s*\n(.*?)\n---", re.S)
+SKILL_NAME_RE = re.compile(r"^\s*name\s*:\s*\S+", re.M)
+CORE_DOCS = (
+    "project-progress.md",
+    "decision-log.md",
+    "debug-log.md",
+    "agents-changelog.md",
+    "init-report.md",
+)
+OTHER_RULE_CANDIDATES = (".cursorrules", "GEMINI.md", ".claude", ".codex", ".zcode", ".cursor/rules")
+CODE_MARKERS = (
+    "src",
+    "lib",
+    "app",
+    "packages",
+    "package.json",
+    "pyproject.toml",
+    "Cargo.toml",
+    "go.mod",
+    "pom.xml",
+    "build.gradle",
+    "Makefile",
+)
+DOC_MARKERS = ("PRD.md", "CONTEXT.md", "DESIGN.md", "SPEC.md")
 
 
 class VibeFindError(Exception):
@@ -381,6 +411,27 @@ def detect_root(explicit: str | None) -> Path:
         if (cand / "docs" / "agents").is_dir() or (cand / "docs" / ".ai").is_dir():
             return cand
     raise VibeFindError("当前目录及其上级都没有 docs/agents/ 或 docs/.ai/；请用 --root 指定项目根")
+
+
+def detect_context_root(explicit: str | None) -> Path:
+    """--context 专用：允许在尚未初始化的项目根目录运行，不因缺 docs/agents/ 报错。"""
+    if explicit:
+        root = Path(explicit).resolve()
+        if not root.is_dir():
+            raise VibeFindError(f"--root 不是目录：{root}")
+        return root
+    for cand in (Path.cwd(), *Path.cwd().parents):
+        if (cand / "docs" / "agents").is_dir() or (cand / "docs" / ".ai").is_dir() or (cand / ".git").exists():
+            return cand
+    return Path.cwd().resolve()
+
+
+def _find_docs_root(root: Path) -> Path | None:
+    for name in ("agents", ".ai"):
+        cand = root / "docs" / name
+        if cand.is_dir():
+            return cand
+    return None
 
 
 def docs_root(root: Path) -> Path:
@@ -908,6 +959,345 @@ def document_map(root: Path, limit: int, as_json: bool) -> int:
     return 0
 
 
+def _read_text_safe(path: Path) -> str | None:
+    """实际读取文件内容，不以文件大小为 0 判空（兼容符号链接）。"""
+    if not path.is_file():
+        return None
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+
+
+def _probe_git(root: Path, no_git: bool) -> dict:
+    if no_git or not shutil.which("git"):
+        return {"in_repo": False, "scope": "none", "dirty_files": 0, "skipped": True}
+    try:
+        inside = subprocess.run(
+            ["git", "rev-parse", "--is-inside-work-tree"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=3,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return {"in_repo": False, "scope": "none", "dirty_files": 0, "skipped": True}
+    if inside.returncode != 0 or inside.stdout.strip().lower() != "true":
+        return {"in_repo": False, "scope": "none", "dirty_files": 0, "skipped": False}
+
+    scope = "root"
+    try:
+        top = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=3,
+        )
+        if top.returncode == 0 and top.stdout.strip():
+            top_path = Path(top.stdout.strip()).resolve()
+            if top_path != root.resolve():
+                scope = "parent"
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+    dirty = 0
+    try:
+        st = subprocess.run(
+            ["git", "status", "--short"],
+            cwd=root,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=3,
+        )
+        if st.returncode == 0:
+            dirty = sum(1 for line in st.stdout.splitlines() if line.strip())
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+    return {"in_repo": True, "scope": scope, "dirty_files": dirty, "skipped": False}
+
+
+def _probe_thresholds(root: Path, d: Path, entries: list[dict], shards: list[dict]) -> list[dict]:
+    over: list[dict] = []
+    prog = d / "project-progress.md"
+    if prog.is_file():
+        n_lines = len(_read_lines(prog))
+        if n_lines > 300:
+            over.append({"file": prog.relative_to(root).as_posix(), "metric": "lines", "actual": n_lines, "limit": 300})
+
+    dec = d / "decision-log.md"
+    if dec.is_file():
+        dec_rel = dec.relative_to(root).as_posix()
+        n_dec = sum(1 for e in entries if e["file"] == dec_rel and e["kind"] == "decision")
+        if n_dec > 200:
+            over.append({"file": dec_rel, "metric": "entries", "actual": n_dec, "limit": 200})
+
+    dbg = d / "debug-log.md"
+    if dbg.is_file():
+        dbg_rel = dbg.relative_to(root).as_posix()
+        n_dbg = sum(1 for e in entries if e["file"] == dbg_rel and e["kind"] == "bug")
+        if n_dbg > 100:
+            over.append({"file": dbg_rel, "metric": "entries", "actual": n_dbg, "limit": 100})
+
+    acl = d / "agents-changelog.md"
+    if acl.is_file():
+        n_acl = len(_read_lines(acl))
+        if n_acl > 200:
+            over.append({"file": acl.relative_to(root).as_posix(), "metric": "lines", "actual": n_acl, "limit": 200})
+
+    ir = d / "init-report.md"
+    if ir.is_file():
+        n_sec = sum(1 for line in _read_lines(ir) if line.startswith("## ") and not line.startswith("## 条目类型"))
+        if n_sec > 3:
+            over.append({"file": ir.relative_to(root).as_posix(), "metric": "sections", "actual": n_sec, "limit": 3})
+
+    handoff_dir = root / "docs" / "handoff"
+    if handoff_dir.is_dir():
+        n_ho = sum(1 for _ in handoff_dir.glob("*.md"))
+        if n_ho > 30:
+            over.append({"file": "docs/handoff", "metric": "files", "actual": n_ho, "limit": 30})
+
+    audit_dir = d / "audit"
+    if audit_dir.is_dir():
+        n_aud = sum(1 for _ in audit_dir.glob("*.md"))
+        if n_aud > 20:
+            over.append({"file": audit_dir.relative_to(root).as_posix(), "metric": "files", "actual": n_aud, "limit": 20})
+
+    for s in shards:
+        if "/archive/" in s["file"] and not s["file"].endswith("/INDEX.md") and s["bytes"] > ARCHIVE_MAX_BYTES:
+            over.append({"file": s["file"], "metric": "bytes", "actual": s["bytes"], "limit": ARCHIVE_MAX_BYTES})
+
+    return over
+
+
+def context_probe(root: Path, as_json: bool, no_git: bool) -> int:
+    """只读探测项目协作状态、外围缺口与 1-3 条路由建议（零写入、允许未初始化项目）。"""
+    # 1. target_type (Skill vs dev)
+    skill_text = _read_text_safe(root / "SKILL.md")
+    is_skill = False
+    if skill_text is not None:
+        fm = SKILL_FM_RE.match(skill_text[:2000])
+        if fm and SKILL_NAME_RE.search(fm.group(1)):
+            is_skill = True
+    target_type = "skill" if is_skill else "dev"
+
+    # 2. contract (AGENTS.md / CLAUDE.md / other rules / A-E state / mode)
+    agents_text = _read_text_safe(root / "AGENTS.md")
+    agents_exists = agents_text is not None
+    agents_lines = len(agents_text.splitlines()) if agents_exists else 0
+    schema_m = SCHEMA_TAG_RE.search(agents_text[:800]) if agents_exists else None
+    agents_schema = int(schema_m.group(1)) if schema_m else None
+    legacy_mode_tag = bool(LEGACY_MODE_RE.search(agents_text[:800])) if agents_exists else False
+
+    claude_text = _read_text_safe(root / "CLAUDE.md")
+    claude_exists = claude_text is not None
+
+    other_rules: list[str] = []
+    for rel in OTHER_RULE_CANDIDATES:
+        cand = root / rel
+        if cand.is_dir():
+            try:
+                if any(cand.iterdir()):
+                    other_rules.append(rel)
+            except OSError:
+                pass
+        elif cand.is_file():
+            txt = _read_text_safe(cand)
+            if txt is not None and txt.strip():
+                other_rules.append(rel)
+
+    has_claude_dir = (root / ".claude").is_dir()
+    if agents_exists and claude_exists:
+        init_state = "D"
+    elif (not agents_exists) and claude_exists:
+        init_state = "C"
+    elif agents_exists and has_claude_dir:
+        init_state = "E"
+    elif agents_exists:
+        init_state = "B"
+    else:
+        init_state = "A"
+
+    has_code = any((root / m).exists() for m in CODE_MARKERS)
+    has_docs = any((root / m).is_file() for m in DOC_MARKERS)
+    if init_state in ("B", "D", "E"):
+        init_mode = "已初始化优化"
+    elif init_state == "C":
+        init_mode = "半程合成"
+    elif other_rules or has_code or has_docs:
+        init_mode = "半程合成"
+    else:
+        init_mode = "全新初始化"
+
+    # 3. docs & index & P10 thresholds
+    d = _find_docs_root(root)
+    handoff_dir = root / "docs" / "handoff"
+    handoff_count = sum(1 for _ in handoff_dir.glob("*.md")) if handoff_dir.is_dir() else 0
+
+    if d is not None:
+        docs_rel = d.relative_to(root).as_posix()
+        present = [name for name in CORE_DOCS if (d / name).is_file()]
+        missing = [name for name in CORE_DOCS if name not in present]
+        audit_dir = d / "audit"
+        audit_count = sum(1 for _ in audit_dir.glob("*.md")) if audit_dir.is_dir() else 0
+        entries, shards = collect(root)
+        apply_overrides(entries, load_overrides(root))
+        over_threshold = _probe_thresholds(root, d, entries, shards)
+        open_bugs = sum(1 for e in entries if e["kind"] == "bug" and e["status"] == "open")
+        needs_review = sum(1 for e in entries if e["status"] == "needs-review")
+
+        archive_dir = d / "archive"
+        has_index = (archive_dir / "index.jsonl").is_file()
+        has_archive_md = archive_dir.is_dir() and any(
+            p.name != "INDEX.md" for p in archive_dir.glob("*.md")
+        )
+        if has_index:
+            drift = _index_drift(root, entries, shards)
+            index_status = "stale" if drift else "ok"
+        elif has_archive_md:
+            index_status = "missing"
+        else:
+            index_status = "n/a"
+    else:
+        docs_rel = None
+        present = []
+        missing = list(CORE_DOCS)
+        audit_count = 0
+        over_threshold = []
+        open_bugs = 0
+        needs_review = 0
+        index_status = "n/a"
+
+    # 4. peripherals
+    git_info = _probe_git(root, no_git)
+    hygiene = {
+        "gitignore": (root / ".gitignore").is_file(),
+        "changelog": (root / "CHANGELOG.md").is_file(),
+        "readme": (root / "README.md").is_file(),
+    }
+    codegraph = {
+        "installed": shutil.which("codegraph") is not None,
+        "has_local_index": (root / ".codegraph").is_dir(),
+    }
+
+    # 5. directives & deterministic recommendations (<= 3)
+    directives: list[str] = []
+    recs: list[dict[str, str]] = []
+
+    def add_rec(cmd: str, reason: str) -> None:
+        if len(recs) < 3 and not any(r["command"] == cmd for r in recs):
+            recs.append({"command": cmd, "reason": reason})
+
+    if is_skill:
+        directives.append("HANDOFF_SKILL_WORKSHOP")
+        add_rec("skill-workshop", "命中 Skill 项目红线（含 SKILL.md），审查/体检应转交 skill-workshop")
+    else:
+        if init_state in ("C", "D"):
+            directives.append("CLAUDE_MIGRATION_NEEDED")
+            add_rec("vibe-init", f"检测到 CLAUDE.md（状态 {init_state}），需受控迁移并入 AGENTS.md")
+        if not agents_exists:
+            directives.append("NO_AGENTS_MD")
+        if docs_rel is None:
+            directives.append("NO_DOCS_ROOT")
+        if (not agents_exists) or docs_rel is None:
+            add_rec("vibe-init", "尚未初始化协作契约或 docs/agents/ 过程文档")
+        if over_threshold:
+            directives.append("OVER_THRESHOLD")
+        if index_status == "stale":
+            directives.append("INDEX_STALE")
+        elif index_status == "missing":
+            directives.append("INDEX_MISSING")
+        if over_threshold or index_status in ("stale", "missing"):
+            add_rec("vibe-sync", "存在超 P10 阈值产物或归档索引缺失/漂移，需分片并重建索引")
+        if agents_exists and (agents_schema != 2 or legacy_mode_tag):
+            directives.append("LEGACY_AGENTS_SCHEMA")
+            add_rec("vibe-init", "AGENTS.md 缺少 schema 2 版本锚或仍含旧 mode 注释，可做增量整理")
+        if git_info["in_repo"] and git_info["dirty_files"] > 0:
+            add_rec("vibe-sync", f"工作区有 {git_info['dirty_files']} 个未提交改动（记进展走 vibe-sync，审改动走 vibe-audit）")
+        if needs_review > 0:
+            add_rec("vibe-find --needs-review", f"存在 {needs_review} 条显式待裁决条目（open_bugs={open_bugs}）")
+        elif open_bugs > 0:
+            add_rec("vibe-find --kind bug --status open", f"存在 {open_bugs} 条未修复缺陷")
+        if not recs:
+            add_rec("vibe-find --map", "协作档案已就绪，可直接查看会话级文档地图或按需执行 vibe-check")
+
+    payload = {
+        "root": root.as_posix(),
+        "target_type": target_type,
+        "directives": directives,
+        "contract": {
+            "agents_md": {
+                "exists": agents_exists,
+                "lines": agents_lines,
+                "schema": agents_schema,
+                "legacy_mode_tag": legacy_mode_tag,
+            },
+            "claude_md": {"exists": claude_exists},
+            "other_rule_files": other_rules,
+            "init_state": init_state,
+            "init_mode": init_mode,
+        },
+        "docs": {
+            "root": docs_rel,
+            "present": present,
+            "missing": missing,
+            "handoff_count": handoff_count,
+            "audit_count": audit_count,
+            "index_status": index_status,
+            "attention": {"open_bugs": open_bugs, "needs_review": needs_review},
+            "over_threshold": over_threshold,
+        },
+        "peripherals": {
+            "git": git_info,
+            "repo_hygiene": hygiene,
+            "codegraph": codegraph,
+        },
+        "recommendations": recs,
+    }
+
+    if as_json:
+        text = json.dumps(payload, ensure_ascii=False, indent=1)
+    else:
+        hyg_miss = [k for k, ok in hygiene.items() if not ok]
+        out = [
+            f"# vibe-buddy 上下文探针（只读） | {root.as_posix()}",
+            f"- 目标类型：{target_type} | 初始化状态：{init_state}（{init_mode}）",
+            f"- 契约：AGENTS.md={'有' if agents_exists else '无'}"
+            + (f"（{agents_lines} 行，schema={agents_schema or 'none'}）" if agents_exists else "")
+            + f" | CLAUDE.md={'有' if claude_exists else '无'}"
+            + (f" | 其他规则：{', '.join(other_rules)}" if other_rules else ""),
+            f"- 过程档案：root={docs_rel or '无'} | 核心={len(present)}/{len(CORE_DOCS)}"
+            + (f"（缺：{', '.join(missing)}）" if missing else "")
+            + f" | handoff={handoff_count} | audit={audit_count} | index={index_status}",
+            f"- 待关注：open_bugs={open_bugs} | needs_review={needs_review} | 超阈值={len(over_threshold)}",
+            f"- 外围（只读）：git={git_info['scope']}(dirty={git_info['dirty_files']})"
+            + f" | 仓库三件缺口={', '.join(hyg_miss) if hyg_miss else '无'}"
+            + f" | codegraph={'已装' if codegraph['installed'] else '未装'}/{'有索引' if codegraph['has_local_index'] else '无索引'}",
+        ]
+        if directives:
+            out.append(f"- 指令信号：{', '.join(directives)}")
+        if over_threshold:
+            out.append("- 超 P10 阈值：")
+            for item in over_threshold[:5]:
+                out.append(f"  - {item['file']} ({item['metric']}={item['actual']} > {item['limit']})")
+        out.append("- 建议下一步：")
+        for idx, rec in enumerate(recs, 1):
+            out.append(f"  {idx}. {rec['command']} — {rec['reason']}")
+        text = "\n".join(out)
+
+    if len(text) > CONTEXT_MAX_CHARS:
+        text = text[: CONTEXT_MAX_CHARS - 24].rstrip() + "\n…[探针输出已截断]"
+    print(text)
+    return 0
+
+
 def _body_of(entry: dict, root: Path, cache: dict[str, list[str]]) -> str:
     if entry["file"] not in cache:
         cache[entry["file"]] = _read_lines(root / entry["file"])
@@ -1177,6 +1567,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--build", action="store_true", help="重建 index.jsonl 与 INDEX.md")
     parser.add_argument("--check", action="store_true", help="校验索引是否漂移；漂移退 1")
     parser.add_argument("--map", action="store_true", help="只读输出当前状态、分片与关注项；缺索引/漂移退 1")
+    parser.add_argument("--context", action="store_true", help="只读探测项目协作状态、外围缺口与路由建议（允许未初始化项目）")
+    parser.add_argument("--no-git", action="store_true", help="仅与 --context 联用：跳过 git 只读探测")
     parser.add_argument("--kind", choices=ENTRY_KINDS + ("shard",), help="按条目类型过滤（含分片层 shard）")
     parser.add_argument("--area", help="按技能 / 领域过滤")
     parser.add_argument("--status", help="按状态过滤：active / superseded / fixed / open / logged / needs-review")
@@ -1198,10 +1590,30 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
-        root = detect_root(args.root)
-        if sum(bool(mode) for mode in (args.build, args.check, args.map)) > 1:
-            print("--build、--check 与 --map 互斥", file=sys.stderr)
+        modes = (args.build, args.check, args.map, args.context)
+        if sum(bool(mode) for mode in modes) > 1:
+            print("--build、--check、--map 与 --context 互斥", file=sys.stderr)
             return 2
+        if args.no_git and not args.context:
+            print("--no-git 只能与 --context 联用", file=sys.stderr)
+            return 2
+        if args.context:
+            if args.query or any(
+                (
+                    args.kind,
+                    args.area,
+                    args.status,
+                    args.superseded,
+                    args.supersedes,
+                    args.needs_review,
+                    args.since,
+                    args.until,
+                )
+            ):
+                print("--context 不接受检索词或检索过滤条件", file=sys.stderr)
+                return 2
+            return context_probe(detect_context_root(args.root), args.json, args.no_git)
+        root = detect_root(args.root)
         if args.build:
             return build(root)
         if args.check:

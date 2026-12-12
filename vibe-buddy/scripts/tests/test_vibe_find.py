@@ -561,5 +561,91 @@ class DocumentMapTest(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout)["index"]["path"], "docs/.ai/archive/index.jsonl")
 
 
+class ContextProbeTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        self.addCleanup(self._tmp.cleanup)
+
+    def test_empty_dir_state_a_zero_writes(self) -> None:
+        result = run(["--context", "--no-git", "--json", "--root", str(self.root)], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["target_type"], "dev")
+        self.assertEqual(data["contract"]["init_state"], "A")
+        self.assertEqual(data["contract"]["init_mode"], "全新初始化")
+        self.assertIn("NO_AGENTS_MD", data["directives"])
+        self.assertIn("NO_DOCS_ROOT", data["directives"])
+        self.assertEqual(data["recommendations"][0]["command"], "vibe-init")
+        self.assertEqual(list(self.root.iterdir()), [])
+
+    def test_skill_project_detected_and_routed_to_skill_workshop(self) -> None:
+        write(self.root / "SKILL.md", "---\nname: demo-skill\ndescription: demo\n---\n# demo\n")
+        result = run(["--context", "--no-git", "--json", "--root", str(self.root)], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["target_type"], "skill")
+        self.assertEqual(data["directives"], ["HANDOFF_SKILL_WORKSHOP"])
+        self.assertEqual(data["recommendations"][0]["command"], "skill-workshop")
+
+    def test_claude_migration_states_c_and_d(self) -> None:
+        write(self.root / "CLAUDE.md", "# Claude rules\n")
+        r_c = run(["--context", "--no-git", "--json", "--root", str(self.root)], self.root)
+        self.assertEqual(r_c.returncode, 0, r_c.stderr)
+        d_c = json.loads(r_c.stdout)
+        self.assertEqual(d_c["contract"]["init_state"], "C")
+        self.assertEqual(d_c["contract"]["init_mode"], "半程合成")
+        self.assertIn("CLAUDE_MIGRATION_NEEDED", d_c["directives"])
+
+        write(self.root / "AGENTS.md", "# AGENTS.md\n\n<!-- vibe-buddy:agents-schema 2 -->\n")
+        r_d = run(["--context", "--no-git", "--json", "--root", str(self.root)], self.root)
+        d_d = json.loads(r_d.stdout)
+        self.assertEqual(d_d["contract"]["init_state"], "D")
+        self.assertEqual(d_d["contract"]["init_mode"], "已初始化优化")
+        self.assertEqual(d_d["contract"]["agents_md"]["schema"], 2)
+
+    def test_state_e_and_legacy_mode_tag(self) -> None:
+        write(self.root / "AGENTS.md", "# AGENTS.md\n\n<!-- mode: 半程合成 -->\n")
+        write(self.root / ".claude" / "settings.json", "{}")
+        result = run(["--context", "--no-git", "--json", "--root", str(self.root)], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["contract"]["init_state"], "E")
+        self.assertTrue(data["contract"]["agents_md"]["legacy_mode_tag"])
+        self.assertIn("LEGACY_AGENTS_SCHEMA", data["directives"])
+        self.assertIn(".claude", data["contract"]["other_rule_files"])
+
+    def test_initialized_project_threshold_and_index_drift(self) -> None:
+        make_project(self.root)
+        write(self.root / "AGENTS.md", "# AGENTS.md\n\n<!-- vibe-buddy:agents-schema 2 -->\n")
+        write(self.root / "docs" / "agents" / "init-report.md", "# Init Report\n")
+        self.assertEqual(run(["--build"], self.root).returncode, 0)
+        # 触发 progress 超 300 行 + 索引漂移
+        big_prog = PROGRESS_LOG + "\n" + "\n".join(f"- padding line {i}" for i in range(310))
+        write(self.root / "docs" / "agents" / "project-progress.md", big_prog)
+
+        result = run(["--context", "--no-git", "--json", "--root", str(self.root)], self.root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["docs"]["index_status"], "stale")
+        self.assertIn("OVER_THRESHOLD", data["directives"])
+        self.assertIn("INDEX_STALE", data["directives"])
+        self.assertEqual(data["docs"]["over_threshold"][0]["metric"], "lines")
+        self.assertEqual(data["recommendations"][0]["command"], "vibe-sync")
+
+    def test_text_output_and_mutually_exclusive_flags(self) -> None:
+        txt = run(["--context", "--no-git", "--root", str(self.root)], self.root)
+        self.assertEqual(txt.returncode, 0, txt.stderr)
+        self.assertIn("vibe-buddy 上下文探针", txt.stdout)
+        self.assertIn("建议下一步", txt.stdout)
+
+        bad1 = run(["--context", "--map", "--root", str(self.root)], self.root)
+        self.assertEqual(bad1.returncode, 2)
+        bad2 = run(["--context", "DEC-001", "--root", str(self.root)], self.root)
+        self.assertEqual(bad2.returncode, 2)
+        bad3 = run(["--no-git", "--check", "--root", str(self.root)], self.root)
+        self.assertEqual(bad3.returncode, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

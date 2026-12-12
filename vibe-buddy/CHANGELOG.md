@@ -4,7 +4,25 @@
 
 ---
 
-## [Unreleased]
+## v1.15.0 (2026-12-12)
+
+### 新增
+
+- `scripts/vibe_find.py --context [--json] [--no-git]`：只读项目协作状态探针（零写入、允许在未初始化项目运行），一次输出目标类型、初始化状态机（A–E）、`AGENTS.md` schema 版本、P10 阈值命中、索引状态、外围缺口与 1–3 条路由建议；已接入 `vibe-init` 步骤 1（附不可用降级契约）、`SKILL.md` 模糊意图路由、`command-policy.md`、`find-archive.md` 与 `check-artifacts.md`，配套 6 项 `ContextProbeTest` 单元测试。
+- `references/check-artifacts.md` 新增基于 `AGENTS.md` schema 2 锚点的**三类漂移分流（`[真相漂移]` / `[阈值漂移]` / `[格式漂移]`）**：区分项目事实脱节、体量/索引超限与模板格式失配，守住 `vibe-check` 只读红线并按「真相 > 阈值 > 格式」排序路由。
+
+### 修复
+
+- **修正 `agents-md-generator.md` 句式契约自相矛盾与窄职责残留漂移**：§0 句式 3 放宽为「规则句（`IMPORTANT:` / `YOU MUST` / `禁止` 或动词开头祈使句，可带编号，≤55 字）」，与 §5/§9 模板对齐；清理 §4b 旧「步骤 3 委托」引用与 `assets/docs/init-report.md` 旧条目类型表；修正 `assets/docs/decision-log.md` 中指代悬空的「本技能不代改」为「AI 不代改」。
+
+### 变更
+
+- **优化目标项目 `AGENTS.md` 与过程模板文件头**（`references/agents-md-generator.md`、`references/init-agents-md.md`、`assets/docs/*.md`）：
+  - `AGENTS.md` 文件头由 `<!-- mode: ... -->` 改为 Schema 版本锚 `<!-- vibe-buddy:agents-schema 2 -->`（`mode` 仅记入 `agents-changelog.md` 与 `init-report.md`）。
+  - `Conventions` 补齐 P10 的 200KB 字节闸与 `agents-changelog`/`init-report` 阈值，并将「仓库文档归属」改为弱耦合表述；`References` 新增可选归档索引条件指针（`docs/agents/archive/INDEX.md`）；`Self-Maintenance` 由 5 条精简为 3 条无 PR 强绑定的通用纪律。
+  - 5 份 `assets/docs/*.md` 模板消除 YAML `description` 与正文 `>` 引用块的双头重复，并补齐 200KB 字节闸与归档重建索引指引。
+- **重构 `vibe-init` 为窄职责核心 7 步并解耦外围动作**（`SKILL.md`、`references/init-agents-md.md`、`references/init-env-checks.md`、`references/workflow-protocol.md`、`references/command-policy.md`）：默认仅建立 `AGENTS.md` 与 `docs/agents/`、`docs/handoff/` 核心集；仓库三件（`.gitignore` / `CHANGELOG.md` / `README.md`）委托以及 `git init` / `codegraph init` 改为默认只读探测并记入报告「可选跟进」，仅用户显式要求时执行，且不再阻塞核心初始化完成态。
+- **新增前置缺失续跑机制（Resume Gate）**：遇 `AGENTS.md` / `docs/agents/` 缺失时不再一刀切硬停——写类工作流（`vibe-sync` / `vibe-handoff` / `vibe-distill` / `vibe-wrap`）停顿一次确认后自动跑窄版 `vibe-init` 并同轮续跑原命令；`vibe-audit` 另提供「不落盘纯对话审查」选项；纯只读档案类（`vibe-check` / `vibe-find`）保持硬 STOP。
 
 ## v1.14.1 (2026-12-11)
 

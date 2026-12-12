@@ -3,7 +3,7 @@ name: vibe-buddy
 description: "固化项目协作契约、进度与跨会话交接，产出开发项目只读审查、档案体检、档案检索与 EARS 需求澄清结论。Use when 用户说初始化项目、生成 AGENTS.md、同步进度、把踩的坑记下来、写交接文档、经验蒸馏、审查项目、审这次改动、只看安全、发版前检查、体检档案、查档案、找决策、哪条决策还有效、需求澄清、写成需求、EARS 或收尾，或直呼 vibe- 命令。"
 metadata:
   author: ErgeAIA
-  version: "1.14.1"
+  version: "1.15.0"
 ---
 
 # vibe-buddy
@@ -37,15 +37,14 @@ metadata:
 | 只读检索归档与活跃条目（ID / 主题 / 状态 / 领域） | 查档案 / 找决策 / 哪条还有效 / `vibe-find` | `references/find-archive.md`（只读） |
 | 一轮开发收尾（同步 + 蒸馏 + 交接） | 收尾 / 会话收尾 / `vibe-wrap` | 自审后按 triage 串行执行 `vibe-sync` → `vibe-distill` → `vibe-handoff` |
 
-- **对象分流**：`vibe-check` 查档案健康度，`vibe-find` 查档案内容，`vibe-audit` 查代码，`vibe-req` 做 EARS 归类（追问归 `grilling`，任务编译归 `qiao`）。仅说「检查一下这个项目」时先问一句查档案还是查代码。
-- **会话级文档地图**：`scripts/vibe_find.py --map` 只读复用现有分片索引，给当前状态头部、分片摘要、关注项与漂移状态；不自动建索引。
-- **`vibe-wrap` 验收口径**：自审四行齐全（产物清单 / 依据 / 风险 / 跳过原因码）；应写产物均落盘且 `updated` 为当日；跳过项带原因码；全程停顿 ≤1 次且仅发生在高风险动作。
+- **对象分流与只读探针**：`vibe-check` 查档案健康，`vibe-find` 查档案内容，`vibe-audit` 查代码，`vibe-req` 做 EARS（追问归 `grilling`，任务编译归 `qiao`）。遇裸调或「检查一下这个项目」等模糊意图，优先跑 `scripts/vibe_find.py --context` 给 1–3 条信号建议（不自动执行）；查会话状态地图用 `vibe_find.py --map`（只读、不建索引）。
+- **`vibe-wrap` 验收**：自审四行全、应写落盘且 `updated` 为当日、跳过项带原因码、停顿 ≤1 次且仅限高风险。
 
 ### @步骤2: 全局硬红线
 
 - 🔴 **自审闸、分级与高风险四类**：触发后先自审再动手（产物清单 / 依据 / 风险 / 跳过原因码），写前声明并入自审不逐文件重复。分级（T1/T2/T3）与高风险四类（覆盖既有文件 / 删除源文件 / `CLAUDE.md` 迁移 / 白名单外写入）见 `references/workflow-protocol.md` P1/P4/P11；无高风险连续执行到完，有高风险只停一次。🛑「停」= 只输出文字、不碰任何文件。
 - 🛑 **STOP · 目标类型前置判定**：`vibe-audit` / `vibe-check` 命中含 `SKILL.md` 且 frontmatter 有 `name` 的项目时，停止自审，只输出转交说明指向 `skill-workshop`；无法判定则停下问，不猜。
-- 🛑 **STOP · 前置缺失即停**：`vibe-sync` / `vibe-handoff` / `vibe-distill` / `vibe-audit` / `vibe-check` / `vibe-find` 遇 `docs/agents/` 缺失时引导先跑 `vibe-init`，绝不代建。
+- 🛑 **前置缺失分流**：遇 `AGENTS.md` / `docs/agents/` 缺失时，**写类**（`vibe-sync` / `vibe-handoff` / `vibe-distill` / `vibe-wrap`）停顿一次问用户是否先跑窄版 `vibe-init` 并同轮续跑；`vibe-audit` 另给「不落盘纯对话审查」选项；**纯只读档案类**（`vibe-check` / `vibe-find`）硬 STOP 引导先 `vibe-init`。绝不静默代建。
 - **分片先于写入，索引是生成物**：过程产物超 P10 阈值（行数或 200KB 字节闸，支持 `docs/agents/` 与 `docs/.ai/`）须先归档再写新条目，总条目守恒，编号取「活跃+归档」最大值。`archive/index.jsonl` 与 `INDEX.md` 仅由 `scripts/vibe_find.py --build` 生成禁手改；状态补录只写 `archive/status.jsonl`，不改历史正文、不按日期新旧自动判取代（口径见 P10）。
 - **终端命令白名单**：默认不跑命令，仅允许当前触发词对应的白名单子集（单一真源见 `references/command-policy.md`）；禁止构建、测试、安装依赖与 `git add/commit/push`。
 - **产物必须脱敏（单一真源）**：密钥、token、凭据、连接串、个人隐私一律不写入任何产物；发现即替换为占位符，无法安全脱敏则拒绝写入并说明原因。命令输出截断与脱敏细则见 `references/command-policy.md`，各工作流只引用本条，不复述。
@@ -76,7 +75,7 @@ metadata:
 | 归档与生成式索引 | `docs/agents/archive/`（含 `index.jsonl` / `INDEX.md`） | `vibe-sync` 归档并跑 `vibe_find.py --build`；`vibe-check`/`vibe-find` 只读 |
 | 可复用经验库 | `docs/agents/experience/`（含 `changelog.md` / `.distill-index.json`） | `vibe-distill`；正文可改写、历史靠 `changelog.md`，五要素缺一不可，按领域名分目录 |
 | 交接 / 审计报告 | `docs/handoff/handoff-YYYY-MM-DD[-slug].md` · `docs/agents/audit/audit-YYYY-MM-DD[-slug].md` | `vibe-handoff` · `vibe-audit`；永不覆盖，写完同步 frontmatter `updated` |
-| 仓库三件 | `<project>/CHANGELOG.md` · `.gitignore` · `README.md` | `changelog-manager` / `git-manager` / `shuxu`；`vibe-init` 只检测委托验收，`vibe-sync` 仅可追加已有 `CHANGELOG.md` |
+| 仓库三件 | `<project>/CHANGELOG.md` · `.gitignore` · `README.md` | `changelog-manager` / `git-manager` / `shuxu`；`vibe-init` 默认只检不代跑（显式要求才委托），`vibe-sync` 仅追加已有 `CHANGELOG.md` |
 
 ## 何时读 references
 

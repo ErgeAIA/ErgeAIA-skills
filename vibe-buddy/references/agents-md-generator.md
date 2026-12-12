@@ -15,7 +15,7 @@ AGENTS.md 每行必须且仅能命中五种句式之一，越界行删除或改�
 
 1. 命令原文：仅存在于代码块或表格"命令"列
 2. 表格行：`场景 | 命令 | 来源` 或 `现象 | 要求行为`
-3. 祈使句：动词开头、无主语、≤25 字
+3. 规则句：`IMPORTANT:` / `YOU MUST` / `禁止` 或动词开头祈使句（可带编号），单条 ≤55 字、一件事一行
 4. 指针：`见 <path/章节>` 单行
 5. 条件式指针：`- <触发条件> → 见 <path/章节>` 单行
 
@@ -32,7 +32,7 @@ AGENTS.md 每行必须且仅能命中五种句式之一，越界行删除或改�
 
 **括号出处扫描**：行内出现 `（YYYY-MM-DD …）` / `（用户裁决）` / `（某次评审决定）` 一类日期化出处标注 → 判 §6b N4，删括号、留规则本体。规则本身仍要留，删掉的是出处不是规则。
 
-## 2 路由（写文件前判定一次，并在产物头部注明模式）
+## 2 路由（写文件前判定一次，模式记入日志，产物头写 Schema 版本锚）
 
 只认可观测信号，逐项查证后按下表判定：
 
@@ -55,7 +55,7 @@ AGENTS.md 每行必须且仅能命中五种句式之一，越界行删除或改�
 - 模式之上先过**初始化状态机 A–E**（见 `references/init-agents-md.md`）：项目根存在 `CLAUDE.md` 的状态 C / D 走 §2b 受控迁移；**任何状态都不创建 `CLAUDE.md`**
 - 三个信号互相矛盾或无法查证 → 停下问用户，不自行归类
 
-产物头部写一行 HTML 注释，只填三者之一：`<!-- mode: 半程合成 -->`。**改动这行本身也算一次 AGENTS.md 改动，须留痕。**
+产物头部写一行 Schema 版本锚：`<!-- vibe-buddy:agents-schema 2 -->`（用于 `vibe-check` 区分模板结构代际，不写入仅属初始化历史的 `mode`；本次判出的 `mode` 记入 `docs/agents/agents-changelog.md` 与 `init-report.md`）。
 
 判为开源（存在 LICENSE/CONTRIBUTING）→ 层 B 追加许可限制与贡献约定。
 
@@ -158,7 +158,7 @@ AGENTS.md 每行必须且仅能命中五种句式之一，越界行删除或改�
   ````
 
   `vibe-audit` 的架构维度以这四段为基线：有基线时结论可指到「违反第 N 条依赖方向」；无基线时只能按目录边界粗判并**必须声明无基线**。
-- 仓库根三件**不在本树内**：`.gitignore` 归 `git-manager`、`CHANGELOG.md` 归 `changelog-manager`、`README.md` 归 `shuxu`；由执行顺序步骤 3 委托，本表不管
+- 仓库根三件**不在本树内**：`.gitignore` / `CHANGELOG.md` / `README.md` 默认只读探测并记入报告「可选跟进」，仅用户显式要求时按 `init-agents-md.md`「可选外围」节委托，本表不管
 
 ## 5 产物模板（严格填空，禁止增删章节）
 
@@ -169,12 +169,12 @@ AGENTS.md 每行必须且仅能命中五种句式之一，越界行删除或改�
 - `References` 禁止裸 `见 <path>`、禁止长说明与教程体、禁止任何两列及以上的宽表；确需宽表与成段说明的内容归项目根 `README.md`。「何时读」归本节，不再寄放 `Conventions`（该节只留维护动作约定与杂音归宿）
 - 占位符指向的文档若项目不存在（如无 PRD）→ **整项删掉，不留空占位**
 - 空表保留表头；无命令写占位，不写解释
-- `<!-- mode: -->` 只填 §2 判出的那一个值
+- 文件头原样保留 `<!-- vibe-buddy:agents-schema 2 -->`；`archive/INDEX.md` 指针在项目尚未产生归档时整行删掉（归档后由 `vibe-sync` 补回）
 
 ````markdown
 # AGENTS.md
 
-<!-- mode: 全新初始化|半程合成|已初始化优化 -->
+<!-- vibe-buddy:agents-schema 2 -->
 
 ## Permissions
 
@@ -202,9 +202,9 @@ YOU MUST 分阶段交付并经实测或用户验证后才宣称完成，既有�
 | ------------ | ----------------- |
 | docs/agents/ 写入纪律 | 进度/决策/bug/变更记录只追加不删历史（bug 用 BUG-NNN，契约变更记「旧值 → 处置 → 去处」）；experience/<领域>/ 正文可改写、历史记 changelog.md；改动任意文档同步 frontmatter updated 为当日 |
 | 交接文档同日多份 | 交接落 docs/handoff/handoff-YYYY-MM-DD-*.md；按文件名日期取最新（兼容 `YYYY-MM-DD` 与 `YYYYMMDD`），同日再取 frontmatter `updated` 最新者，仍不可判则列出问用户 |
-| 档案超阈值须归档 | 进度 >300 行、决策 >200 条、bug >100 条、handoff >30 份、audit >20 份时，先归档至 docs/agents/archive/ 再写新条目；归档只追加、总条数守恒、编号取全域最大 |
+| 档案超阈值须归档 | 进度 >300 行、决策 >200 条、bug >100 条、变更记录 >200 行、初始化报告 >3 节、handoff >30 份、audit >20 份，或单归档 >200KB 时，先归档至 docs/agents/archive/ 并重建索引再写新条目；归档只追加、总条数守恒、编号取全域最大 |
 | AGENTS.md 杂音归宿 | 变更日志 → CHANGELOG.md（无则 decision-log.md）；人读说明 → README.md（无则不写）；决策与踩坑 → decision-log.md / debug-log.md；执行流水 → init-report.md / project-progress.md |
-| 仓库文档归属 | README → shuxu；CHANGELOG 建骨架/改结构/归档 → changelog-manager（日常仅追加 `[Unreleased]`）；.gitignore → git-manager；其余角色只报缺口不代写 |
+| 仓库文档归属 | README.md / CHANGELOG.md / .gitignore 按既有规范独立维护，不与过程日志混写；已装 shuxu / changelog-manager / git-manager 时优先委托，未装时只报缺口或按需单改（CHANGELOG 日常仅追加 `[Unreleased]`） |
 
 ## References
 
@@ -215,10 +215,11 @@ YOU MUST 分阶段交付并经实测或用户验证后才宣称完成，既有�
 - 反复踩坑排查 → 见 docs/agents/debug-log.md：BUG-NNN 格式的根因与预防规则
 - 查 AGENTS 自身变更 → 见 docs/agents/agents-changelog.md：契约改动的「旧值 → 处置 → 新值」
 - 同领域可复用做法 → 见 docs/agents/experience/：按领域分的可复用经验沉淀
+- 查已归档旧决策或旧进度 → 见 docs/agents/archive/INDEX.md：历史分片索引与编号范围（无归档时删本行）
 
 ## Self-Maintenance
 
-<!-- §9 五条原文写入 -->
+<!-- §9 三条原文写入 -->
 ````
 
 ## 6 写入闸（每行过闸，不过闸不写入）
@@ -264,7 +265,7 @@ YOU MUST 分阶段交付并经实测或用户验证后才宣称完成，既有�
 
 另核对（逐条过，缺一不过）：
 
-- `<!-- mode: -->` 只填一个值
+- 文件头含 `<!-- vibe-buddy:agents-schema 2 -->`（`mode` 记入 `agents-changelog.md` 与 `init-report.md`，不写进 `AGENTS.md`）
 - `References` 与 `Permissions` 里出现的**每一条路径**都真实存在
 - `References` 每条为单行条件式指针 `- <何时读> → 见 <path>：<用途一句话>`：出现裸 `见 <path>`、无触发条件行、两列及以上宽表或教程体 → **不通过**（确需宽表与说明的，归项目根 `README.md`）
 - §6b 判定的每个杂音命中项都能说出归宿；说不出归宿的判为**不可写入**，不得留在本文件
@@ -289,8 +290,6 @@ YOU MUST 分阶段交付并经实测或用户验证后才宣称完成，既有�
 
 ## 9 自维护协议（原文写入产物 Self-Maintenance 节）
 
-1. 改变规则的 PR 须同步改本文件，否则视为规则漂移
+1. 改变规则、命令或目录边界时同步更新本文件，避免规则漂移
 2. 规则写入错误发生处最近作用域，monorepo 进对应子包
-3. 命令更名、重构后，提交前核对本文件并更新过期示例
-4. 随发布或固定周期清除失效条目
-5. 本文件修改走 PR/Review，与代码同等纪律
+3. 随发布或定期清理失效条目（存在 `CONTRIBUTING` 等多人协作规范时，按需附加 PR/Review 纪律）

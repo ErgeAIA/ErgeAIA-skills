@@ -35,11 +35,12 @@ known-limits: 白名单是文档自律，无运行时拦截；不覆盖各 IDE �
 | `git tag --list` | 判断是否已有发布 tag（决定 CHANGELOG 能否归档或取回滚点上一版本 tag） | 只读 | `vibe-init`、`vibe-release` |
 | `codegraph --version` | 判断是否已安装 | 只读 | `vibe-init` |
 | `codegraph status` | 补充索引信息，不作判定依据 | 只读 | `vibe-init` |
-| `git init` | 本项目非仓库时初始化 | 写 | `vibe-init` |
-| `codegraph init` | 已装且本项目无索引时建索引 | 写 | `vibe-init` |
+| `git init` | 本项目非仓库时初始化（默认只检不跑，仅用户显式要求时执行） | 写 | `vibe-init`（显式要求） |
+| `codegraph init` | 已装且本项目无索引时建索引（默认只检不跑，仅用户显式要求时执行） | 写 | `vibe-init`（显式要求） |
 | `python <技能目录>/scripts/vibe_find.py --build --root <项目根>` | 重建归档索引（`archive/index.jsonl` + `archive/INDEX.md`） | 写 | `vibe-sync` |
 | `python <技能目录>/scripts/vibe_find.py --check --root <项目根>` | 校验索引与记录层是否漂移 | 只读 | `vibe-check`、`vibe-find` |
 | `python <技能目录>/scripts/vibe_find.py --map [--limit <N>] [--json] --root <项目根>` | 只读输出当前状态、分片与关注项地图（不建索引、不改文件） | 只读 | `vibe-check`、`vibe-find` |
+| `python <技能目录>/scripts/vibe_find.py --context [--json] [--no-git] --root <项目根>` | 只读探测项目协作状态（A–E / schema / 阈值 / 外围缺口）与 1–3 条路由建议（允许未初始化项目、零写入） | 只读 | `vibe-init`、`vibe-check`、`vibe-find`、模糊意图路由 |
 | `python <技能目录>/scripts/vibe_find.py <检索词> --root <项目根>`（含 `--area` / `--status` / `--superseded` / `--supersedes` / `--kind` / `--since` / `--until` / `--needs-review` / `--limit` / `--json`） | 按 ID、主题、状态、取代关系、领域、时间区间回查档案条目与分片；`--needs-review` 只列正文显式待定的条目（只读，不改状态） | 只读 | `vibe-check`、`vibe-find` |
 
 索引脚本的三条纪律：

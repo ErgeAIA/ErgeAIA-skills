@@ -24,7 +24,7 @@ It manages **one project's** collaboration state, not the agent's own memory: ev
 
 | Trigger | Say it like this | What it does |
 |---|---|---|
-| `vibe-init` | Initialize this project / generate AGENTS.md | Checks Git (runs `git init` if absent), builds a codegraph index if needed, creates `AGENTS.md` and the full `docs/agents/` set plus `docs/handoff/`; migrates an existing `CLAUDE.md` into `AGENTS.md` and deletes the source only after verification; for half-initialized projects, preserves existing decisions first and fills only what is missing; emits an initialization report; delegates `.gitignore` / `CHANGELOG.md` / `README.md` to git-manager / changelog-manager / shuxu and verifies. |
+| `vibe-init` | Initialize this project / generate AGENTS.md | **Narrow core by default (7 steps)**: read-only environment probe, then create `AGENTS.md`, `docs/agents/`, and `docs/handoff/`; migrates existing `CLAUDE.md` into `AGENTS.md` and deletes the source only after verification; preserves existing decisions and sweeps noise before emitting an init report. `git init`, `codegraph init`, and `.gitignore` / `CHANGELOG.md` / `README.md` delegation are probe-only by default and run only when explicitly requested; write workflows missing prerequisites can run narrow `vibe-init` after one confirmation and resume in the same turn. |
 | `vibe-sync` | Sync progress / update project progress | Writes task state and verification results to `project-progress.md` (with a machine-readable ledger line), decisions to `decision-log.md`, root causes to `debug-log.md`, and fills the `Toolchain` / `Commands` tables in `AGENTS.md` when needed; archives before writing past a threshold. |
 | `vibe-handoff` | Hand off context / write a handoff | Creates `docs/handoff/handoff-YYYY-MM-DD[-slug].md`: expands only the four kinds of information unavailable elsewhere (verification status, next focus, blockers and failed paths, pending decisions), points to everything else; archives by quarter past 30 files. |
 | `vibe-distill` | Distill experience | Extracts practices that held repeatedly into domain-organized entries (claim / scope / why / how / counter-example, tiered 🔴🟡🟢) under `docs/agents/experience/`. |
@@ -41,8 +41,8 @@ vibe-buddy manages one project's collaboration archive: initialize the contract,
 
 | Scenario | Method | Example prompt |
 |---|---|---|
-| Initialize a project's archive | Check Git, create `AGENTS.md` and the full `docs/agents/` set | `Initialize this project's collaboration archive` |
-| Fill in repository hygiene | Detect `.gitignore` / `CHANGELOG.md` / `README.md`, delegate by owner and verify | `Initialize this project and fill in the missing .gitignore and CHANGELOG` |
+| Initialize a project's archive | Create `AGENTS.md` and core `docs/agents/` set (probe-only for extras) | `Initialize this project's collaboration archive` |
+| Explicitly fill repository hygiene | Delegate `.gitignore` / `CHANGELOG.md` / `README.md` on explicit request and verify | `Initialize this project and also fill in the missing .gitignore and CHANGELOG` |
 | Sync progress and decisions | Write this round's progress / decisions / pitfalls into `docs/agents/` | `Sync this round's progress and decisions` |
 | Write a cross-session handoff | Write a self-contained handoff when context is nearly full | `Context is nearly full, write a handoff for the next session` |
 | Distill reusable experience | Extract practices that held repeatedly into domain entries | `Distill the practices that held repeatedly this round` |
@@ -55,7 +55,7 @@ vibe-buddy manages one project's collaboration archive: initialize the contract,
 | Check before release | Walk the six gates, give version rationale and rollback point, touch nothing | `Check everything before release` |
 | Record a release | Record version / tag / HEAD / rollback command in progress | `Record this release as 1.2.0` |
 | Boundary: Skill project review | Projects containing `SKILL.md` go to skill-workshop | `Review this skill project.` (goes to skill-workshop) |
-| Boundary: CHANGELOG normalization | Creating / restructuring / archiving `CHANGELOG` goes to changelog-manager; init triggers creation | `Normalize this CHANGELOG.` (goes to changelog-manager) |
+| Boundary: CHANGELOG normalization | Creating / restructuring / archiving `CHANGELOG` goes to changelog-manager; `vibe-init` probes only by default and delegates on explicit request | `Normalize this CHANGELOG.` (goes to changelog-manager) |
 | Boundary: README / ignore rules | README generation or optimization goes to shuxu; `.gitignore` changes go to git-manager | `Write a README` / `Ignore these build outputs` (go to shuxu / git-manager) |
 
 ## Recording and distilling are different jobs
@@ -81,11 +81,11 @@ Reason: `AGENTS.md` is injected into the runtime every session — **the only la
 ```
 <project>/
 ├── AGENTS.md                        # Rule contract (six fixed sections), the single project-level contract source
-├── .git/                            # Created by vibe-init when absent
-├── .gitignore                       # Ignore rules, maintained by git-manager
-├── CHANGELOG.md                     # Created by changelog-manager, appended by vibe-sync
-├── README.md                        # Project description, generated or optimized by shuxu
-├── .codegraph/                      # Created when codegraph is installed and no index exists
+├── .git/                            # Probe-only by default; git init on explicit request
+├── .gitignore                       # Delegated to git-manager on explicit request
+├── CHANGELOG.md                     # Delegated to changelog-manager on explicit request
+├── README.md                        # Delegated to shuxu on explicit request
+├── .codegraph/                      # Probe-only by default; codegraph init on explicit request
 └── docs/
     ├── agents/
     │   ├── project-progress.md      # Live progress, read at session start
@@ -119,7 +119,7 @@ Reason: `AGENTS.md` is injected into the runtime every session — **the only la
 - **Requirement translation**: Turning vague needs into a structured PRD belongs to requirement-side skills; turning casual requests into EARS testable items belongs to `vibe-req`.
 - **Task planning**: Backlog breakdown, scheduling, progress tracking belong to planning skills.
 - **Git operations**: Commit, branch, merge belong to Git skills.
-- **Changelog system**: Creating, normalizing, and archiving `CHANGELOG.md` belongs to changelog-manager (init triggers creation); `vibe-sync` only appends user-visible changes to an **existing** one.
+- **Changelog system**: Creating, normalizing, and archiving `CHANGELOG.md` belongs to changelog-manager (`vibe-init` probes only by default and delegates on explicit request); `vibe-sync` only appends user-visible changes to an **existing** one.
 - **Document writing**: README, design docs, and other human-facing documents belong to writing skills.
 - **Spec management**: Specification and change lifecycles belong to the corresponding spec systems.
 - **Skill project review**: Quality audit / refactor / evaluation of Agent Skills belongs to skill-workshop; `vibe-audit` only handles development projects (front-end / back-end / web).
@@ -144,7 +144,7 @@ vibe-buddy/
 │       ├── README.md
 │       └── changelog.md
 ├── scripts/
-│   ├── vibe_find.py                      # Archive index generation, document maps + retrieval
+│   ├── vibe_find.py                      # Archive index generation, context probe, document maps + retrieval
 │   └── tests/test_vibe_find.py           # Unit tests for the index script
 └── references/
     ├── workflow-protocol.md              # Shared workflow protocol
@@ -158,7 +158,7 @@ vibe-buddy/
     ├── audit-project.md                  # Read-only audit contract
     ├── audit-checklist.md                # Audit checklist: 10 code smells + 12 security checks
     ├── release-checklist.md              # Release governance contract
-    ├── check-artifacts.md                # Read-only archive checkup (10 items)
+    ├── check-artifacts.md                # Read-only archive checkup (10 items + format/truth/threshold drift routing)
     ├── find-archive.md                   # vibe-find: read-only retrieval over archive entries
     ├── ears-clarify.md                   # vibe-req: four elevation questions + EARS patterns
     └── trigger-test-set.md               # Trigger regression set
@@ -166,4 +166,4 @@ vibe-buddy/
 
 ## Version
 
-Current version: **v1.14.1** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).
+Current version: **v1.15.0** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).

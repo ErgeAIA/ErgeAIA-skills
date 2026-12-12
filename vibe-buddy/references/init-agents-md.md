@@ -1,6 +1,6 @@
 ---
 name: init-agents-md
-description: vibe-init 的执行契约：执行顺序、前置检查、Git 检查、状态机与路由、决策保全、CLAUDE 受控迁移、AGENTS 唯一源校验、过程文档落点、Codegraph 集成、初始化报告。
+description: vibe-init 的执行契约：窄职责核心 7 步（只读探测、状态机 A–E、决策保全、CLAUDE 受控迁移、AGENTS 唯一源校验、过程文档、初始化报告）、可选外围（仓库三件委托 / Git / Codegraph）与前置缺失续跑契约。
 trigger-when: 用户说「初始化项目」「生成 AGENTS.md」「vibe-init」，或项目需要建立协作契约、补齐缺失过程文档时
 role: workflow
 reads-from:
@@ -22,11 +22,11 @@ writes-to:
   - <project>/docs/agents/project-overview.md（可选）
   - <project>/docs/agents/experience/.gitkeep
   - <project>/docs/handoff/.gitkeep
-  - <project>/CHANGELOG.md（委托 changelog-manager 建立；仅 relocate 迁出时由本技能追加）
-  - <project>/README.md（委托 shuxu 生成或优化；仅 relocate 迁出时由本技能追加）
-  - <project>/.gitignore（委托 git-manager；本技能不直接写）
-  - <project>/.git/（仅 git init）
-  - <project>/.codegraph/（仅 codegraph init）
+  - <project>/CHANGELOG.md（仅用户显式要求时委托 changelog-manager 建立；或 relocate 迁出时由本技能追加）
+  - <project>/README.md（仅用户显式要求时委托 shuxu 生成或优化；或 relocate 迁出时由本技能追加）
+  - <project>/.gitignore（仅用户显式要求时委托 git-manager；本技能不直接写）
+  - <project>/.git/（仅用户显式要求时 `git init`）
+  - <project>/.codegraph/（仅用户显式要求时 `codegraph init`）
 known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；不改运行态配置
 ---
 
@@ -38,16 +38,11 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 
 让一个从未见过本项目的 agent，读完 `AGENTS.md` 就知道：能做什么、用什么命令、遵守什么约定、去哪看进度与决策，以及**每完成一次任务必须同步哪些文档**。
 
-一次初始化必须产出完整集合：
+一次初始化的**核心必产集合**（单技能闭环，不依赖外部技能与写命令）：
 
 ````text
 <project>/
 ├── AGENTS.md                        # 唯一项目级协作契约源
-├── .gitignore                       # 委托 git-manager 建立
-├── CHANGELOG.md                     # 委托 changelog-manager 建立（只含 Unreleased）
-├── README.md                        # 委托 shuxu 生成或优化
-├── .git/                            # 无仓库时 git init 建立
-├── .codegraph/                      # 已装 codegraph 且无索引时建立
 └── docs/
     ├── agents/
     │   ├── project-progress.md      # 进度，每次会话更新
@@ -61,51 +56,57 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
     └── handoff/                     # 交接文档
 ````
 
-## 执行顺序
+**可选外围（默认只读探测、记入报告「可选跟进」，仅用户显式要求时执行）**：`<project>/.git/`（`git init`）、`<project>/.codegraph/`（`codegraph init`）、`<project>/.gitignore`（委托 `git-manager`）、`<project>/CHANGELOG.md`（委托 `changelog-manager`）、`<project>/README.md`（委托 `shuxu`）。
 
-按此顺序执行；某步失败记入报告后继续，不中断。**步骤可合并、可跳过，但产出物清单不可缺**——跳过某步必须在终止回复写明跳过的步骤与依据（例：状态 A 无旧契约 → 跳过决策保全）。
+## 执行顺序（核心 7 步）
+
+按此顺序执行；某步失败记入报告后继续，不中断。**步骤可合并、可跳过，但核心产物清单不可缺**——跳过某步必须在终止回复写明跳过的步骤与依据（例：状态 A 无旧契约 → 跳过决策保全）。
 
 | 序 | 步骤 | 说明 |
 | -- | ---- | ---- |
-| 1 | 前置检查 | 可写性、monorepo 判定 |
-| 2 | Git 检查 | 仓库检测，必要时 `git init` |
-| 3 | 仓库卫生检查与补齐 | `.gitignore` / `CHANGELOG.md` / `README.md` 缺失时委托对应技能并验收 |
-| 4 | 状态识别与路由 | 按初始化状态机 A–E 判定 |
-| 5 | 决策保全与杂音清扫 | 状态 B / C / D / E 必做（判定依据见下）；含存量杂音扫描与 `relocate` 迁出 |
-| 6 | 状态迁移 / 生成 AGENTS.md | 全新 / 增量走生成规范；迁移先写目标、验证目标、后删源 |
-| 7 | 建立过程文档 | 复制模板，补齐缺口 |
-| 8 | AGENTS 唯一源校验 | 实读复核 + 迁移留痕核对（见「AGENTS 唯一源校验」节） |
-| 9 | Codegraph 集成 | 检测索引，或给出安装建议 |
-| 10 | 初始化报告 | 汇总本次全部操作（含迁移处置计数） |
-| 11 | 终止回复 | 按格式回报（含迁移结果与源文件处置） |
+| 1 | 前置与环境只读探测 | 可写性、monorepo、点目录规则文件、`.git/`、仓库三件存在性、`.codegraph/`（纯只读，零写副作用、零外部技能调用） |
+| 2 | 状态识别与路由 | 按初始化状态机 A–E 判定 |
+| 3 | 决策保全与杂音清扫 | 状态 B / C / D / E 必做（判定依据见下）；含存量杂音扫描与 `relocate` 迁出 |
+| 4 | 状态迁移 / 生成 AGENTS.md | 全新 / 增量走生成规范；迁移先写目标、验证目标、后删源 |
+| 5 | 建立过程文档 | 复制模板，补齐 `docs/agents/` 与 `docs/handoff/` 缺口 |
+| 6 | AGENTS 唯一源校验 | 实读复核 + 迁移留痕核对（见「AGENTS 唯一源校验」节） |
+| 7 | 初始化报告与终止回复 | 汇总操作 + 列出可选外围缺口（若用户显式要求补齐外围，则在步骤 5 后按「可选外围」节执行并写入同一份报告） |
 
-## 前置检查
+## 前置与环境只读探测（步骤 1）
 
-| 检查项 | 不通过时 |
+优先单命令只读探测，一次拿到目标类型、初始化状态机（A–E）、`AGENTS.md` schema 版本、点目录规则文件、过程档案缺口与外围状态（零写入，允许在未初始化项目运行）：
+
+```bash
+python <技能目录>/scripts/vibe_find.py --context --root <项目根>
+```
+
+**脚本不可用时的降级契约**：首次调用失败不重试，直接向用户说明「探针脚本未运行，改为手工只读检查」，按下方逐项检查继续，不阻断初始化。
+
+| 检查项 | 处置 |
 |---|---|
 | 项目根是否已有 `AGENTS.md` / `CLAUDE.md`（含点目录逐查，不得只看列目录工具的默认输出） | 按下方「初始化状态机 A–E」路由；判入迁移态时先保全再处置 |
 | agent 目录内是否已有规则文件（`.claude/`、`.codex/`、`.zcode/`、`.cursor/rules/` 等） | 有 → 纳入决策保全，按既有约定处置；**含点目录必须查，不能只看列目录工具的默认输出** |
 | `docs/agents/` 与 `docs/handoff/` 是否已存在 | 存在 → 只补缺失的文件，已存在的一字不动 |
-| 项目根 `.gitignore` / `CHANGELOG.md` / `README.md` 是否存在 | 缺失项按「仓库卫生检查与补齐」委托，已存在的一字不动 |
+| 项目根 `.git/`、`.codegraph/`、`.gitignore` / `CHANGELOG.md` / `README.md` 是否存在 | **默认只读记录存在性**，缺失项汇总进 `init-report.md` 的「可选跟进」；仅用户显式要求补齐时才进入下方「可选外围」节执行 |
 | 项目根与 `docs/` 是否可写 | 不可写 → 停下报告，不写任何部分文件 |
 | 目标项目是否为 monorepo | 是 → 各子包独立 `AGENTS.md`，根文件只留全局标准 |
 
-## Git 检查
+## 可选外围（默认只检不代跑，仅用户显式要求时执行）
 
-先只读检测：`git rev-parse --is-inside-work-tree`。
+当用户明确说「顺便初始化 Git / 建 codegraph 索引 / 补齐仓库三件」时，才执行对应子项；**外围项未执行或未完成不阻塞核心初始化完成**。
 
-- 已是仓库 → 跳过，报告写「已存在仓库，跳过」
-- 不是仓库 → 执行 `git init`，报告写「已初始化仓库，默认分支 <分支名>」——分支名读 `<project>/.git/HEAD` 的 `ref: refs/heads/<名称>`，`git init` 的输出不含分支名，不得凭经验填 `main` / `master`
-- 不执行 `git add` / `commit` / `push`
-- 失败不阻塞，记「失败 + 原因」后继续
+### Git 与 Codegraph
 
-命令白名单、Codegraph 判定与失败处理细则见 `references/init-env-checks.md`。
+判定逻辑与失败处理见 `references/init-env-checks.md`：
 
-## 仓库卫生检查与补齐（执行顺序步骤 3）
+- **默认（只读）**：运行 `git rev-parse --is-inside-work-tree` 与 `codegraph --version` 并检查项目根 `.codegraph/`，仅记录状态；缺失项记入报告「可选跟进」。
+- **显式要求时**：非仓库才执行 `git init`（分支名读 `.git/HEAD`，不凭经验填 `main`/`master`，不 `add`/`commit`/`push`）；已安装且有代码无索引才执行 `codegraph init`（不执行 `codegraph install`/`uninstall`）。
 
-三件仓库根产物各有唯一写者，本技能只做「检测 → 委托 → 验收 → 留痕」，不代写：
+### 仓库卫生补齐（委托相邻技能）
 
-| 产物 | 缺失时 | 已存在时 | 验收判据 |
+三件仓库根产物各有唯一写者，本技能不代写：
+
+| 产物 | 缺失时（仅显式要求时委托） | 已存在时 | 验收判据 |
 | ---- | ------ | -------- | -------- |
 | `.gitignore` | 交 `git-manager` 按技术栈生成 | 只记录，不改 | `git ls-files -ci --exclude-standard` 为空 |
 | `CHANGELOG.md` | 交 `changelog-manager +init` 建骨架 | 只记录，不改 | 含 `[Unreleased]`，无版本号节 |
@@ -122,7 +123,7 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 | `CHANGELOG.md` | 项目名；可见性（私有 / 开源）；是否已有 `CHANGELOG.md`；是否已有 tag；`.changelog-manager.json` 是否存在 |
 | `README.md` | 清单文件键值与 scripts；入口与主要命令（带 `文件:行`）；可见性；主语言 |
 
-3. 对方未执行或未完成 → 标「待补」并写明卡在哪一步，**不算初始化完成**。
+3. 对方未执行或未完成 → 标「待补」并写明卡在哪一步，写入报告，**不推翻核心初始化完成态**。
 4. 完成后本技能实读复验，结论写入 `init-report.md`。
 
 口径：
@@ -131,7 +132,22 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 - `.gitignore` 只追加不重写；新规则命中已追踪文件时逐条报告，**不自动 untrack**（忽略规则不会取消追踪）。
 - `README.md` 的可见性或语言无法判定时，`shuxu` 会停在其动笔前 CHECKPOINT；此时只交证据包并标「待补」。
 - 项目不是 Git 仓库 → 跳过 `.gitignore` 项记「无仓库」，另外两项照常。
-- **幂等**：三件均已存在且本轮未发生任何委托动作时，不追加 `init-report.md` 小节，只在终止回复写「仓库卫生：无变更」。
+- **幂等**：未发生任何委托动作时，报告只记只读扫描结论（缺项列进「可选跟进」）。
+
+## 前置缺失续跑契约（Resume Gate）
+
+当其他工作流发现项目缺少 `AGENTS.md` 或 `docs/agents/` 时，不静默代建，也不再一刀切死胡同中断，按调用方读写性质分流：
+
+| 调用方 | 缺失时动作 | 续跑规则 |
+| --- | --- | --- |
+| 写过程档案类：`vibe-sync` / `vibe-handoff` / `vibe-distill` / `vibe-wrap` | 停顿一次询问：「该项目尚未初始化（缺 `AGENTS.md` / `docs/agents/`）。是否先执行窄版 `vibe-init`（仅建契约与 `docs/agents/`，不动仓库三件与 Codegraph），完成后同轮自动续跑 `<原命令>`？」 | 用户同意 → 跑完核心 7 步并通过完成闸（`AGENTS.md` 与 `docs/agents/` 实读就位）→ **同轮直接续跑原命令**，不重跑步骤 1 只读探测，最终合并输出一次终止回复 |
+| 代码审查类：`vibe-audit` | 提供二选一：① 先跑窄版 `vibe-init` 再落盘审计报告；② **不初始化、不落盘**，直接在对话内输出只读审查结论 | 选 ① 走续跑；选 ② 零写入直接完成审查 |
+| 纯只读档案类：`vibe-check` / `vibe-find` | **保持硬 STOP**（无档案可检/可查，引导先跑 `vibe-init`） | 不续跑 |
+
+约束：
+
+- 续跑触发的 `vibe-init` **强制走窄模式**（不触发仓库三件委托、不跑 `git init` / `codegraph init`），避免偏离用户原任务。
+- 若同时检测到 `CLAUDE.md`（状态 C/D，属 P4 高风险），必须在该次确认里**一并说明**迁移与删源风险，仍遵守「全程高风险停顿 ≤1 次」。
 
 ## 状态识别与路由（写文件前判定一次）
 
@@ -147,7 +163,7 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 | D AGENTS + CLAUDE 并存 | 两者都存在 | 已初始化优化 + 受控迁移 | 以 `AGENTS.md` 为主源，把 `CLAUDE.md` 有效规则合并进去，冲突裁决留痕后删除 `CLAUDE.md` |
 | E AGENTS + `.claude/` | 有 `AGENTS.md`，无 `CLAUDE.md`，项目存在 `.claude/` | 已初始化优化 | 继续以 `AGENTS.md` 为项目根协作契约；`.claude/` 内规则文件只作为决策保全输入纳入；**不因 `.claude/` 存在而创建 `CLAUDE.md`** |
 
-- 状态机先于模式：先对号入座，再落 `<!-- mode: -->`。mode 行仍只填 §2 三值之一（C 落 `半程合成`、D 落 `已初始化优化`），迁移性质记入 `init-report.md` 与 `agents-changelog.md`，**不新增第四个 mode 值**。
+- 状态机先于模式：先对号入座，再确定模式（仅填 §2 三值之一：C 落 `半程合成`、D 落 `已初始化优化`），模式与迁移性质记入 `init-report.md` 与 `agents-changelog.md`（**不新增第四个 mode 值**）；`AGENTS.md` 文件头只写 Schema 版本锚 `<!-- vibe-buddy:agents-schema 2 -->`。
 - 状态 B / E 不得因为「运行时已支持 `AGENTS.md`」就新建 `CLAUDE.md`。
 - 判为开源项目（存在 `LICENSE` / `CONTRIBUTING`）→ 层 B 追加许可限制与贡献约定。
 
@@ -305,7 +321,7 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 
 闸门不过时，终止回复必须写明：**迁移未完成，原 CLAUDE.md 保留**。后续步骤照常继续，但不得宣称迁移完成。
 
-## AGENTS 唯一源校验（执行顺序步骤 8）
+## AGENTS 唯一源校验（执行顺序步骤 6）
 
 校验靠实读与核对，不是纯字符串匹配：
 
@@ -317,14 +333,13 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 
 校验失败 → 按失败模式处理：能修复的当场修复并复验；不能修复的列明未过项，不宣称完成。
 
-## Codegraph 集成
+## Codegraph 检测（归属「可选外围」）
 
 判定顺序：先 `codegraph --version` 查安装，再看**项目根下 `.codegraph/` 是否存在**判定本项目索引（`codegraph status` 只用于展示统计，其退出码不参与判定；祖先目录的索引属于父项目，不算本项目已有索引）。
 
-- 已安装且无索引、项目有代码 → 执行 `codegraph init`
-- 已安装且已有索引 → 跳过
-- 未安装 → 不执行，在报告「建议」小节写清用途、安装命令与初始化命令
-- 不执行 `codegraph install` / `uninstall`（会改写各 agent 配置）
+- **默认（只读）**：记录已安装/未安装、已有/无索引，缺失项记入报告「可选跟进」，**不自动跑 `codegraph init`**。
+- **用户显式要求建索引时**：已安装且无索引、项目有代码 → 执行 `codegraph init`；未安装 → 在报告「可选跟进」写清用途、安装命令与初始化命令。
+- 始终不执行 `codegraph install` / `uninstall`（会改写各 agent 配置）。
 
 完整判定表、建议文案与失败处理见 `references/init-env-checks.md`。
 
@@ -341,22 +356,18 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 
 | 步骤 | 动作 | 目标 | 结果 | 备注 |
 | ---- | ---- | ---- | ---- | ---- |
-| 前置检查 | 检查可写性与 monorepo | <项目根> | 完成 | — |
-| Git 检查 | 缺失仓库则初始化 | `<project>/.git` | 完成 / 跳过 / 失败 | — |
-| 仓库卫生 | `.gitignore` 检测与委托 | `<project>/.gitignore` | 完成 / 已存在跳过 / 待补 | `git ls-files -ci --exclude-standard` 为空 |
-| 仓库卫生 | `CHANGELOG.md` 检测与委托 | `<project>/CHANGELOG.md` | 完成 / 已存在跳过 / 待补 | 含 `[Unreleased]`，无版本号节 |
-| 仓库卫生 | `README.md` 检测与委托 | `<project>/README.md` | 完成 / 已存在跳过 / 待补 | — |
+| 前置探测 | 可写性、monorepo 与外围只读检查 | <项目根> | 完成 | — |
 | 状态识别 | 三信号查表 | — | 完成 | 判定为 <模式> |
 | 决策保全 | 既有约定五态处置 | `docs/agents/agents-changelog.md` | 完成 / 跳过 | N 条 |
 | 契约生成 | 生成或增量维护 | `AGENTS.md` | 完成 | N 行；杂音扫描命中 M 段（迁出 / 删除） |
 | 过程文档 | 复制模板、补齐缺口 | `docs/agents/*` | 完成 | 新建 X / 跳过 Y |
 | 契约迁移 | `CLAUDE.md` → `AGENTS.md`（状态 C / D） | 源 `<project>/CLAUDE.md` → `AGENTS.md` | 完成 / 跳过 / 失败（保留源） | keep N / update N / merge N / drop N / relocate N；冲突待确认 N |
-| Codegraph | 索引检测与初始化 | `<project>/.codegraph` | 完成 / 跳过 / 未执行 | — |
-| 其他技能 | 依赖安装等 | — | 未执行 | 由用户或其他技能执行 |
+| 可选外围 | Git / 仓库三件 / Codegraph（仅显式要求时执行） | — | 只读记录 / 完成 / 待补 | 缺项见下方可选跟进 |
 
-### 建议
+### 可选跟进
 
-- <未安装 codegraph 时写用途、安装命令、初始化命令>
+- <缺失的仓库三件（可按需交 `git-manager` / `changelog-manager` / `shuxu`）>
+- <非 Git 仓库或未建 `.codegraph/` 时的说明与命令>
 - <其他需用户决策的事项>
 ````
 
@@ -385,7 +396,7 @@ known-limits: 不建 CLAUDE.md；不做代码迁移；不跑构建与测试；�
 
 1. 状态（A–E）+ 依据信号；`AGENTS.md` 路径与行数
 2. 自检门是否全过；迁移执行结果（状态 C/D 才有：五态计数、`CLAUDE.md` 是否已删、未删卡在哪条闸）
-3. 三件仓库产物的处置（存在跳过 / 委托完成 / 待补及卡点）+ 报告路径
+3. 可选外围缺口（缺失的仓库三件 / Git / Codegraph；无则写「无」）+ 报告路径
 4. 待确认项（无则写「无」）
 
 杂音扫描的逐段归宿、各过程文档建立情况、Git/Codegraph 结果**只写报告**——这些在对话里展开没人读，也让真正需要你决策的那几行被埋掉。

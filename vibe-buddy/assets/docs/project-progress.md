@@ -4,8 +4,7 @@ type: project-progress
 project: <工程标识>
 updated: YYYY-MM-DD
 description: >
-  项目开发进度实时记录：阶段、分支、代码状态、最近进展。每次会话更新。
-  AI 在本文件新增进展或修改当前状态后，必须同步更新 frontmatter 的 updated 字段为当日日期（YYYY-MM-DD）。
+  项目开发进度实时记录（每次会话更新，改动后同步 frontmatter updated 为当日）。
 ---
 
 # Project Progress
@@ -13,7 +12,7 @@ description: >
 > 记录当前任务状态、分支和最近进展。每次会话更新。
 > 新进展插在「当前状态」之后、旧「最后更新」之前。
 > 每条进展末尾加一行机读台账 `<!-- vibe: produced=... skipped=... level=T1|T2|T3 -->`：`produced` 写本轮写了哪些产物，`skipped` 写「产物:原因码」（无跳过时留空但字段保留），`level` 写任务档位。
-> 活跃文件超 300 行时，先把最旧整段归档到 `docs/agents/archive/progress-YYYY-MM.md`，再写新条目；归档只追加，归档条数 + 活跃条数必须守恒。
+> 活跃文件超 300 行或单归档 >200KB 时，先把最旧整段归档到 `docs/agents/archive/progress-YYYY-MM.md` 并重建索引，再写新条目；归档只追加，归档条数 + 活跃条数必须守恒。
 
 ---
 
