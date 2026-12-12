@@ -7,7 +7,11 @@ skill-workshop 所有值得注意的变更都记录在此文件中。
 
 > 早期（v1.21.0 之前）的详细变更历史见 `git` 提交记录；本文件仅保留近期若干版本的精简记录。
 
-## [Unreleased]
+## [2.9.0] - 2026-12-12 · 第一性原理瘦身、文档收敛与校验器加固
+
+### 变更
+
+- **文档体系收敛（4 份正交 references + 精简主文档）**：将高度重叠的 `references/core-method.md` 与 `references/review.md` 合并去重为单一 `references/audit.md`（9.7 KB，较原两份合计 18.9 KB 缩减 49%）；压缩 `SKILL.md` 至 88 行 / 6.8 KB（较 v2.8.0 146 行 / 11.5 KB 缩减 41%），全套同步 `README.md` 与 `references/optimization.md` 引用。
 
 ### 修复
 

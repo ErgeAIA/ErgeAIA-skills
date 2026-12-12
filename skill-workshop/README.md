@@ -4,16 +4,16 @@
   <img src="assets/banner.svg" alt="skill-workshop" width="100%">
 </p>
 
-**v2.8.0** · Agent Skill 全生命周期工作台：创建、评审、优化、重构、校验、打包，从明确任务与边界到验证结果形成闭环。
+**v2.9.0** · Agent Skill 全生命周期工作台：创建、评审、优化、重构、校验、打包，从明确任务与边界到验证结果形成闭环。
 
-设计原则：最低审查成本发现致命缺陷；**Fast/Deep/Eval**（≡ L0/L1/L2）风险驱动分级；判断框架见 `core-method.md`（Core Task、证据链、规则生命周期、删除优先）；优化方法见 `optimization.md`；规则 HARD / CONDITIONAL / HEURISTIC / EXPERIMENTAL / ARCHIVED；**校验判据按来源分级**（官方 spec / 有后果的仓约定 = HARD，纯风格与已归档作者体系 = advisory，见 `validation.md`）。
+设计原则：最低审查成本发现致命缺陷；**Fast/Deep/Eval**（≡ L0/L1/L2）风险驱动分级；统一审计与判断框架见 `audit.md`（Core Task、证据链、规则生命周期、删除优先、T/E/C、P0/P1/P2 与报告结构）；优化方法见 `optimization.md`；**校验判据按来源分级**（官方 spec / 有后果的仓约定 = HARD，纯风格 = advisory，见 `validation.md`）。
 
 ## 四种模式（职责不混）
 
 | 模式 | 意图 | 路径 | 产出 |
 | --- | --- | --- | --- |
 | **CREATE** | 做一个新 skill | `references/creation.md` + CLI `init` | SKILL.md 骨架 |
-| **AUDIT** | 判断**有没有问题** | Fast/Deep + `references/review.md` | 报告（证据化 findings），**不改文件** |
+| **AUDIT** | 判断**有没有问题** | Fast/Deep + `references/audit.md` | 报告（证据化 findings），**不改文件** |
 | **OPTIMIZE** | 理解之后**真正重构** | `references/optimization.md`（全量读 → 目标架构 → 处置表 → 改文件 → 回归） | 改进后的技能 + Before/After |
 | **VALIDATE** | 机器结构检查 | CLI `spec` + `validate` | PASS/FAIL（**不判语义质量**） |
 
@@ -56,9 +56,8 @@ python scripts/tests/test_validator.py
 | 文件 | 用途 |
 | --- | --- |
 | [SKILL.md](SKILL.md) | AI 运行时主文档（路由 + 硬约束） |
-| [references/core-method.md](references/core-method.md) | 审计判断框架（Core Task、生命周期、删除优先） |
+| [references/audit.md](references/audit.md) | 统一审计与判断框架（Core Task、Fast/Deep/Eval、T/E/C、生命周期、删除优先、P0/P1/P2、报告结构） |
 | [references/creation.md](references/creation.md) | 极简创建规范与模板 |
-| [references/review.md](references/review.md) | Fast/Deep/Eval、T/E/C、证据格式、P0/P1/P2、报告结构 |
 | [references/optimization.md](references/optimization.md) | 优化模式：全量读取、运行机制建模、目标架构、资产处置、重写、回归、Before/After |
 | [references/validation.md](references/validation.md) | 格式与安全闸门、N/A |
 | [scripts/tests/test_validator.py](scripts/tests/test_validator.py) | validator 自身回归测试（结构契约 + 反词法评分） |

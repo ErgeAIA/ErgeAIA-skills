@@ -6,7 +6,7 @@ description: Optimize 模式权威方法论：全量读取运行时资产、还�
 
 # 优化方法（optimization）
 
-判断框架（Core Task 锚点 + 五项、六类问题、规则生命周期、删除优先与处置标记、证据格式）在 `core-method.md`，本文件**只规定如何把诊断转化为真实优化**，不复制判据。
+判断框架（Core Task 锚点 + 五项、六类问题、规则生命周期、删除优先与处置标记、证据格式）在 `audit.md`，本文件**只规定如何把诊断转化为真实优化**，不复制判据。
 
 ## 0. Audit ≠ Optimize
 
@@ -28,7 +28,7 @@ description: Optimize 模式权威方法论：全量读取运行时资产、还�
 - **修复响应阶梯**：发现一个错误时，响应顺序 = 更好的正例/反例 > 核心原则 > 软性建议 > Hard Rule。第一反应永远不是「加一条规则」——先问：是否缺一个正反例、是否旧规则本身致错、该判断是否本应留给模型、能否删一条旧规则。只有真正不可违反的边界才允许新增 HARD。
 - 不以新增内容多少衡量优化成果。`300 行 → 180 行` 不一定更好，`180 → 220` 也可能更好；只看 Core Task、Trigger、Execution、Output、Safety、Context 六项是否改善。
 - 不摊派资产：无脚本可以很优秀；无 eval/Gotchas/FAQ 不是缺陷。
-- 删除优先顺序见 `core-method.md` §删除优先与 HARD 防火墙。
+- 删除优先顺序见 `audit.md` §删除优先与 HARD 防火墙。
 
 ## 2. 八步流程（固定顺序，不是新增流水线编号）
 
@@ -39,7 +39,7 @@ description: Optimize 模式权威方法论：全量读取运行时资产、还�
 
 | 步 | 动作 | 产物 |
 | --- | --- | --- |
-| Understand | 回答：服务谁 / 何时调用 / 给什么 / 做什么 / 得到什么 | Core Task 锚点 + 五项（`core-method.md` §Core Task Definition） |
+| Understand | 回答：服务谁 / 何时调用 / 给什么 / 做什么 / 得到什么 | Core Task 锚点 + 五项（`audit.md` §第一性问题与 Core Task Definition） |
 | Inventory | 全量读运行时资产并列体量 | 资产地图 + 每项处置候选（§5） |
 | Model | 还原真实运行机制（§3） | Runtime Flow |
 | Diagnose | 只找影响用户结果的问题（§4） | Evidence-First findings |
@@ -68,7 +68,7 @@ Trigger → Input → Decision/Routing → Core Work → Tools(References/Script
 
 ## 4. Diagnose：只报影响结果的证据
 
-- 问题必须归入 `core-method.md` 的六类；每条 finding 用 `core-method.md` §Evidence-First 的五元组（含 `Confidence` 三态 `CONFIRMED / INFERRED / UNKNOWN`），本文件不另立格式。
+- 问题必须归入 `audit.md` 的六类；每条 finding 用 `audit.md` §证据纪律（Evidence-First）的五元组（含 `Confidence` 三态 `CONFIRMED / INFERRED / UNKNOWN`），本文件不另立格式。
 - 无证据不得写成确定缺陷，只能记 **Hypothesis**。
 - 禁止产出「标题是否更漂亮 / 这段是否更专业 / 要不要加一节 / 要不要加 checklist / 要不要加例子」类风格 finding，除非能连到触发、执行、输出、安全、维护或上下文成本的实际影响。
 
@@ -76,7 +76,7 @@ Trigger → Input → Decision/Routing → Core Work → Tools(References/Script
 
 判膨胀不看条数，看**这些规则是否在同一种失败上各说一遍**：是 → 合并为一个原则；只有当任务、失败、条件、处理四者不同时才保留多条。
 
-新增 HARD 前必须答七问（前 5 问见 `core-method.md`，此处补后 2 问）：防什么失败 / 真发生过吗 / 频率 / 后果 / 现有规则为何不够 / **有没有更小替代** / **能否用脚本、validate 或测试替代 runtime 条文**。答不出 → 不得新增 HARD。
+新增 HARD 前必须答七问（前 5 问见 `audit.md`，此处补后 2 问）：防什么失败 / 真发生过吗 / 频率 / 后果 / 现有规则为何不够 / **有没有更小替代** / **能否用脚本、validate 或测试替代 runtime 条文**。答不出 → 不得新增 HARD。
 
 ## 6. Decide：先目标架构，后逐文件处置
 
@@ -87,7 +87,7 @@ Trigger → Input → Decision/Routing → Core Work → Tools(References/Script
 目标：SKILL ─ Core Task + Workflow + Output Contract + 2 份按需 references
 ```
 
-每一项文件/规则给处置（标记唯一真源见 `core-method.md` §删除优先与 HARD 防火墙：`KEEP / MERGE / MOVE / CONDITIONALIZE / REWRITE / ARCHIVE / DELETE / ADD`），每项写 **why + evidence + user impact**（`ADD` 还须写它解决的实际失败）。禁止「凭感觉重写」。
+每一项文件/规则给处置（标记唯一真源见 `audit.md` §删除优先与 HARD 防火墙：`KEEP / MERGE / MOVE / CONDITIONALIZE / REWRITE / ARCHIVE / DELETE / ADD`），每项写 **why + evidence + user impact**（`ADD` 还须写它解决的实际失败）。禁止「凭感觉重写」。
 
 **拆分**：只有「独立用户意图 + 独立触发逻辑 + 独立 Input/Output + 独立生命周期」四者同时成立才产生 split candidate；一个任务的多个步骤不是拆分理由，此时结论写「复杂，但无需拆分」。
 
@@ -104,7 +104,7 @@ Trigger → Input → Decision/Routing → Core Work → Tools(References/Script
 - 按处置表逐条落文件；改动可回溯到某条 finding 或某项处置。
 - 非破坏：不覆盖用户未授权文件；迁移用 `git mv` 等价手段保历史；不碰运行态目录。
 - 不改测试或断言来「让验证变绿」；规则变了要同步改对应测试与文档。
-- 治理规则不得写进被优化技能的运行时文档（`core-method.md` §Runtime vs Governance）。
+- 治理规则不得写进被优化技能的运行时文档（`audit.md` §Runtime vs Governance）。
 
 ## 9. Regression：优化后必须证明没丢能力
 
