@@ -1,7 +1,7 @@
 ---
 name: "W-ROUTE 目标选路"
 description: "按自然语言意图把目标映射到 MCP 工具并直接调用，给证据与判据；无 MCP 时给最小路径命令。"
-version: 1.1.0
+version: 1.1.1
 trigger-when: 用户问某个目标该怎么逆向、该用哪些工具，或想让 REA 直接查这个目标时
 reads-from: SKILL.md, references/config/intent-routing.md, references/toolset/rea-<版本>.md, references/config/engines-and-providers.md
 writes-to: 无（只读建议）
@@ -49,7 +49,7 @@ writes-to: 无（只读建议）
 
 ## @步骤4: 按意图调用 MCP（3–5 步，按顺序）
 
-`rea doctor --format json` 看 `provider` 与 `classification` 决定走哪条；命令形如：
+`rea doctor --format json` 看 `checks[].classification` 与 `providerInspections[]` 决定走哪条；命令形如：
 
 ```bash
 npx -y rea-agents@latest analyze <目标> --format json          # 先拿总览，确认打的是对的文件

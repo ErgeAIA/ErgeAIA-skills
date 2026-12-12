@@ -2,22 +2,29 @@
 
 > 只记录版本号、核心变更与修改文件。设计取舍见 README，生成规范见 references。
 
-## [Unreleased]
+## v1.2.0 (2026-12-12)
 
 ### 新增
 
-- `references/config/intent-routing.md`：自然语言意图 → MCP 工具路由表；34 个新增工具逐个给出接管/不接管判定，用户说人话时 Agent 直接调工具，不把命令清单当交付。
-- `scripts/check_rea_drift.py`：只读漂移检测（版本/工具/CLI/描述/副作用/摘要），退出码 0/1/2，带 `--help` 与截断参数。
+- `scripts/generate_toolset_snapshot.py`：直读官方 `dist/mcp-catalog.json` 的 19 个 `toolFamilies`、`$ref` 解析、`capabilities`、`mcp doctor` 与 `--llms` 生成版本化快照，内置分区闭合与计数自检，支持 `--check` 复现校验。
+- `scripts/audit_skill_refs.py` 与 `scripts/test_rea_pilot_scripts.py`：一键巡检废弃工具/adapter/失效开关、未判定新增工具、旧快照硬编码路径与四处版本对齐，配套离线单元测试。
+- `references/toolset/rea-7.1.0.md`：7.1.0 工具面快照（285 MCP / 官方 19 族 / 6 prompt / 228 CLI），保留 `rea-6.10.1.md` 等历史快照；`references/config/intent-routing.md` 完成 22 个新增工具的逐项意图判定（21 项 `ROUTE_AND_CALL` + `inspect_evtx_archive` `REFERENCE_ONLY`；明确 `define_native_data_types` → `annotate_native_function` 前置顺序与 CHECKPOINT、`sample_windows_process` 启动进程 CHECKPOINT）。
+- `references/workflows/rollback.md` 新增「第二持久化面：`rea config`（`~/.config/rea/rea.json`）」回滚说明；`references/config/engines-and-providers.md` 补充 `REA_YARA_COMMAND`。
+- `references/config/intent-routing.md`：自然语言意图 → MCP 工具路由表；6.10.1 的 34 个新增工具逐个给出接管/不接管判定，用户说人话时 Agent 直接调工具，不把命令清单当交付。
+- `scripts/check_rea_drift.py` 与 `scripts/test_check_rea_drift.py`：只读漂移检测（支持 MD 实时模式与 PKG 离线 schema-aware `$ref` 解析差分、退出码 0/1/2、`--emit-sha`/`--check-sha`）。
 - `references/toolset/rea-6.10.1.md`：6.10.1 工具面快照（263 MCP / 6 prompt / 204 CLI），旧版本文件保留。
 
 ### 变更
 
-- W-SYNC 从「重生成工具表」升级为「原始事实 → 判漂移 → 逐工具意图判定 → 重生成 → 同步受影响文件 → 版本回执」，新增工具不做意图判定不算完成。
+- W-SYNC（`references/workflows/version-sync.md`）与 `references/specs/toolset-generation.md` 升级为高频更新自动化闭环：`check_rea_drift.py` → 逐工具意图判定 → `generate_toolset_snapshot.py`（官方 19 族直驱，废弃手工 12 组关键字）→ `audit_skill_refs.py` 一键巡检。
+- `rea doctor` 默认体检分流判据由 `scope_checks[].classification` 切换为 `checks[].classification`（`scope_checks[]` 仅保留作 `--client <id>` 场景的未对齐子集说明）；`install-and-verify.md` 补 `cleanup_incomplete` / `capacity` / `configuration_invalid` 失败分流与超时归属说明；`test-prompts.json` 增至 6 条回归用例。
 - W-ROUTE 与 SKILL.md 改为调用优先：默认交付「工具 + 原始输出要点 + 结论」，CLI 命令只在用户明确要或 MCP 不可用时给。
-- 工具面生成规范、引擎前置与 README 同步到 6.10.1：Ghidra 12.x（>=12.2）、Kuna 1.1000、分组计数 12 组 263。
+- `scripts/` 性能优化：`check_rea_drift.py` 与 `generate_toolset_snapshot.py` 接入 `shutil.which` 包根快径、去壳直调 `node + rea.mjs` 与 `ThreadPoolExecutor` 并发采集，消除 $O(N^4)$ 嵌套可用性循环与 `json.dumps` 计数开销；`audit_skill_refs.py` 正则模块级预编译与集合查表（实测提速 2.2×–2.8×）。
 
 ### 修复
 
+- 移除 `references/specs/mcp-registration-fields.md` 中已于 7.0.0 废弃的 `vscode` 客户端路径行并补弃用注记（改用 `copilot_cli` / `github-copilot`）。
+- 修正 `SKILL.md` Gotchas 中失效的 `REA_MCP_INPUT_SCHEMA_PROFILE` 说明（仅接受 `compact`，`full` 已在 6.10.1 移除，设非 `compact` 会 fail-closed）。
 - 修正 W-SYNC 中「输入只有三样」与生成规范四样输入的旧冲突；CHANGELOG 标题新旧两种格式都纳入识别。
 
 ## v1.1.0 (2026-11-16)

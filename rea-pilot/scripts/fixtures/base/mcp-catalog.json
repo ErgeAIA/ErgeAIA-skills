@@ -1,0 +1,9 @@
+{
+  "version": "0.0.1",
+  "tools": [
+    {"name": "alpha", "description": "Alpha tool does one thing.", "inputSchema": {"type": "object", "properties": {"mode": {"type": "string", "enum": ["fast", "slow"]}}, "required": ["mode"]}, "outputSchema": {"type": "object"}},
+    {"name": "beta", "description": "Beta tool.", "inputSchema": {"type": "object", "properties": {}}, "outputSchema": {"type": "object"}}
+  ],
+  "toolFamilies": {"alpha": "direct", "beta": "native"},
+  "prompts": []
+}

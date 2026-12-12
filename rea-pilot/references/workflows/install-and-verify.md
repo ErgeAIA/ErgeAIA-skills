@@ -1,7 +1,7 @@
 ---
 name: "W-INSTALL 接入与验证"
 description: "把 REA 装进用户当前的编程助手并验证真的连上：体检 → 出计划 → 人确认 → 执行 → 三问验证。"
-version: 1.0.0
+version: 1.0.1
 trigger-when: 用户要安装、配置、接入或验证 REA 时
 reads-from: SKILL.md, references/config/engines-and-providers.md, references/specs/mcp-registration-fields.md
 writes-to: 用户宿主的 MCP 配置文件（仅在用户确认后由 rea setup 写入）
@@ -14,7 +14,7 @@ writes-to: 用户宿主的 MCP 配置文件（仅在用户确认后由 rea setup
 rea doctor --format json          # 退出码非 0 是正常状态报告，不是命令失败
 ```
 
-按 `scope_checks[].classification` 分流，**先看这两项**：
+按 `checks[].classification` 分流（7.0.0 起默认不返回 `scope_checks[]`，仅加 `--client <id>` 时额外返回该宿主的 `scope_checks[]`），**先看这两项**：
 
 | classification | 含义 | 你该做的 |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ rea setup --install-hopper                 # 仅当用户要 Hopper 并同意安
 | ② 宿主注册对齐没有 | `rea doctor --format json` | 该宿主的 `registrations[]` 里 `state == "aligned"` |
 | ③ 会话里真的有工具吗 | 重启宿主后看工具列表 | REA 工具出现（通常形如 `mcp__rea__<tool>` 或 CLI/工具菜单里的 REA 条目） |
 
-**三问的差别**：① 只证明 server 能启动；② 只证明配置文件里写对了；③ 才是用户真正要的「能用了」。前两问绿而第三问没验，**不许说装好了**。
+**三问的差别**：① 只证明 server 能启动；② 只证明配置文件里写对了；③ 才是用户真正要的「能用了」。前两问绿而第三问没验，**不许说装好了**。另注：排查连接掉线/超时时需区分**客户端超时 ≠ 服务端超时**，优先按官方恢复阶梯（`rea mcp doctor` → 检查 `package_reference` → 重启宿主）定位。
 
 @验证点：三问各自贴出原始输出要点（版本号、计数、state、工具名）。任一问失败 → 进下面的分流表，不要重试同一条命令两次以上。
 
@@ -82,3 +82,6 @@ rea setup --install-hopper                 # 仅当用户要 Hopper 并同意安
 | 注册写进去了但会话里没工具 | 未重启 / 宿主缓存 / 配置被别的进程覆盖 | 先重启宿主；再看 `registration.state` 与 `package_reference` |
 | 配置被写坏 | 罕见，官方已在后续版本修「重复成员」语义 | 走 W-ROLLBACK：用 `backupPath` 还原 |
 | 引擎缺失 | 与接入无关 | 读 `remediation`，索引到 `references/config/engines-and-providers.md` |
+| `cleanup_incomplete` | 上次会话或安装中断残留 | 先清理残留状态/锁文件再重试，不要反复叠加执行 |
+| `capacity` | 资源或结果预算/容量上限命中 | 缩小目标范围或改用 summary / 分页读取，不要盲目重试 |
+| `configuration_invalid` | 配置文件或 `rea config` 键值非法 | 照 `remediation` 修正配置，必要时用 `rea config --unset` 清理 |

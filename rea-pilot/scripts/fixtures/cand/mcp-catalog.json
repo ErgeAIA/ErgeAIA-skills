@@ -1,0 +1,10 @@
+{
+  "version": "0.0.2",
+  "tools": [
+    {"name": "alpha", "description": "Alpha tool does one thing.", "inputSchema": {"type": "object", "properties": {"mode": {"type": "string", "enum": ["fast", "slow", "auto"]}}, "required": ["mode"]}, "outputSchema": {"type": "object"}},
+    {"name": "beta", "description": "Beta tool.", "inputSchema": {"type": "object", "properties": {"verbose": {"type": "boolean"}}}, "outputSchema": {"type": "object"}},
+    {"name": "gamma", "description": "Gamma tool is new.", "inputSchema": {"type": "object", "properties": {}}, "outputSchema": {"type": "object"}}
+  ],
+  "toolFamilies": {"alpha": "direct", "beta": "native", "gamma": "artifact"},
+  "prompts": []
+}

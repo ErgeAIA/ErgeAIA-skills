@@ -1,7 +1,7 @@
 ---
 name: "W-SYNC 版本同步"
 description: "REA 升级后用原始材料判漂移、给每个新工具做意图判定，再重生成版本化工具表并完成四处版本对齐。"
-version: 1.1.0
+version: 1.2.0
 trigger-when: REA 升级、工具清单对不上、或 toolset 文件版本与本机 version 不一致时
 reads-from: SKILL.md, references/specs/toolset-generation.md, references/config/intent-routing.md
 writes-to: references/toolset/rea-<新版本>.md, references/config/intent-routing.md, SKILL.md 资源表, CHANGELOG.md, 根 README 双语
@@ -27,11 +27,15 @@ rea --llms                                          # CLI 命令面
 
 版本陷阱：tag ≠ npm 发布；只认本机 `rea --version` 与已装包 `package.json`。
 
-## @步骤2: 一命令判漂移
+## @步骤2: 一命令判漂移（MD 实时模式 / PKG 离线 schema 模式）
 
 ```bash
+# 实时模式：比对当前快照与本机已装 rea-agents
 python scripts/check_rea_drift.py --base references/toolset/rea-<当前快照版本>.md --format md
-# 或 --format json 供程序化处理；退出码 0=无漂移 1=有漂移 2=错误
+
+# PKG 离线模式：解析 $ref 后做 inputSchema / toolFamilies / doctor 结构级差分
+python scripts/check_rea_drift.py --base-pkg <旧包目录> --cand-pkg <新包目录> --format json
+# 退出码 0=无漂移 1=有漂移 2=错误；支持 --emit-sha / --check-sha 复现校验
 ```
 
 脚本只做机械 diff：新增/删除/改名候选、同名描述变化、副作用标签变化、CLI 增删改、版本与目录摘要变化。**语义判断由人/模型做，不由正则或行数做**。
@@ -54,20 +58,35 @@ python scripts/check_rea_drift.py --base references/toolset/rea-<当前快照版
 
 禁止：只把新工具名字塞进快照就叫「适配完」。**没做意图判定的新增工具 = 本技能触发面有洞**。
 
-## @步骤4: 重生成工具面快照
+## @步骤4: 脚本生成工具面快照
 
-按 `references/specs/toolset-generation.md` 执行（命令、列口径、分组、版本锚都在那里）。要点：
+按 `references/specs/toolset-generation.md` 一键生成（直接读 `dist/mcp-catalog.json` 官方 `toolFamilies`，禁止手写或手改）：
 
-- 输入是四样，不是三样；MCP 侧直接读包内 catalog，不自起 stdio server。
-- **不手改**生成出来的文件；要改口径就改生成规范。
-- 旧版本文件**保留**，用于回溯「当时这个工具叫什么」。
-- 自检等式：`rea mcp doctor` tools expected==observed == catalog.counts.mcp_tools == 分组总数；CLI 命令数与 prompt 数一致；目录摘要与 capabilities 一致。
+```bash
+python scripts/generate_toolset_snapshot.py
+python scripts/generate_toolset_snapshot.py --check
+python scripts/check_rea_drift.py --base references/toolset/rea-<新版本>.md   # 必须 exit 0 (NO DRIFT)
+```
 
-## @步骤5: 同步其它受影响文件
+要点：
+
+- 输入是四样（`mcp-catalog.json` + `capabilities` + `mcp doctor` + `--llms`）；MCP 侧直接读包内 catalog，不自起 stdio server。
+- **不手改**生成出来的文件；要改口径就改 `scripts/generate_toolset_snapshot.py` 与生成规范。
+- 旧版本文件**保留不删**，用于回溯历史工具面。
+- 自检等式由脚本强制校验：`rea mcp doctor` tools expected==observed == catalog.counts.mcp_tools == `toolFamilies` 分组总数；CLI 命令数与 prompt 数一致；目录摘要与 capabilities 一致。
+
+## @步骤5: 同步受影响文件并跑一键巡检
 
 - 新工具属 `ROUTE_AND_CALL` → 更新 `intent-routing.md` + 对应工作流（W-ROUTE / W-HARDEN / W-INSTALL 等）+ SKILL.md 资源表。
-- 上游改了 setup / mcp add / doctor 的参数或输出结构 → 更新 `install-and-verify.md` / `host-registration.md` / `mcp-registration-fields.md`，并标出「入口以当前版本 `--help` 为准」。
-- 引擎版本/外部工具前置变了（如 Ghidra 12.2、Kuna 1.1000、Node engines）→ 更新 `engines-and-providers.md`，仍写判据，不写死会过期的本机绝对值。
+- 上游改了 setup / mcp add / doctor / config 的参数或输出结构 → 更新 `install-and-verify.md` / `host-registration.md` / `mcp-registration-fields.md` / `rollback.md`，并标出「入口以当前版本 `--help` 为准」。
+- 引擎版本/外部工具前置变了（如 Ghidra 12.2、Kuna 1.1000、`REA_YARA_COMMAND`、Node engines）→ 更新 `engines-and-providers.md`，仍写判据，不写死会过期的本机绝对值。
+- 跑一键巡检（检查废弃工具/adapter/失效开关、未判定新增工具、旧快照硬编码路径、四处版本对齐）：
+
+```bash
+python scripts/audit_skill_refs.py
+# 必须 exit 0 (PASS, findings=0)
+```
+
 - 只改本技能的 CHANGELOG（按 changelog-manager 规范进 `[Unreleased]`）；**不因为一次提交就升版**（版本与提交解耦，切发布才四处对齐）。
 
 ## @步骤6: 版本与回执
@@ -83,4 +102,4 @@ python scripts/check_rea_drift.py --base references/toolset/rea-<当前快照版
 
 另外：本技能 `CHANGELOG.md` 追加一条「工具面同步到 <版本>：新增 N / 删除 M / 改名 K」。
 
-@验证点：交付必须贴出 ① `rea --version`/registry 最新版本 ② 脚本退出码与 delta 计数 ③ 每个新增工具的意图判定结论 ④ 重生成后的计数与摘要自检 ⑤ 当前会话工具列表与 CLI 工具面是否一致（注册 `package_reference` 是否等于 `rea --version`，不一致先按 W-INSTALL 验证，不许假装已能调用） ⑥ 若未升版，明确写「版本未动，条目进 `[Unreleased]`」。缺任一项不许收尾。
+@验证点：交付必须贴出 ① `rea --version`/registry 最新版本 ② `check_rea_drift.py` 退出码与 delta 计数 ③ 每个新增工具的意图判定结论 ④ `generate_toolset_snapshot.py` 重生成后的计数与摘要自检 + 新快照 drift exit 0 ⑤ `audit_skill_refs.py` 巡检 PASS ⑥ 当前会话工具列表与 CLI 工具面是否一致（注册 `package_reference` 是否等于 `rea --version`，不一致先按 W-INSTALL 验证，不许假装已能调用） ⑦ 若未升版，明确写「版本未动，条目进 `[Unreleased]`」。缺任一项不许收尾。

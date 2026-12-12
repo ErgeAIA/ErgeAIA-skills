@@ -1,7 +1,7 @@
 ---
 name: "宿主 MCP 注册字段"
 description: "宿主 MCP 配置的通用字段、宿主自探索提示词、各家配置路径与格式差异、写入前检查项与校验动作。"
-version: 1.0.1
+version: 1.0.2
 trigger-when: 要给宿主写 REA 的 MCP 注册、或宿主不在 rea setup 支持列表时
 reads-from: SKILL.md, references/workflows/host-registration.md
 writes-to: 用户宿主自己的 MCP 配置文件（由宿主 Agent 插入，本技能不代写）
@@ -46,7 +46,6 @@ rea setup --dry-run --format json   # 看 plannedActions[] 里有没有 configur
 | `kimi` | `~/.kimi-code/mcp.json` | JSON |
 | `omp` | `~/.omp/agent/mcp.json` | JSON |
 | `qwen_code` | `~/.qwen/settings.json` | JSON |
-| `vscode` | `%APPDATA%\Code\User\mcp.json` | JSON |
 | `workbuddy` | `~/.workbuddy/mcp.json` | JSON |
 | `zcode` | `~/.zcode/cli/config.json` | JSON |
 | `claude_desktop` | `%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\claude_desktop_config.json` | JSON |
@@ -54,7 +53,7 @@ rea setup --dry-run --format json   # 看 plannedActions[] 里有没有 configur
 | `grok_build` | `~/.grok/config.toml` | **TOML** |
 | `hermes` | `%LOCALAPPDATA%\hermes\config.yaml` | **YAML** |
 
-这张表只是**一次观测**：JSON / TOML / YAML 三种格式并存、路径随平台与版本变。照抄这张表去改别的机器，就是拿用户的配置冒险。
+这张表只是**一次观测**：JSON / TOML / YAML 三种格式并存、路径随平台与版本变。照抄这张表去改别的机器，就是拿用户的配置冒险。另注：上游 7.0.0 起已移除 `vscode` / `vscode_local` 适配器（原指向废弃的 Local harness），改用 `copilot_cli` / `github-copilot`。
 
 ## 写入前必须做
 

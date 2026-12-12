@@ -3,7 +3,7 @@ name: rea-pilot
 description: "把 REA 装进用户助手并验证连接，再把用户意图路由到 REA MCP 工具直接调用，并负责工具面刷新、加固与回滚。Use when 用户问 REA 装没装、连没连上，想让 REA 直接查一个目标或做加固，或要更新、卸干净。"
 metadata:
   author: ErgeAIA
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # rea-pilot
@@ -97,7 +97,7 @@ Not for：
 
 | 工作流 | 必须产出 |
 | --- | --- |
-| W-INSTALL | 环境体检结论（按 classification 分流）+ 人读安装计划（改哪些文件、备份在哪）+ 执行结果 + 三问验证回执 |
+| W-INSTALL | 环境体检结论（按 `checks[].classification` 分流）+ 人读安装计划（改哪些文件、备份在哪）+ 执行结果 + 三问验证回执 |
 | W-HOST | 只给通用字段与探索提示词，**由宿主 Agent 自己插入自己的配置**；再给重启后的验证方法 |
 | W-ROUTE | 目标类型 → 证据需求 → 引擎前置 → MCP 工具调用与原始输出要点（用户只要结论时不给命令清单）；无引擎时给替代路径 |
 | W-HARDEN | 通用方法论（算法/密钥/完整性/混淆/加壳/运行时）→ 该项目该补哪几层 → 每条给代价与 REA 复跑验收判据 |
@@ -119,7 +119,7 @@ Not for：
 **CONDITIONAL**
 
 - 缺分析引擎（`missing_analysis_engine`）时：JavaScript/Electron、归档与包、Android 清单、已保留证据类工作仍可做；固件与抓包类需要 Linux 与外部工具。
-- 宿主在 REA 的客户端适配器里（判据 = `rea doctor --format json` 的 `identity.registrations[]` 里存在该宿主 id 且 `state=aligned`）→ 直接走 W-INSTALL；只有 REA 没有适配器、或注册不上时 → 走 W-HOST。`scope_checks` 里的 `registration:<client>` 只是**未对齐子集**，别当完整清单。适配器条数与具体客户端以本机实测为准，别引用别处的快照。
+- 宿主在 REA 的客户端适配器里（判据 = `rea doctor --format json` 的 `identity.registrations[]` 里存在该宿主 id 且 `state=aligned`）→ 直接走 W-INSTALL；只有 REA 没有适配器、或注册不上时 → 走 W-HOST。默认全局健康分流看 `checks[]`；`scope_checks` 仅在加 `--client <id>` 时返回，其里的 `registration:<client>` 只是**未对齐子集**，别当完整清单。适配器条数与具体客户端以本机实测为准，别引用别处的快照。
 - 引擎由用户自备（Ghidra / IDA / JADX / Kuna / tshark 等）时，给环境变量名与官方要求，别替用户下载。
 
 **禁止**
@@ -150,6 +150,6 @@ Not for：
 - 宿主配置里钉的是包版本：升级 REA 后不重跑 setup，宿主仍可能调旧版本。`registration.package_reference` 才是真相。
 - 长驻会话（Ghidra / Hopper / 调试器 / Frida）用完要 close，否则后续调用可能因会话不一致失败。
 - 6.8.0 起 MCP `analyze_function` 默认只返回 retained summary；要完整 dossier 必须显式传 `detail:"complete"`，否则会误判「字段变少了」。
-- 6.8.0 起 MCP 输入 schema 默认 compact；需要完整嵌套约束时设 `REA_MCP_INPUT_SCHEMA_PROFILE=full`。
+- `REA_MCP_INPUT_SCHEMA_PROFILE` 仅接受 `compact`（`full` 模式早在 6.10.1 已移除，传入非 `compact` 值会 fail-closed，不要尝试开启 `full`）。
 - 默认交付「工具 + 原始输出要点 + 结论」，CLI 命令只在用户明确要命令、或 MCP 不可用时给；领航员的价值是让用户不必记命令。
 - references 与 SKILL.md 的分工：SKILL.md 只做路由与硬边界，细节全在 references；本技能不用步骤级 `@` 标记（该标记只用在 references 的工作流文件里）。

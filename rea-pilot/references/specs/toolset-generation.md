@@ -1,7 +1,7 @@
 ---
 name: "工具表生成规范"
 description: "按版本生成 references/toolset/rea-<版本>.md 的采集命令、列口径、分组规则、版本锚与自检判据。"
-version: 1.0.1
+version: 1.1.0
 trigger-when: REA 升级后重新生成工具面快照时
 reads-from: SKILL.md, references/workflows/version-sync.md
 writes-to: references/toolset/rea-<版本>.md
@@ -12,20 +12,21 @@ writes-to: references/toolset/rea-<版本>.md
 
 | 输入 | 提供什么 |
 | --- | --- |
-| `rea-agents` 包内 `dist/mcp-catalog.json` 的 `tools` / `prompts` | 工具名、title、description、annotations（229 / 6）；官方随包数据，直接读最稳 |
-| `rea --llms` | CLI 命令清单（**命令条数以当前版本快照为准，如 6.10.1 为 204 条**；判漂移看命令条数、工具数与目录摘要，不看字符数） |
+| `rea-agents` 包内 `dist/mcp-catalog.json` 的 `tools` / `prompts` / `toolFamilies` | 工具名、description、inputSchema/outputSchema、官方 19 个 `toolFamilies` 分区；官方随包数据，直接读最稳 |
+| `rea --llms` | CLI 命令清单（**命令条数以当前版本快照为准，如 7.1.0 为 228 条**；判漂移看命令条数、工具数与目录摘要，不看字符数） |
 | `rea capabilities --format json` | 副作用（effects）、可用性、`server_identity.catalog`（计数与摘要） |
 | `rea --version` + `rea mcp doctor --json` | 版本锚与自检计数 |
 
-## 采集命令（本机已跑通）
+## 采集与生成命令（已脚本化）
 
-MCP 侧：**直接读 `rea-agents` 包内 `dist/mcp-catalog.json`**，不要自起 stdio server——该文件是官方随包发布的工具/prompt 目录（229 / 6），无需运行目标或建立会话。
+MCP 侧：**直接读 `rea-agents` 包内 `dist/mcp-catalog.json`**，不要自起 stdio server。7.0.0 起上游引入 `compactOutputSchemas` 与 `$ref` → `$defs` 传输压缩，生成与比对前必须先解析 `$ref`（由脚本内置处理）。
 
 ```bash
-node -e "const c=require('<rea-agents 根>/dist/mcp-catalog.json'); console.log(c.tools.length, c.prompts.length)"
-rea --llms                                      # CLI 清单
-rea capabilities --format json                  # 副作用与可用性
-rea mcp doctor --json                           # 自检计数与目录摘要
+# 生成新版本工具面快照（默认写入 references/toolset/rea-<版本>.md）
+python scripts/generate_toolset_snapshot.py
+
+# 只校验不写入（忽略 generated-at 时间戳比对哈希）
+python scripts/generate_toolset_snapshot.py --check
 ```
 
 CLI 行解析正则（以当前版本 `rea --llms` 表格行为准）：
@@ -52,37 +53,22 @@ CLI 行解析正则（以当前版本 `rea --llms` 表格行为准）：
 
 effects 中文标签：`launches_process`=启动进程 / `may_show_ui`=可能弹窗 / `may_access_network`=可能联网 / `may_write_filesystem`=可能写盘。可用性异常（`available=false`）要标注原因码（如 `not_configured` / `unsupported_host` / `unsupported_version`）。
 
-## 分组规则
+## 分组规则（官方 `toolFamilies` 直驱）
 
-按工具名关键字分组，**顺序敏感（先匹配先归）**，共 12 组；分组完成后逐组计数必须与当前版本快照一致、总数必须等于该快照的工具总数（6.10.1 = 263）：
-
-| 分组 | 计数 |
-| --- | --- |
-| 会话与目标 | 43 |
-| 原生二进制 | 53 |
-| 托管代码 PE/CLR | 7 |
-| JavaScript 与 Electron | 19 |
-| 浏览器观察与场景录制 | 12 |
-| Android 与移动设备 | 41 |
-| Apple 平台 | 18 |
-| 归档·固件·格式 | 21 |
-| 网络与信号采集 | 7 |
-| 调试器与插桩 | 22 |
-| 证据与验证 | 15 |
-| 模型与字节码 | 5 |
+自 7.1.0 起废弃手工 12 组关键字归类，**直接读取 `dist/mcp-catalog.json` 的官方 `toolFamilies` 字段**（当前 19 族），按族内工具数降序、同数按族名字母序排列；组内按工具名字母序排列。
 
 **规则维护要求**：
 
-- Android 组的关键字必须覆盖 `apktool`（2026-10-19 修正：`inspect_apktool_client` 曾因缺此词落进「其他」）。
-- **不允许留「其他」组**：出现未归类工具 = 分组规则缺词，去补规则；补不了再考虑新建组，并同步更新计数表与总数判据。
-- 6.8.0 新增的模型 / GPU 代码 / IL2CPP 元数据 / Python pyc / Erlang BEAM 归「模型与字节码」；新增工具先试既有组，确实无归属再新建组。
-- 计数与总数判据写进校验：当前版本工具总数 = 各组之和（6.10.1 为 263 = 43+53+7+19+12+41+18+21+7+22+15+5）；不成立就停止发布。
+- **严格分区闭合**：`generate_toolset_snapshot.py` 强制校验每个工具恰属 1 个 family（`missing_family == []` 且 `extra_family == []`），不允许留「其他」组；分区不闭合直接报错中止。
+- 用户侧自然语言意图导航由 `references/config/intent-routing.md` 承担，快照仅负责无漂移、可机检的完整工具面。
+- 计数与总数判据由脚本自动校验：当前版本工具总数 = 各 `toolFamilies` 之和（7.1.0 为 285 = 19 族之和）；不成立就停止发布。
 
 ## 版本锚与自检
 
-- frontmatter `version` = `rea --version` 输出（如 `6.10.1`）；`generated-at` 带时区偏移（本仓统一 `+08:00`）。
+- frontmatter `version` = `rea --version` 输出（如 `7.1.0`）；`generated-at` 带时区偏移（本仓统一 `+08:00`）。
 - 写入三处摘要，便于下次发现漂移：`catalog.digests.tools_sha256` / `prompts_sha256` / `combined_sha256`（来源 `rea capabilities --format json` → `server_identity.catalog.digests`）。
-- 自检等式（三者必须一致，否则不许发布）：`rea mcp doctor --json` 的 `inventory.tools.expected == observed` = `catalog.counts.mcp_tools` = 分组总数；另有 `cli_commands`（当前版本实测，6.10.1 为 204）与 `mcp_prompts`（6）。
+- 自检等式（三者必须一致，否则脚本报错中止）：`rea mcp doctor --json` 的 `inventory.tools.expected == observed` = `catalog.counts.mcp_tools` = `toolFamilies` 分组总数；另有 `cli_commands`（当前版本实测，7.1.0 为 228）与 `mcp_prompts`（6）。
+- 生成后用 `python scripts/check_rea_drift.py --base references/toolset/rea-<新版本>.md` 验证返回 `exit 0`（NO DRIFT）。
 
 ## 输出与维护
 

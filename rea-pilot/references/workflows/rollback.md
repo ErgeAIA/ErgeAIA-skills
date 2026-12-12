@@ -1,7 +1,7 @@
 ---
 name: "W-ROLLBACK 回滚"
 description: "取证 → 卸载 → 还原三步，把「改坏用户已有配置」这个唯一不可逆风险点关掉。"
-version: 1.0.0
+version: 1.0.1
 trigger-when: 用户要卸载 REA、或安装后配置被改坏需要还原时
 reads-from: SKILL.md, references/workflows/install-and-verify.md
 writes-to: 用户宿主的 MCP 配置文件（仅还原为原内容）
@@ -35,6 +35,15 @@ rea uninstall --purge-data         # 额外清 REA 缓存与状态（不可逆�
 3. 重启宿主，确认 REA 工具消失、其它 MCP 服务器照常。
 
 @验证点：卸载后 `rea doctor` 里该注册消失；还原后文件内容与备份一致（给出关键片段对比）；其它 MCP 配置未被改动。
+
+## 第二持久化面：`rea config`（setup 备份不覆盖）
+
+7.0.0 起新增 `rea config`（`--set` / `--unset` / `--get`），用于持久化 provider 设置到 `<home>/.config/rea/rea.json`（Windows 同路径；`XDG_CONFIG_HOME` 可覆盖）。`rea config --get <NAME>` 会返回 `source: auto-detect | file`。
+
+- **`rea setup` 的 `plannedActions[].backupPath` 不覆盖 `~/.config/rea/rea.json`**，`rea uninstall` 也不会自动撤销你通过 `rea config --set` 写入的 provider 路径。
+- 回滚或清理时必须单独取证与还原：
+  1. 先执行 `rea config --format json` 查看当前持久化键值。
+  2. 需要撤销单项时执行 `rea config --unset <NAME>`（需用户确认）；或按需手动备份/还原 `~/.config/rea/rea.json`。
 
 ## 为什么这样做（写进技能的理由）
 

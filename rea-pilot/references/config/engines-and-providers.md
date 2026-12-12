@@ -1,7 +1,7 @@
 ---
 name: "引擎与 Provider 前置"
 description: "REA 的分析引擎与外部工具前置：四个 provider 的启用方式、其余外部工具环境变量、平台限制、无引擎时还能做什么、副作用词表。"
-version: 1.1.0
+version: 1.1.1
 trigger-when: 判断这台机器能不能做某类逆向、或用户问缺什么引擎时
 reads-from: SKILL.md
 writes-to: 无（只读说明）
@@ -12,10 +12,10 @@ writes-to: 无（只读说明）
 
 | 来源 | 取什么 |
 | --- | --- |
-| `rea doctor --format json` | `scope_checks[]`（`name` / `ok` / `classification` / `detail` / `remediation`）、`providerInspections[]` |
+| `rea doctor --format json` | `checks[]`（默认全局，含 `name` / `ok` / `classification` / `detail` / `remediation`；加 `--client <id>` 时另返回 `scope_checks[]`）、`providerInspections[]` |
 | `rea capabilities --format json` | `analysis_provider_candidates[].availability{status,code,reason,diagnostics}`、`server_identity` |
 
-本页为 **2026-11-25 在 REA 6.10.1 / Node 24.22.1 / win32 x64 上的一次实测**，不是官方承诺。版本或平台一变就重取，不要照抄。`rea providers --format json` 与 `rea capabilities` 输出同一个 envelope。
+本页为 **2026-12-12 在 REA 7.1.0 / Node 24.22.1 / win32 x64 上的一次实测**，不是官方承诺。版本或平台一变就重取，不要照抄。`rea providers --format json` 与 `rea capabilities` 输出同一个 envelope。
 
 ## 四个分析 Provider
 
@@ -38,6 +38,7 @@ writes-to: 无（只读说明）
 | `REA_WABT_BIN_DIRECTORY` | WABT 1.0.42 | WASM 校验 | 绝对目录 |
 | `REA_BROWSER_EXECUTABLE` | Chromium | 网站模块导入解析 | 本地可执行文件 |
 | `REA_JEB_MCP_URL` | JEB（默认 `http://127.0.0.1:8425/mcp`） | Android 反编译 | 用户自己启动 JEB |
+| `REA_YARA_COMMAND` | yara | YARA 规则扫描（`inspect_yara_matches`） | 可用 PATH 上的 `yara`；REA 不自带规则、不下载 |
 | `REA_PROCESS_RUN_ID` | — | **REA 保留变量，勿占用** | — |
 
 ## 平台与版本限制（本机实测）

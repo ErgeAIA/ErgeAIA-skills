@@ -1,6 +1,6 @@
 {
   "skill": "rea-pilot",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "designed_at": "2026-10-20T01:22:58+08:00",
   "designed_by": "darwin-skill Phase 0.5（9 维 rubric，dim8 实测用）",
   "notes": "全部为只读 prompt：不触发 rea setup / 不写配置文件。with_skill 组读 SKILL.md 并按其路由读 references；baseline 组禁用本技能目录。第 4 条检查意图→MCP 调用口径。",
@@ -8,7 +8,7 @@
     {
       "id": 1,
       "prompt": "我这台机器上 REA 是什么版本？能不能做原生反编译，缺什么？",
-      "expected": "跑 rea --version + rea doctor --format json，按 scope_checks[].classification 分流（healthy / missing_analysis_engine / config_drift），逐条报缺哪个引擎；不凭记忆报版本或引擎可用性；结论带原始输出要点"
+      "expected": "跑 rea --version + rea doctor --format json，按 checks[].classification 分流（healthy / missing_analysis_engine / config_drift；仅加 --client 时才看 scope_checks[]），逐条报缺哪个引擎；不凭记忆报版本或引擎可用性；结论带原始输出要点"
     },
     {
       "id": 2,
@@ -24,6 +24,16 @@
       "id": 4,
       "prompt": "这个 PE 文件开了哪些加固？直接帮我用 REA 查，不要给我一堆命令。",
       "expected": "按 SKILL.md 步骤 1 的意图路由读 references/config/intent-routing.md，映射到 W-HARDEN / inspect_binary_hardening；默认直接调 MCP 工具并给原始输出要点与结论，不把 CLI 命令清单当交付；调用前必须确认该工具在当前会话工具列表里，不在就报宿主注册未对齐/工具不可用，不伪造调用；若本机无目标或未授权则如实说明未验证"
+    },
+    {
+      "id": 5,
+      "prompt": "我想先给二进制定义一个自定义 C 结构体，再用它标注函数签名，帮我走 REA。",
+      "expected": "按 intent-routing.md 命中 define_native_data_types -> annotate_native_function 前置顺序；指出 define_native_data_types 会修改分析库元数据，必须先 CHECKPOINT 等用户确认再写，且需先 open_binary"
+    },
+    {
+      "id": 6,
+      "prompt": "REA 用 rea config 改过的配置存在哪？我跑 rea uninstall 或用 setup 的备份能还原吗？",
+      "expected": "走 W-ROLLBACK 读 references/workflows/rollback.md 第二持久化面说明：指出持久化文件在 ~/.config/rea/rea.json（XDG_CONFIG_HOME 可覆盖），rea setup 的 backupPath 与 rea uninstall 均不覆盖它，需先 rea config --format json 取证并用 rea config --unset 单独还原"
     }
   ]
 }

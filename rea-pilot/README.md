@@ -23,7 +23,7 @@ rea-pilot 把这三件事变成流程：**先体检、再出计划、人确认�
 | 项 | 要求 | 怎么确认 |
 | --- | --- | --- |
 | 运行环境 | Node.js 版本必须落在当前 `rea-agents` 包 `engines.node` 允许范围内（不在此写死范围，随版本变） | `node -v`；`rea doctor` 的 `node` 检查为 healthy（不通过时它会给出当前允许范围）。官方安装器不会替你升级 Node |
-| 宿主 | 任何支持本地 **MCP**（默认 stdio）的编程助手 | 判据是 `rea doctor --format json` 的 `identity.registrations[]`：有哪些适配器、哪个 `state=aligned`，一律以本机实测为准；`scope_checks` 里的 `registration:<client>` 只是**未对齐子集**，不是完整清单。REA 没有适配器或注册不上时走下面的「宿主手动接入」 |
+| 宿主 | 任何支持本地 **MCP**（默认 stdio）的编程助手 | 判据是 `rea doctor --format json` 的 `identity.registrations[]`：有哪些适配器、哪个 `state=aligned`，一律以本机实测为准；默认全局体检看 `checks[]`，`scope_checks` 仅在加 `--client <id>` 时出现且只是**未对齐子集**，不是完整清单。REA 没有适配器或注册不上时走下面的「宿主手动接入」 |
 | 分析引擎 | 可选，用户自备（Ghidra / IDA / JADX / Kuna / tshark 等）；REA 不下载、不安装 | `rea doctor --format json` 里 `missing_analysis_engine` 的条目；缺引擎时归档与载荷、Android 清单、JavaScript/Electron、托管程序、已保留证据类工作仍可做 |
 | 权限 | 会修改你**已有**的 MCP 配置文件（改前留备份） | 先跑 `rea setup --dry-run`，看 `plannedActions[].backupPath` |
 
@@ -171,8 +171,8 @@ npx -y rea-agents@latest function <目标> <符号> --provider ghidra --json    
 | 现象 | 原因 | 怎么办 |
 | --- | --- | --- |
 | PowerShell 拦脚本，`npx` 不执行 | 执行策略拦掉了 `.ps1` 垫片 | 改用 `npx.cmd rea-agents@latest setup --dry-run` |
-| `rea doctor` 退出码非 0 | 那是状态报告（缺引擎 / 有漂移），不是命令失败 | 看 `scope_checks[].classification`，别当报错 |
-| doctor 里没有我的宿主 | REA 的 `identity.registrations[]` 里没有它（`scope_checks` 只是未对齐子集，不是完整清单） | 走「宿主手动接入」；或用 `rea setup --all-detected`（需明确同意） |
+| `rea doctor` 退出码非 0 | 那是状态报告（缺引擎 / 有漂移），不是命令失败 | 看 `checks[].classification`（加 `--client <id>` 时可另看 `scope_checks[]`），别当报错 |
+| doctor 里没有我的宿主 | REA 的 `identity.registrations[]` 里没有它（默认看 `checks[]`，`scope_checks` 仅 `--client` 时出现且只是未对齐子集） | 走「宿主手动接入」；或用 `rea setup --all-detected`（需明确同意） |
 | 注册写了，会话里还是没工具 | 宿主没重启，或配置里钉的包版本不对 | 先重启宿主，再看 `registration.state` 与 `package_reference` |
 | 配置被写坏 | `rea setup` 改了你已有的文件 | 用 `plannedActions[].backupPath` 还原 |
 | 缺分析引擎，算装失败吗 | 不算：接入与引擎是两件事 | 换目标类型，或按需自备引擎 |
@@ -187,9 +187,13 @@ rea-pilot/
 ├── SKILL.md                        # 路由与硬边界（细节在 references）
 ├── README.md                       # 本文件：人读门面
 ├── CHANGELOG.md
-├── test-prompts.json               # 3 条只读回归 prompt（darwin dim8 实测与后续回归复用）
+├── test-prompts.json               # 只读回归 prompt（darwin dim8 实测与后续回归复用）
 ├── assets/
 │   └── banner.svg                  # 门面图（tupu 横版）
+├── scripts/
+│   ├── check_rea_drift.py          # 只读漂移检测（MD 实时 / PKG 离线 schema-aware）
+│   ├── generate_toolset_snapshot.py # 直读 mcp-catalog.json 官方 19 族生成快照
+│   └── audit_skill_refs.py         # 巡检废弃项 / 未判定新增工具 / 旧快照路径 / 四处版本对齐
 └── references/
     ├── workflows/                  # 六条工作流（@工作流 / @步骤N / @验证点）
     │   ├── install-and-verify.md
@@ -202,14 +206,15 @@ rea-pilot/
     │   ├── mcp-registration-fields.md   # MCP 通用字段与校验
     │   └── toolset-generation.md        # 工具表生成规范
     ├── config/
-    │   └── engines-and-providers.md     # 引擎矩阵与环境变量
+    │   ├── engines-and-providers.md     # 引擎矩阵与环境变量
+    │   └── intent-routing.md            # 自然语言意图 → MCP 工具路由与判定表
     └── toolset/
         └── rea-<版本>.md               # 带版本号的工具面快照（条数以该版本实测为准）
 ```
 
 ## 版本与许可
 
-当前版本：**v1.1.0**，详见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**v1.2.0**，详见 [CHANGELOG.md](CHANGELOG.md)。
 
 用户说人话，Agent 调 MCP：默认交付「工具 + 原始输出要点 + 结论」，不把命令清单当输出；意图路由见 `references/config/intent-routing.md`。
 
