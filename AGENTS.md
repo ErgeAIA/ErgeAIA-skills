@@ -59,7 +59,10 @@
 
 ## 质量与文档指针
 
-- **测试**: 本仓库**当前无单元测试**——原唯一测试（`skill-reviewer/tests/`，约 30 用例，`unittest`）随该技能删除；`skill-workshop` 一直**无** `tests/` 目录，向其前提功能时勿假定有测试覆盖。
+- **测试**: 采用 Python 内置 `unittest`（零第三方依赖）：
+  - `skill-workshop/scripts/tests/test_validator.py`（28 项，覆盖校验器结构契约、连字符顶层键与无 PyYAML 标量类型识别）；
+  - `vibe-buddy/scripts/tests/`（`test_vibe_find.py` + `test_properties.py`，共 58 项，覆盖归档索引、`--context` 探针与历史缺陷属性测试）；
+  - 仓库级纯版本号一致性检查脚本：`scripts/check_skill_versions.py`（支持 `--root .` / `--staged` / `--skills`，已接入本地 `.git/hooks/pre-commit`）。
 - **CI**: 无。原 `.github/workflows/release.yml` 发布流程已于 2026-09-12 退役（仓库定位纯技能集合，分发走 `npx skills add` 直读仓库）；`CHANGELOG.md` / `CHANGELOG.en.md` 降级为纯人类文档，不触发任何自动化。
 - **文档指针**: 技能入口 `SKILL.md` / `README.md` / `CHANGELOG.md`；背景、决策历史、质量现状、风险 → [`references/project-overview.md`](references/project-overview.md)；顶层 README 仅作对外介绍，不复述规则。
 
@@ -70,7 +73,7 @@
 3. 提交前自检清单（每次提交前逐项核对）：
    - 命令更名、重构、规范变更后核对本文件准确性，有过期示例立即更新。
    - 版本同步：任一技能 `frontmatter.metadata.version` 升版时，同步根 `README.md` / `README.en.md` 技能列表版本号（易滞后，2026-09-12 教训）。
-   - **推送前版本对齐检查**（2026-09-13）：`git push` 前核对本批技能 `metadata.version` = `CHANGELOG.md` 顶部最新版本 = 根 README 双语索引版本；不一致禁止推送，先修再推。
+   - **推送前版本对齐检查**（2026-09-13，2026-12-12 脚本化）：`git push` 前跑 `python scripts/check_skill_versions.py --root .`（或由本地 `pre-commit` 钩子按 `--staged` 自动执行），核对 `metadata.version` = `CHANGELOG.md` 顶部 = 根 README 双语索引 = 技能自身 README 头部声明（若有）；不一致禁止推送，先修再推。
    - README 双语文档：章节平行、顶部互链存在、外部链接连通、不引用已删除路径（如 `skill-reviewer/`）。
 4. 周期维护：随版本发布或定期审查，清除失效引用、已关闭事项、废弃约定。
 5. 变更留痕：对 `AGENTS.md` 的每次规则改动，在 [`references/agents-decision-log.md`](references/agents-decision-log.md) 追加「旧值 → 处置 → 新值」记录，禁止静默覆盖既有决策。

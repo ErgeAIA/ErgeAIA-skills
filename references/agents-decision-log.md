@@ -3,6 +3,13 @@
 > 记录 AGENTS.md 的「既有决策处置」凭证。每条一行的表格：既有决策（旧值）→ 处置 → 新值 / 删除原因。
 > 语义：**存 keep**=原样继承；**改 update**=以现状为准更新；**删 drop**=移除；**并 merge**=合并去重；**移 move**=下沉到 references。
 
+## 2026-12-12 更新单元测试现状与版本对齐脚本化
+
+| # | 既有决策（旧值） | 处置 | 新值 / 原因 |
+|---|------------------|------|------------|
+| 1 | 「本仓库当前无单元测试……`skill-workshop` 一直无 `tests/` 目录」 | 改 | 更新为实测现状：`skill-workshop/scripts/tests/test_validator.py`（28 项）、`vibe-buddy/scripts/tests/`（58 项）与仓库级 `scripts/check_skill_versions.py` |
+| 2 | 「推送前版本对齐检查：手工核对三处（metadata / CHANGELOG / 根 README）」 | 改 | 接入 `scripts/check_skill_versions.py`（及本地 `pre-commit` `--staged` 校验），覆盖四处声明（含技能自身 README 头部版本） |
+
 ## 2026-09-18 命名偏好 SSOT 下沉 references（渐进式披露）
 
 | # | 既有决策（旧值） | 处置 | 新值 / 原因 |
