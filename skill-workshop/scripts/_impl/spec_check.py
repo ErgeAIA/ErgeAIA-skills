@@ -6,10 +6,16 @@ import re
 from pathlib import Path
 
 FM_BLOCK_RE = re.compile(r"^---\s*(.*?)\s*---\s*", re.S)
-FM_KEY_RE = re.compile(r"^(\w+):")
+FM_KEY_RE = re.compile(r"^([A-Za-z0-9_-]+):")
 NAME_FIELD_RE = re.compile(r"^name:\s*(.*)", re.M)
 DESC_LINE_RE = re.compile(r"description:(.*)")
-NEXT_KEY_CANDIDATES = ["license", "compatibility", "allowed-tools", "metadata"]
+NEXT_KEY_CANDIDATES = [
+    "disable-model-invocation",
+    "license",
+    "compatibility",
+    "allowed-tools",
+    "metadata",
+]
 
 ALLOWED_ROOT_KEYS = {
     "name",

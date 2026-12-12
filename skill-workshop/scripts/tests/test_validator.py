@@ -329,34 +329,45 @@ class ArchivedAuthoringRulesAreAdvisory(unittest.TestCase):
 
 
 class MetadataTypeContract(unittest.TestCase):
-    """官方契约：metadata 是 string→string map（裸 true/1/null 违规）；环境降级时不得假 PASS。"""
-
-    FRONTMATTER = (
-        "---\nname: demo-bool\ndescription: \"当用户要提交代码时给指导。\"\n"
-        "metadata:\n  author: t\n  version: \"1.0.0\"\n"
-        "  disable-model-invocation: true\n---\n\n# demo-bool\n"
-    )
+    """官方契约：metadata 是 string→string map（裸 true/1/null 违规）；无 PyYAML 时亦须阻断。"""
 
     def setUp(self):
         self.root = Path(tempfile.mkdtemp(prefix="sw-meta-"))
         self.addCleanup(shutil.rmtree, self.root, True)
-        self.skill = self.root / "demo-bool"
-        self.skill.mkdir()
-        (self.skill / "SKILL.md").write_text(self.FRONTMATTER, encoding="utf-8")
-        (self.skill / "CHANGELOG.md").write_text(
-            "# 版本历史\n\n## [1.0.0] - 2026-01-01\n\n- 初始版本。\n", encoding="utf-8")
 
-    def test_bool_value_blocks_or_degradation_is_announced(self):
-        from _impl.utils import YAML_AVAILABLE
+    def _mk(self, name: str, meta_extra: str) -> Path:
+        skill = self.root / name
+        skill.mkdir()
+        (skill / "SKILL.md").write_text(
+            f"---\nname: {name}\n"
+            'description: "当用户要提交代码时给指导。"\n'
+            "metadata:\n  author: t\n  version: \"1.0.0\"\n"
+            f"{meta_extra}"
+            f"---\n\n# {name}\n",
+            encoding="utf-8",
+        )
+        (skill / "CHANGELOG.md").write_text(
+            "# 版本历史\n\n## [1.0.0] - 2026-01-01\n\n- 初始版本。\n", encoding="utf-8"
+        )
+        return skill
 
-        proc = run_cli("validate", self.skill)
-        blob = proc.stdout + proc.stderr
-        if YAML_AVAILABLE:
-            self.assertEqual(proc.returncode, 1, f"裸 true 应阻断：{blob}")
-            self.assertIn("must be a string", blob)
-        else:
-            # 降级解析把 true 读成字符串：判据无法生效，必须显式说出来，不得静默 PASS
-            self.assertIn("降级解析", blob, blob)
+    def test_bare_non_string_metadata_values_always_block(self):
+        for tag, line in (
+            ("bool", "  flag: true\n"),
+            ("int", "  retries: 3\n"),
+            ("null", "  empty: null\n"),
+        ):
+            with self.subTest(kind=tag):
+                skill = self._mk(f"demo-{tag}", line)
+                proc = run_cli("validate", skill)
+                blob = proc.stdout + proc.stderr
+                self.assertEqual(proc.returncode, 1, f"裸 {tag} 应阻断：{blob}")
+                self.assertIn("must be a string", blob)
+
+    def test_quoted_metadata_values_pass(self):
+        skill = self._mk("demo-quoted", '  flag: "true"\n  retries: "3"\n')
+        proc = run_cli("validate", skill)
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
 
 
 ARCHETYPES = {
@@ -423,7 +434,7 @@ class TopLevelInvocationFlag(unittest.TestCase):
         return d
 
     def test_top_level_flag_is_accepted(self):
-        """WorkBuddy 认顶层 disable-model-invocation；本仓须接受，不得报 Unexpected key。"""
+        """顶层 disable-model-invocation 须被接受，不得报 Unexpected key。"""
         proc = run_cli("validate", self._mk("disable-model-invocation: true\n"))
         blob = proc.stdout + proc.stderr
         self.assertEqual(proc.returncode, 0, blob)
@@ -434,6 +445,52 @@ class TopLevelInvocationFlag(unittest.TestCase):
         proc = run_cli("validate", self._mk("foo: bar\n"))
         blob = proc.stdout + proc.stderr
         self.assertIn("Unexpected top-level", blob, blob)
+
+
+class SpecCheckHyphenKeyAndNoiseContract(unittest.TestCase):
+    """回归锁死：spec 必须识别带连字符的顶层字段；合规技能 validate 不得吐常驻噪音警告。"""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="sw-hyphen-"))
+        self.addCleanup(shutil.rmtree, self.root, True)
+
+    def test_spec_blocks_unknown_hyphenated_top_level_key(self):
+        d = self.root / "demo-bad-key"
+        d.mkdir()
+        (d / "SKILL.md").write_text(
+            "---\nname: demo-bad-key\n"
+            f'description: "{DESC_A}"\n'
+            "foo-bar: 123\n"
+            "---\n\n# demo-bad-key\n",
+            encoding="utf-8",
+        )
+        proc = run_cli("spec", d)
+        self.assertEqual(proc.returncode, 1, f"非法连字符键 foo-bar 必须阻断：{proc.stdout}{proc.stderr}")
+        self.assertIn("foo-bar", proc.stderr)
+
+    def test_spec_accepts_allowed_hyphenated_keys(self):
+        d = self.root / "demo-good-key"
+        d.mkdir()
+        (d / "SKILL.md").write_text(
+            "---\nname: demo-good-key\n"
+            f'description: "{DESC_A}"\n'
+            "disable-model-invocation: true\n"
+            'allowed-tools: "Read"\n'
+            "---\n\n# demo-good-key\n",
+            encoding="utf-8",
+        )
+        proc = run_cli("spec", d)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertNotIn("未知顶层属性", proc.stderr)
+
+    def test_clean_skill_has_zero_noise_warnings(self):
+        d = write_skill(self.root, "demo-clean", DESC_A)
+        proc = run_cli("validate", d)
+        blob = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 0, blob)
+        self.assertNotIn("Semantic markup classification", blob, blob)
+        self.assertNotIn("PyYAML 不可用", blob, blob)
+        self.assertNotIn("passed with warnings", blob, blob)
 
 
 if __name__ == "__main__":

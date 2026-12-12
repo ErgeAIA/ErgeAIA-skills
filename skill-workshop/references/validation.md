@@ -29,7 +29,7 @@ description: 基础格式、版本 SSOT、链接与脚本安全闸门；CLI vali
 4. **description 结构**：存在、非空、单行 string（禁 `|` `>` 块标量）、≤1024、双引号包裹、无反斜杠、不含尖括号 `<` `>`（本仓约定）、无未完成占位符（`{{…}}` / `TODO`）。
    **validator 只判结构**：自 v2.3.0 起不再统计触发词、核心意图关键词或引号词数量，也不用正则判「主动触发句式」——实测那些词法判据会把裸词表判成高分、把自然中文描述判成硬错误，反向激励堆词。语义与触发质量由评审/优化模式按 `optimization.md` §10、§11 判断。
 5. **顶层字段白名单**：仅 `name` / `description` / `license` / `compatibility` / `metadata` / `allowed-tools` / `disable-model-invocation`；`triggers`/`tags` 等禁止顶层。**字段顺序只是本仓建议，官方无顺序要求 → 顺序不一致记 advisory，不阻塞交付**。
-   `disable-model-invocation` 是 **Claude Code 的字段**（顶层布尔，声明「禁用模型自动调用，仅用户可发起」），**不在 Agent Skills 通用规范内**（那份规范只有 `name` / `description` / `license` / `compatibility` / `metadata` / `allowed-tools`）；mattpocock/skills 等社区技能即用此写法，WorkBuddy 亦支持（内置 `ardot` / `tencent-docx` 在顶层使用），故本仓豁免。注意 `user-invocable: false` 是**反方向**限制（仅模型可触发），不是 manual-only。**不得写进 `metadata`**：`metadata` 是 string→string 映射，且 WorkBuddy 不解析其中特定 key，写在那里不生效。
+   `disable-model-invocation` 是 **Claude Code 的字段**（顶层布尔，声明「禁用模型自动调用，仅用户可发起」），**不在 Agent Skills 通用规范内**（那份规范只有 `name` / `description` / `license` / `compatibility` / `metadata` / `allowed-tools`）；社区技能与部分主流 Agent 宿主亦在顶层支持，故本仓豁免。注意 `user-invocable: false` 是**反方向**限制（仅模型可触发），不是 manual-only。**不得写进 `metadata`**：`metadata` 是 string→string 映射，且宿主通常不解析其中特定 key，写在那里不生效。
    **`metadata` 是 string→string 映射**（官方 spec：*"A map from string keys to string values"*）：值写成裸 `true` / `1` / `null` 会被严格消费者解析成布尔/数字而加载失败。此条为 HARD——它是官方契约，不是本仓品味。
 6. **版本 SSOT**：`metadata.version`（三段式 `X.Y.Z`）为机器事实；变更史在技能根 `CHANGELOG.md`。**不要求** SKILL 正文头部版本块与文末版本历史（有 CHANGELOG 时可省略）。
 7. **引用**：主文档与保留 references 中的相对路径必须真实存在。
@@ -50,7 +50,7 @@ description: 基础格式、版本 SSOT、链接与脚本安全闸门；CLI vali
 | 本仓约定（纯风格） | description 含斜杠、半角冒号 | advisory |
 | 已归档作者体系（`docs/archive/`，v2 运行时不再强制） | 决策矩阵↔强规则摘要互锁、`references/examples/input-template-*.md` 固定三章节与命名、示例速查表 `index.md` | advisory |
 
-降级不等于删除：归档写法在 `ErgeAIA-skills/AGENTS.md`「架构偏好」里仍是推荐项，判据保留为提示，且不再要求 `@步骤N:` 标记（`creation.md` 禁止在新建流程注入步骤级标记）。
+降级不等于删除：归档写法在部分既有仓库的架构偏好里仍是可选参考，判据保留为提示，且不再要求 `@步骤N:` 标记（`creation.md` 禁止在新建流程注入步骤级标记）。
 
 ## 条件检查 N/A（不把不适用判成缺陷）
 
@@ -62,26 +62,22 @@ description: 基础格式、版本 SSOT、链接与脚本安全闸门；CLI vali
 | 无编排共享字段 | 字段争用 |
 | 无已知 recurring gotcha | 不强制 Gotchas 章 |
 
-## 版本与发布对齐（本仓库）
+## 版本与发布对齐
 
-推送前核对：
+推送前核对四处版本声明一致：
 
 ```text
-SKILL.md metadata.version = CHANGELOG.md 顶部版本 = 根 README 索引版本
+SKILL.md metadata.version = CHANGELOG.md 顶部版本 = 根 README 索引版本 = 技能自身 README 头部版本声明
 ```
 
-技能增删或升版后，在 `Skills-Depot` 执行：
-
-```bash
-uv run --no-project python scripts/sync_skills_browser.py
-```
+若技能位于多技能聚合仓库，增删或升版后按宿主仓库约定同步对应索引。
 
 ## validate 使用注意
 
 - 建议传显式路径：`validate path/to/skill-dir`。
 - `validate` findings 可能含 advisory；**FAIL 才阻塞**「通过」结论。
 - `spec` 与 `validate` 职责不同；交付前两者都跑。
-- **解释器决定类型判据是否生效**：无 PyYAML 时（例如 `uv run --no-project python`）frontmatter 走降级解析，所有标量都是字符串，`metadata` 值类型一类的检查无法触发。此时 `validate` 会输出「PyYAML 不可用…降级解析」警告——看到该警告就不把 PASS 当作类型合规证据，需用带 PyYAML 的解释器复跑。
+- **无 PyYAML 时的解析能力**：内置 `parse_simple_yaml` 已支持基础 YAML 标量类型（`bool` / `int` / `float` / `null`）识别，无 PyYAML 时官方 `metadata` string→string 等类型判据依然生效；仅复杂嵌套 YAML 语法需使用带 PyYAML 的解释器复跑。
 - 重构/方法论整合后：对**本技能自身**也跑 `spec` + `validate`，并记录 Before/After 体量。
 
 ## package 注意

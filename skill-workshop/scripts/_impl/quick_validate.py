@@ -22,8 +22,7 @@ ALLOWED_SPEC_PROPERTIES = {
 PROJECT_PROPERTIES = {
     "version",
     # Claude Code 字段（非 Agent Skills 通用 spec）：顶层声明「禁用模型自动调用，仅用户可发起」。
-    # mattpocock/skills 等社区技能用此写法，WorkBuddy 亦支持（内置 ardot / tencent-docx 在顶层使用），
-    # 故本仓显式豁免，避免被误判为 Unexpected key。
+    # 社区技能与部分 Agent 宿主均在顶层支持该字段，故显式豁免，避免被误判为 Unexpected key。
     "disable-model-invocation",
 }
 
@@ -1181,14 +1180,6 @@ def validate_skill_detailed(skill_path, profile: str = "standard"):
     project_errors: list[dict] = []
     project_warnings: list[dict] = []
 
-    if not YAML_AVAILABLE:
-        append_warning(
-            spec_warnings,
-            "spec",
-            "PyYAML 不可用，frontmatter 走降级解析：值类型判据（如 metadata 值必须为 string，"
-            "裸 true/1/null 会被当成字符串）本轮未生效，报告 PASS 不代表类型合规",
-        )
-
     unexpected_keys = set(frontmatter.keys()) - ALL_ALLOWED_PROPERTIES
     if unexpected_keys:
         append_warning(
@@ -1348,13 +1339,7 @@ def validate_skill_detailed(skill_path, profile: str = "standard"):
                 spec_errors, "spec", "allowed-tools cannot be an empty string when provided"
             )
 
-    is_builder, builder_reason = is_builder_class_skill(content)
-    append_warning(
-        project_warnings,
-        "project",
-        f"Semantic markup classification: {'builder-class' if is_builder else 'runtime-class'} "
-        f"— {builder_reason}",
-    )
+    is_builder, _builder_reason = is_builder_class_skill(content)
     markup_valid, markup_message = validate_semantic_markup(content, skill_is_builder=is_builder)
     if not markup_valid:
         append_error(project_errors, "project", markup_message, rule_class="incident-backed")

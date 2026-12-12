@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -12,9 +13,11 @@ try:
 except Exception:
     yaml = None
 
-# 降级解析（parse_simple_yaml）把所有标量当字符串：YAML 的 true / 1 / null 到不了
-# 类型判据，官方 metadata string→string 一类检查会静默失效。调用方须据此显式提示。
+# parse_simple_yaml 已支持基础 YAML 标量类型（bool / int / float / null）识别，
+# 无 PyYAML 时官方 metadata string→string 等类型判据依然生效；仅复杂嵌套 YAML 语法依赖 PyYAML。
 YAML_AVAILABLE = yaml is not None
+_INT_RE = re.compile(r"^[+-]?[0-9]+$")
+_FLOAT_RE = re.compile(r"^[+-]?(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$")
 
 
 def extract_frontmatter_text(content: str) -> str:
@@ -38,10 +41,21 @@ def parse_simple_yaml(text: str) -> dict:
         value = value.strip()
         if not value:
             return ""
-        if (value.startswith('"') and value.endswith('"')) or (
-            value.startswith("'") and value.endswith("'")
+        if (value.startswith('"') and value.endswith('"') and len(value) >= 2) or (
+            value.startswith("'") and value.endswith("'") and len(value) >= 2
         ):
             return value[1:-1]
+        lower = value.lower()
+        if lower == "true":
+            return True
+        if lower == "false":
+            return False
+        if lower in {"null", "~"}:
+            return None
+        if _INT_RE.match(value):
+            return int(value)
+        if _FLOAT_RE.match(value):
+            return float(value)
         return value
 
     for raw_line in text.splitlines():

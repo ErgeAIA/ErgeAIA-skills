@@ -89,7 +89,7 @@ python scripts/skill_cli.py package <skill-dir> [out-dir] [--write]
 2. 创建读 `references/creation.md`——**意图不清先走其「创建前 Grill 闸」对齐需求**（AI 快交付会把未澄清的需求固化进技能，维护成本远高于当场问清），再套模板；**优化读 `references/optimization.md` 并按其八步走**；格式闸门见 `validation.md`，判断框架见 `core-method.md`。  
 3. 落盘前：创建用 `init` dry-run；优化必须先出 Target Architecture 与逐项处置表，只动权威源，不碰运行态目录。  
 4. 落盘后：`spec` + `validate`；**再做能力回归**（原 Core Task、触发、输出契约、安全边界仍在，至少一条真实正例与一条负例）；需要时再 `package --write`。  
-5. 升版：`metadata.version`、`CHANGELOG.md`、根 README、**技能自身 README 头部版本声明**（四处，非三处），跑 Skills-Depot 索引同步。  
+5. 升版：`metadata.version`、`CHANGELOG.md`、根 README 索引、**技能自身 README 头部版本声明**（四处对齐），并按需同步宿主仓库索引。  
 6. 输出 Before/After 与 10 节优化报告（见 `optimization.md` §12）。
 
 评审路径不要跳到第 3–6 步，除非用户明确授权写文件。用户已提供**完整重构执行指令**时，按指令执行 + 本技能闸门，不另起平行流程。
@@ -123,7 +123,7 @@ Deep：在短报告上附证据化 findings；复杂重构再附 Rule/File Dispo
 - `validate` 建议传显式路径。  
 - `package`/`init` 不带 `--write` 不落盘（plan-gate）。  
 - 不要把 `docs/archive/` 旧 W 流水线或巨型 checklist 默认套到新报告上。  
-- 升版同步：`metadata.version` = CHANGELOG 顶部 = 根 README，并跑 `sync_skills_browser.py`。  
+- 升版同步：`metadata.version` = `CHANGELOG.md` 顶部 = 根 README 索引 = 技能自身 README 头部（四处一致），并按需同步宿主仓库索引。  
 - **评审 ≠ 重构指令**；执行重构须用户授权；已有完整指令则按指令 + 闸门执行。  
 - **优化 ≠ 加规则**：一次优化没有删掉或合并掉任何东西时，先怀疑是没读懂问题，而不是问题已经很干净。
 - **结构性重构回归加两项**：对抗性用例（故意让新设计失效）+ 裸奔验收（去 references 核心能力仍成立），见 `references/optimization.md` §9。
@@ -143,4 +143,4 @@ Deep：在短报告上附证据化 findings；复杂重构再附 Rule/File Dispo
 
 - 交付前：`spec` + `validate` 均应 PASS（advisory 不阻塞，FAIL 阻塞）。  
 - 优化模式额外要求：`python scripts/tests/test_validator.py` 全绿（改 validator 必改/加对应用例）+ 能力回归有真实正例与负例输出。  
-- 本技能：版本三处对齐 + 用户验证后方可宣称重构/整合完成。
+- 本技能：版本四处对齐 + 用户验证后方可宣称重构/整合完成。

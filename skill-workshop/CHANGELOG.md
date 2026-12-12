@@ -7,6 +7,20 @@ skill-workshop 所有值得注意的变更都记录在此文件中。
 
 > 早期（v1.21.0 之前）的详细变更历史见 `git` 提交记录；本文件仅保留近期若干版本的精简记录。
 
+## [Unreleased]
+
+### 修复
+
+- `scripts/_impl/spec_check.py`：`FM_KEY_RE` 由 `^(\w+):` 修正为 `^([A-Za-z0-9_-]+):`，消除带连字符顶层字段（如非法键 `foo-bar` 或合法键 `allowed-tools` / `disable-model-invocation`）的检测盲区，并在 `NEXT_KEY_CANDIDATES` 补齐 `disable-model-invocation`。
+- `scripts/_impl/utils.py`：`parse_simple_yaml` 新增基础 YAML 标量类型（`bool` / `int` / `float` / `null`）识别，使无 PyYAML 环境下 `metadata` string→string 官方 HARD 判据依然生效。
+- `scripts/_impl/quick_validate.py`：移除每次运行必输出的 `Semantic markup classification` 噪音警告与过时的无 PyYAML 类型失效警告。
+- `scripts/_impl/package_skill.py`：移除过时的 `@动作` 语义标记 preflight 提示。
+- `SKILL.md` / `references/validation.md` / `references/optimization.md`：统一版本对齐口径为「四处」（消除主文档与验证规范内「三处 vs 四处」自相矛盾），并清理开源技能中对私仓、闭源技能与特定宿主内部插件的硬编码引用。
+
+### 测试
+
+- `scripts/tests/test_validator.py`：扩充至 32 项，新增无 PyYAML 下 `metadata` 裸 `bool`/`int`/`null` 阻断、`spec` 非法/合法连字符顶层键检查，以及合规技能零噪音警告断言。
+
 ## [2.8.0] - 2026-10-23 · description 模型定为 What+When 两段式，Boundary 移出 frontmatter
 
 > 来源：用户指出"三段式（含 Not for 的 Job+Trigger+Boundary）已经不是社区推荐的"，且 v2.6.0 已改过一次顺序，新技能（miti v1.0.0）仍写出三段式 description，要求找出机制根因并修正。2026-10-23 重新联网核对：① Anthropic 官方 best-practices（页面 2026-09-26 更新）"Writing effective descriptions" 原文仍为 "include both what the Skill does and when to use it"，三个官方正例（PDF / Excel / Git Commit）全部只有两段、无一条 Not for；② 社区总结（agentconn.com，2026-10-07，基于官方文档与 superpowers / mattpocock 等头部仓库）Rule 5 明确：边界写正文 "When NOT to Use" 节，不进 frontmatter。

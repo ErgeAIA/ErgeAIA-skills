@@ -65,7 +65,6 @@ def print_preflight_summary() -> None:
     print("   - project checks cover version metadata (version or metadata.version) and version sync")
     print("   - scaffold placeholders such as TODO and YYYY-MM-DD are removed")
     print("   - target skill validate_skill.py passes when scripts/validate_skill.py is present")
-    print("   - semantic markup includes workflow, steps, metadata comments, and @动作 items")
     print("   - local Markdown links, same-file anchors, and cross-file anchors resolve")
     print("   - fix missing file before missing anchor; use available/maybe hints when present")
     print("   - treat body-length warnings as a cue to move long details into references/")
