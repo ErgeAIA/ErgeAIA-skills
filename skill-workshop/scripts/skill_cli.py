@@ -47,8 +47,8 @@ ALIAS_TO_COMMAND = {
 }
 
 ARCHIVED_HINT = (
-    "该子命令已在 skill-workshop v2 归档。运行时仅保留 "
-    "validate / package / init / spec；历史实现在 docs/archive/scripts/。"
+    "该子命令已在 skill-workshop v2 退役。运行时仅保留 "
+    "validate / package / init / spec（历史实现保留在 git 历史中）。"
 )
 
 

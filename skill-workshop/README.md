@@ -18,7 +18,7 @@
 | **VALIDATE** | 机器结构检查 | CLI `spec` + `validate` | PASS/FAIL（**不判语义质量**） |
 
 > 审计是发现问题，优化是理解后真正重构，校验是机器检查——三者不能混为一谈。
-> Eval/评测为条件路径，工具在 `docs/archive/`。
+> Eval/评测为条件路径，按需配合目标技能自测或独立评测链执行。
 
 description 的质量不由关键词数量判定：CLI 只查结构（存在、单行、长度、YAML 转义、占位符），触发是否自然、是否堆词属语义判断，走 AUDIT/OPTIMIZE 的 Description 语义评审与 Trigger Quality。
 
@@ -64,7 +64,6 @@ python scripts/tests/test_validator.py
 | [scripts/tests/test_validator.py](scripts/tests/test_validator.py) | validator 自身回归测试（结构契约 + 反词法评分） |
 | [CHANGELOG.md](CHANGELOG.md) | 版本史 |
 | [docs/integration-2026-09-19.md](docs/integration-2026-09-19.md) | 方法论整合记录与 Before/After |
-| [docs/archive/README.md](docs/archive/README.md) | 归档说明（非运行时） |
 
 ## 版本对齐
 

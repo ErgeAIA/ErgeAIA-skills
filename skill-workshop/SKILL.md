@@ -37,7 +37,7 @@ Core Task 锚点 → 风险驱动分级 → 证据化 findings → 用更小的�
 | 帮我看看 / 评审 / 审计 / 好不好 | AUDIT | **Fast Review（L0）**默认；疑点或显式深度 → **Deep Review（L1）** | 报告（`references/review.md`），**不改文件** |
 | 优化 / 重构 / 改好 / 审查后帮我改 / 它为什么不好用 | **OPTIMIZE** | 读 `references/optimization.md`：**全量读运行时资产** → 八步流程 → 实际改文件 | 改进后的技能 + Target Architecture + Before/After + 回归结论 |
 | 校验 / 合规 / validate | VALIDATE | CLI `spec` + `validate` | PASS/FAIL（只判结构，不判语义质量） |
-| 评测 / benchmark / 触发率 | Eval（条件，属 Audit 侧） | **Eval Review（L2）**条件；工具在 `docs/archive/` | 评测结论 |
+| 评测 / benchmark / 触发率 | Eval（条件，属 Audit 侧） | **Eval Review（L2）**条件；按需用目标技能自测或外部评测链 | 评测结论 |
 | 他技转交 Skill 审查 | AUDIT | 同评审入口（默认 Fast） | 报告 |
 | 意图模糊 | — | 只澄清「进哪个模式」；进 CREATE 后设计不清才走 Grill 闸 | 路由决策 |
 
@@ -81,8 +81,6 @@ python scripts/skill_cli.py package <skill-dir> [out-dir] [--write]
 
 退出码：`0=PASS`，`1=FAIL`，`2=ERROR`。诊断写 stderr。PowerShell 用 `;` 串联。
 
-已归档子命令见 `docs/archive/scripts/`。
-
 ## 构建路径（创建 / 优化）
 
 1. 路由确认意图（创建 vs 优化 vs 只评审）。  
@@ -106,8 +104,6 @@ Fast 检查清单（9 项）与其升级信号只在 `references/review.md` 定�
 | `references/optimization.md` | **优化模式**：全量读取、运行机制建模、目标架构、资产处置、重写、回归、Before/After |
 | `references/validation.md` | 格式 HARD、版本 SSOT、CLI/plan-gate、N/A 与安全 |
 
-`docs/archive/`：历史工具与评测链——仅条件诊断，不写回默认报告模板。
-
 ## 默认输出（评审）
 
 Fast：六段短报告（结论 / 第一性判断按需 / 可保留设计 / 问题清单 / ≤3 动作 / 是否继续重构）。
@@ -122,7 +118,7 @@ Deep：在短报告上附证据化 findings；复杂重构再附 Rule/File Dispo
 - **说不出来源的 blocker 一律降级**：判据严重度分四级（官方 spec / 有后果的本仓约定 / 纯风格 / 已归档作者体系），只有前两级可 FAIL；见 `validation.md`「判据来源与严重度」。  
 - `validate` 建议传显式路径。  
 - `package`/`init` 不带 `--write` 不落盘（plan-gate）。  
-- 不要把 `docs/archive/` 旧 W 流水线或巨型 checklist 默认套到新报告上。  
+- 不要把旧 W1–W7 流水线或巨型 checklist 套到新报告上。  
 - 升版同步：`metadata.version` = `CHANGELOG.md` 顶部 = 根 README 索引 = 技能自身 README 头部（四处一致），并按需同步宿主仓库索引。  
 - **评审 ≠ 重构指令**；执行重构须用户授权；已有完整指令则按指令 + 闸门执行。  
 - **优化 ≠ 加规则**：一次优化没有删掉或合并掉任何东西时，先怀疑是没读懂问题，而不是问题已经很干净。

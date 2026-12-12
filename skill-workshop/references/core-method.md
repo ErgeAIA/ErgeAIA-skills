@@ -67,7 +67,7 @@ description: skill-workshop 底层审计判断框架：Core Task 锚点、五问
 | --- | --- | --- | --- |
 | **Fast Review（L0）** | 默认 | 目录清单 + `SKILL.md` + 最多 1–3 份相关 reference；必要脚本入口 | **六段短报告** |
 | **Deep Review（L1）** | 结构性问题 / 用户显式深度 / Fast 发现职责漂移等 | Inventory → 假设 → **定向读**；证据指示再扩展 | 短报告 + 证据化 findings |
-| **Eval Review（L2）** | 高频/高风险/触发或质量有争议/明确 benchmark/重大重构后 | 按需启用工具链（多在 `docs/archive/`） | 实测结论；须标明是否用归档链 |
+| **Eval Review（L2）** | 高频/高风险/触发或质量有争议/明确 benchmark/重大重构后 | 按需启用目标技能自测或外部评测链 | 实测结论；须标明评测方法与样本 |
 
 **Optimize 不在这张深度表里**：它与 Fast/Deep/Eval 不同类——那三级是「读多少、判多深」的审计成本分级，Optimize 是「动手改文件」的工作模式，复用 Deep 的判断纪律但读取预算与产出都不同（见 `optimization.md`）。
 
@@ -119,7 +119,7 @@ Rule → 防什么真实失败？ → 是否真发生过？ → 严重度？
 | **CONDITIONAL** | 仅某类 Skill/输入/结构适用 | 条件不成立 → **N/A**，不凑缺陷 |
 | **HEURISTIC** | 经验建议 | 有证据才报；不升格 P0 |
 | **EXPERIMENTAL** | 验证中，不作用于所有 Skill | 不进默认硬门槛 |
-| **ARCHIVED** | 历史规则 | 不参与运行时；见 `docs/archive/` |
+| **ARCHIVED** | 历史规则 | 不参与运行时；保留在 git 历史中按需回溯 |
 
 ### HARD 示例（运行时）
 
@@ -149,7 +149,7 @@ Rule → 防什么真实失败？ → 是否真发生过？ → 严重度？
 ```
 
 **处置标记唯一真源**（review / optimization 只引用，不再各写一份）：
-`KEEP`（保留）/ `MERGE`（并入他处）/ `MOVE`（迁移位置或文件）/ `CONDITIONALIZE`（加成立条件，条件不成立即 N/A）/ `REWRITE`（原处重写）/ `ARCHIVE`（移入 `docs/archive/`）/ `DELETE` / `ADD`（须写它解决哪个实际失败）。
+`KEEP`（保留）/ `MERGE`（并入他处）/ `MOVE`（迁移位置或文件）/ `CONDITIONALIZE`（加成立条件，条件不成立即 N/A）/ `REWRITE`（原处重写）/ `ARCHIVE`（移出运行时或归档）/ `DELETE` / `ADD`（须写它解决哪个实际失败）。
 
 新增 HARD 前必须能答：
 
@@ -194,6 +194,6 @@ Complexity ≠ 必须拆分。仍是一个连贯用户任务 → 允许「复杂
 - 打包：`python scripts/skill_cli.py package <path>`（默认 dry-run）
 - 脚本 FAIL 不得写「已通过」。
 
-## 与 archive 的关系
+## 与历史归档的关系
 
-`docs/archive/` 保存旧 W 流水线、旧 checklist 脚本、评测 agents 等。仅条件诊断时查阅；不得默认写回运行时报告模板。reconcile / family-diff / selfheal 等**不**作为默认审计阶段。
+旧 W1–W7 流水线、旧 checklist 脚本与 v1 评测代理已从运行时技能目录移除（历史快照保留在 git 提交记录中，详见 `CHANGELOG.md` 锚点）。reconcile / family-diff / selfheal 等**不**作为默认审计阶段，也不写回运行时报告模板。

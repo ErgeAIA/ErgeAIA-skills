@@ -95,7 +95,7 @@ Input / Output / Non-Goals / Dependencies / Success condition
 
 ## Eval Review（条件）
 
-仅当触发条件满足；工具多在 `docs/archive/`。报告须写明是否使用归档工具链。
+仅当触发条件满足时启用（可配合目标技能自测脚本或外部评测链）。报告须写明评测方法、样本来源与实测结果。
 
 ## 风险分级（报告问题用）
 

@@ -48,9 +48,8 @@ description: 基础格式、版本 SSOT、链接与脚本安全闸门；CLI vali
 | 官方 spec | name 格式、字段白名单、`metadata` 值必须是 string | HARD |
 | 本仓约定（有解析/加载后果） | description 双引号与禁反斜杠、版本 SSOT、相对链接真实存在 | HARD |
 | 本仓约定（纯风格） | description 含斜杠、半角冒号 | advisory |
-| 已归档作者体系（`docs/archive/`，v2 运行时不再强制） | 决策矩阵↔强规则摘要互锁、`references/examples/input-template-*.md` 固定三章节与命名、示例速查表 `index.md` | advisory |
 
-降级不等于删除：归档写法在部分既有仓库的架构偏好里仍是可选参考，判据保留为提示，且不再要求 `@步骤N:` 标记（`creation.md` 禁止在新建流程注入步骤级标记）。
+已退役的 v1 作者体系规则（路由矩阵↔强规则互锁、示例模板固定三章节、`@工作流` 分类提示等）已从运行时校验脚本彻底移除，不再产出噪音警告。
 
 ## 条件检查 N/A（不把不适用判成缺陷）
 
@@ -83,7 +82,7 @@ SKILL.md metadata.version = CHANGELOG.md 顶部版本 = 根 README 索引版本 
 ## package 注意
 
 - 默认 **dry-run**；`--write` 生成 `.skill` 且须 plan-gate。
-- 打包跳过 `dist/`、`__pycache__/`、评测运行目录及 `docs/archive/` 等。
+- 打包跳过 `dist/`、`__pycache__/`、评测运行目录及 `archive/` 等。
 
 ## 报告中的验证表述
 

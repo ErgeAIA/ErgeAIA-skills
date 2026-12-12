@@ -27,50 +27,14 @@ PROJECT_PROPERTIES = {
 }
 
 ALL_ALLOWED_PROPERTIES = ALLOWED_SPEC_PROPERTIES | PROJECT_PROPERTIES
-# 仅用于识别历史 builder 标记（分类提示），v2 不再把 @ 当作硬校验对象。
-WORKFLOW_HEADER_RE = re.compile(r"^#{2,3}\s+@工作流:\s*.+$", re.MULTILINE)
-STRICT_WORKFLOW_HEADER_RE = re.compile(r"^##\s+@工作流:\s*.+$", re.MULTILINE)
-NONSTANDARD_WORKFLOW_HEADER_RE = re.compile(r"^###\s+@工作流:\s*.+$", re.MULTILINE)
 # description 原始行（YAML 结构检查用：是否双引号包裹、是否含转义符）。
 DESC_RAW_RE = re.compile(r"^description:(.*)$", re.M)
 
-
-def _load_profiles() -> dict[str, set[str]]:
-    """Load profile fail_on sets (optional YAML; archived in v2).
-
-    Runtime v2 keeps embedded defaults only. Historical
-    references/config/script-profiles.yaml now lives under docs/archive/.
-    """
-    defaults = {
-        "strict": {"official-hard", "incident-backed"},
-        "standard": {"official-hard", "incident-backed"},
-        "advisory": set(),
-    }
-    yaml_path = Path(__file__).resolve().parent.parent / "references" / "config" / "script-profiles.yaml"
-    if not yaml_path.is_file():
-        return defaults
-    try:
-        text = yaml_path.read_text(encoding="utf-8")
-    except OSError:
-        return defaults
-    profiles: dict[str, set[str]] = {}
-    for name in ("strict", "standard", "advisory"):
-        m = re.search(rf"^[ \t]*{name}:[ \t]*\n((?:^[ \t]+.*\n?)*)", text, re.M)
-        if not m:
-            continue
-        block = m.group(1)
-        fm = re.search(r"fail_on:[ \t]*\[([^\]]*)\]", block)
-        if fm:
-            items = [x.strip().strip('"\'') for x in fm.group(1).split(",") if x.strip()]
-            profiles[name] = set(items)
-    if not profiles:
-        return defaults
-    for name in defaults:
-        profiles.setdefault(name, defaults[name])
-    return profiles
-
-
-PROFILES = _load_profiles()
+PROFILES: dict[str, set[str]] = {
+    "strict": {"official-hard", "incident-backed"},
+    "standard": {"official-hard", "incident-backed"},
+    "advisory": set(),
+}
 
 
 def append_error(bucket: list[dict], scope: str, message: str, rule_class: str = "official-hard") -> None:
@@ -120,41 +84,6 @@ def get_project_version_sources(frontmatter: dict) -> tuple[str | None, str | No
 def get_resolved_project_version(frontmatter: dict) -> str | None:
     top_level_text, metadata_text = get_project_version_sources(frontmatter)
     return top_level_text or metadata_text
-
-
-def is_builder_class_skill(content):
-    """
-    Classify SKILL.md for diagnostics only (v2 does not gate on this).
-
-    Legacy builder-class: contains a `@工作流:` heading (old workshop scaffolding).
-    Runtime-class / v2 pure Markdown: no such header — and neither class fails
-    validate for missing `@` markup.
-
-    Returns (is_builder, reason) for auditable classification.
-    """
-    has_workflow_header = bool(re.search(WORKFLOW_HEADER_RE, content))
-    if has_workflow_header:
-        return True, "contains '@工作流:' header (legacy builder form; markup not enforced in v2)"
-    return False, "no '@工作流:' header — pure Markdown / runtime skill (v2 default)"
-
-
-def validate_semantic_markup(content, *, skill_is_builder=True):
-    """
-    v2: step-level `@` markup is never a hard validation requirement.
-
-    Historical builder checks are retained only as advisory classification.
-    Pure Markdown skills MUST pass validate without `@工作流` / `@步骤` / `@动作`.
-    """
-    has_legacy = bool(re.search(WORKFLOW_HEADER_RE, content))
-    if skill_is_builder and has_legacy:
-        return True, (
-            "Semantic markup (legacy '@工作流' form) detected — advisory only in v2; "
-            "not required, not blocking"
-        )
-    return True, (
-        "Semantic markup waived: v2 runtime contract is pure Markdown "
-        "(no @ workflow markers required)"
-    )
 
 
 def _external_version_record(skill_path: Path) -> Path | None:
@@ -850,257 +779,6 @@ def validate_main_skill_reference_navigation(content: str) -> list[str]:
     return warnings
 
 
-def validate_project_doc_frontmatter(frontmatter: dict, doc_label: str) -> list[str]:
-    errors: list[str] = []
-
-    for required_key in ("name", "description"):
-        value = frontmatter.get(required_key)
-        if not is_nonempty_string(value):
-            errors.append(f"{doc_label} missing non-empty frontmatter key: {required_key}")
-
-    resolved_version = get_resolved_project_version(frontmatter)
-    if not resolved_version:
-        errors.append(
-            f"{doc_label} missing project version metadata: add top-level 'version' or"
-            " 'metadata.version'"
-        )
-
-    top_level_version, metadata_version = get_project_version_sources(frontmatter)
-    if top_level_version and metadata_version and top_level_version != metadata_version:
-        errors.append(
-            f"{doc_label} project version mismatch between top-level version and"
-            f" metadata.version: version={top_level_version}, metadata.version={metadata_version}"
-        )
-
-    return errors
-
-
-def validate_example_input_templates(skill_path: Path):
-    """返回 (ok, message, notes)：notes 为归档作者体系结构的建议，不阻断。"""
-    templates_reference_dir = skill_path / "references" / "templates"
-    examples_dir = skill_path / "references" / "examples"
-    required_sections = [
-        "## 适用场景",
-        "## 建议提供的信息",
-        "## 可直接复制输入模板",
-    ]
-    # v2.4.0 反向审计：命名 / 固定三章节 / 「不负责工作流路由」/ 速查表 4 项出自归档作者体系
-    # （docs/archive/references/authoring/progressive-disclosure-patterns.md:98，原文措辞即「结构建议」），
-    # 原先却是 blocker；版本纪律与 frontmatter 完整性仍阻断。
-    blocking: list[str] = []   # 仓库版本纪律与 frontmatter 完整性：仍阻断
-    notes: list[str] = []     # 归档作者体系结构（命名/固定章节/速查表）：只提示
-
-    if templates_reference_dir.exists():
-        for markdown_path in sorted(templates_reference_dir.rglob("*.md")):
-            if not markdown_path.is_file():
-                continue
-
-            try:
-                frontmatter, content = load_markdown_document(markdown_path)
-            except Exception as exc:
-                blocking.append(f"{markdown_path.relative_to(skill_path)} frontmatter error: {exc}")
-                continue
-
-            blocking.extend(
-                validate_project_doc_frontmatter(
-                    frontmatter, str(markdown_path.relative_to(skill_path))
-                )
-            )
-
-            version_sync_valid, version_sync_message = validate_version_consistency(
-                frontmatter, content, skill_path=skill_path
-            )
-            if not version_sync_valid:
-                blocking.append(f"{markdown_path.relative_to(skill_path)} {version_sync_message}")
-
-            history_pos_valid, history_pos_message = validate_version_history_position(
-                content,
-                doc_label=str(markdown_path.relative_to(skill_path)),
-                skill_path=skill_path,
-            )
-            if not history_pos_valid:
-                blocking.append(f"{markdown_path.relative_to(skill_path)} {history_pos_message}")
-
-            history_count_valid, history_count_message = validate_version_history_entry_count(
-                content, skill_path=skill_path
-            )
-            if not history_count_valid:
-                blocking.append(f"{markdown_path.relative_to(skill_path)} {history_count_message}")
-
-    if not examples_dir.exists():
-        if blocking:
-            preview = blocking[:10]
-            message = "Input template validation failed:\n  - " + "\n  - ".join(preview)
-            if len(blocking) > len(preview):
-                message += f"\n  - ... and {len(blocking) - len(preview)} more"
-            return False, message, notes
-        return True, "Input templates are valid", notes
-
-    for markdown_path in sorted(examples_dir.rglob("*.md")):
-        if not markdown_path.is_file():
-            continue
-        if markdown_path.name == "index.md":
-            continue
-
-        try:
-            frontmatter, content = load_markdown_document(markdown_path)
-        except Exception as exc:
-            blocking.append(f"{markdown_path.relative_to(skill_path)} frontmatter error: {exc}")
-            continue
-
-        if not re.match(r"^input-template-[a-z0-9-]+\.md$", markdown_path.name):
-            notes.append(
-                f"{markdown_path.relative_to(skill_path)} 建议改用 'input-template-<english-slug>.md' 命名"
-                "（归档作者体系约定，v2.4.0 起不阻断）"
-            )
-
-        blocking.extend(
-            validate_project_doc_frontmatter(frontmatter, str(markdown_path.relative_to(skill_path)))
-        )
-
-        missing_sections = [section for section in required_sections if section not in content]
-        if missing_sections:
-            notes.append(
-                f"{markdown_path.relative_to(skill_path)} 可按建议补示例章节 "
-                + ", ".join(missing_sections) + "（示例模板结构建议，不阻断）"
-            )
-
-        if "不负责工作流路由" not in content:
-            notes.append(
-                f"{markdown_path.relative_to(skill_path)} 可显式声明「不负责工作流路由」（归档作者体系约定，不阻断）"
-            )
-
-        version_sync_valid, version_sync_message = validate_version_consistency(
-            frontmatter, content, skill_path=skill_path
-        )
-        if not version_sync_valid:
-            blocking.append(f"{markdown_path.relative_to(skill_path)} {version_sync_message}")
-
-        history_pos_valid, history_pos_message = validate_version_history_position(
-            content,
-            doc_label=str(markdown_path.relative_to(skill_path)),
-            skill_path=skill_path,
-        )
-        if not history_pos_valid:
-            blocking.append(f"{markdown_path.relative_to(skill_path)} {history_pos_message}")
-
-        history_count_valid, history_count_message = validate_version_history_entry_count(content, skill_path=skill_path)
-        if not history_count_valid:
-            blocking.append(f"{markdown_path.relative_to(skill_path)} {history_count_message}")
-
-    index_path = examples_dir / "index.md"
-    if any(
-        path.is_file() and re.match(r"^input-template-[a-z0-9-]+\.md$", path.name)
-        for path in examples_dir.iterdir()
-    ):
-        if not index_path.exists():
-            notes.append("references/examples/index.md 缺失（沿用示例速查表时才需要，不阻断）")
-        else:
-            index_content = index_path.read_text(encoding="utf-8")
-            if "| 示例文件 | 场景内容 | 对应工作流 |" not in index_content:
-                notes.append(
-                    "references/examples/index.md 建议含表头 | 示例文件 | 场景内容 | 对应工作流 |（不阻断）"
-                )
-
-    if blocking:
-        preview = blocking[:10]
-        message = "示例模板校验失败：\n  - " + "\n  - ".join(preview)
-        if len(blocking) > len(preview):
-            message += f"\n  - ... and {len(blocking) - len(preview)} more"
-        return False, message, notes
-
-    return True, "Input templates are valid", notes
-
-
-def count_workflow_headers(content: str) -> int:
-    return len(re.findall(WORKFLOW_HEADER_RE, content))
-
-
-def validate_workflow_identification_pattern(skill_path: Path, content: str) -> list[str]:
-    """Routing-matrix consistency: advisory only, never blocks."""
-    warnings = []
-
-    if re.search(NONSTANDARD_WORKFLOW_HEADER_RE, content):
-        warnings.append(
-            "RECOMMENDED: Found nonstandard '### ' headers. Use '## ' for main and"
-            " child workflows to stay consistent with the skill markup guide and avoid parser"
-            " drift."
-        )
-
-    has_matrix_header = bool(
-        re.search(r"^\|\s*场景\s*\|\s*命中信号\s*\|\s*跳转到\s*\|", content, re.MULTILINE)
-    )
-    has_strong_rules = bool(re.search(r"^#{2,4}.*强规则", content, re.MULTILINE))
-    workflow_count = count_workflow_headers(content)
-
-    examples_dir = skill_path / "references" / "examples"
-    has_example_templates = False
-    if examples_dir.exists():
-        has_example_templates = any(
-            path.is_file() and re.match(r"^input-template-[a-z0-9-]+\.md$", path.name)
-            for path in examples_dir.rglob("input-template-*.md")
-        )
-
-    # v2.4.0 反向审计：以下三条原为 blocker 并标 incident-backed，实测三点不成立——
-    # (1) 判据出自已归档的作者体系（docs/archive/references/authoring/versioning-and-validation.md:96、
-    #     business-to-workflow-mapping.md:89），归档原文本身是「若采用则成套」的条件建议；
-    # (2) 判定 key 在 `### @步骤N:` 标记上，而本技能 creation.md:130 明令禁止注入步骤级标记，
-    #     按自家规范写的技能一旦用矩阵就永远过不了；
-    # (3) 没有任何事故登记支撑 blocker 级别。
-    # 因 AGENTS.md「架构偏好」仍保留矩阵/强规则写法，判据降为建议而不删除；「强规则」只认标题含该词。
-    if has_matrix_header and not has_strong_rules:
-        warnings.append(
-            "RECOMMENDED: 用了决策矩阵（场景/命中信号/跳转到）但没有强规则摘要——工作流 ≥2 时建议在"
-            " SKILL.md 加一小节强规则摘要（普通标题即可，不要求 @步骤N: 标记）"
-        )
-    if has_strong_rules and not has_matrix_header:
-        warnings.append(
-            "RECOMMENDED: 定义了强规则摘要但没有决策矩阵，二者易漂移——考虑补一张路由决策矩阵或"
-            "删掉多余的摘要节"
-        )
-    if has_matrix_header and has_example_templates:
-        index_path = examples_dir / "index.md"
-        if not index_path.exists():
-            warnings.append(
-                "RECOMMENDED: 同时用了决策矩阵与 input-template 素材，但缺 references/examples/index.md"
-                "（归档作者体系的速查表；v2 不强制）"
-            )
-        else:
-            index_content = index_path.read_text(encoding="utf-8")
-            has_index_section = "## 决策矩阵命中速查" in index_content
-            has_index_table = bool(
-                re.search(
-                    r"^\|\s*用户常见说法\s*\|\s*命中矩阵行\s*\|\s*建议先打开\s*\|",
-                    index_content,
-                    re.MULTILINE,
-                )
-            )
-            if not (has_index_section and has_index_table):
-                warnings.append(
-                    "RECOMMENDED: references/examples/index.md 缺「决策矩阵命中速查」节或其速查表"
-                    "（沿用归档作者体系时才需要；v2 不强制）"
-                )
-
-    if workflow_count >= 3 and not (has_matrix_header and has_strong_rules):
-        warnings.append(
-            "RECOMMENDED: This skill has 3 or more workflow headers; consider using a routing"
-            " decision matrix plus a strong-rules summary in SKILL.md for more stable workflow"
-            " recognition"
-        )
-    if (
-        has_example_templates
-        and workflow_count >= 2
-        and not (has_matrix_header and has_strong_rules)
-    ):
-        warnings.append(
-            "RECOMMENDED: This skill already maintains scenario input templates; if workflow"
-            " routing is becoming ambiguous, add a decision matrix and a quick-reference table in"
-            " references/examples/index.md"
-        )
-
-    return warnings
-
-
 def format_validation_report(
     spec_errors: list[str],
     project_errors: list[str],
@@ -1147,10 +825,8 @@ def validate_skill(skill_path):
 def validate_skill_detailed(skill_path, profile: str = "standard"):
     """校验并返回 (valid, message, findings)。
 
-    目标驱动 profile（分层声明见 references/config/script-profiles.yaml）：
+    profile 说明：
     - strict / standard：官方硬约束 + 事故背书约束判 blocker；风格类（style-regex）降为 warn。
-      Phase 2：每条 finding 携带 rule_class（来自 script-profiles.yaml，现由代码消费），
-      severity 由 profile 的 fail_on 推导。
     - advisory：只报不判——findings 照常输出，但 valid 恒为 True（AI 探索阶段用）。
     """
     skill_path = Path(skill_path)
@@ -1339,11 +1015,6 @@ def validate_skill_detailed(skill_path, profile: str = "standard"):
                 spec_errors, "spec", "allowed-tools cannot be an empty string when provided"
             )
 
-    is_builder, _builder_reason = is_builder_class_skill(content)
-    markup_valid, markup_message = validate_semantic_markup(content, skill_is_builder=is_builder)
-    if not markup_valid:
-        append_error(project_errors, "project", markup_message, rule_class="incident-backed")
-
     history_position_valid, history_position_message = validate_version_history_position(content, skill_path=skill_path)
     if not history_position_valid:
         append_error(project_errors, "project", history_position_message, rule_class="incident-backed")
@@ -1359,17 +1030,6 @@ def validate_skill_detailed(skill_path, profile: str = "standard"):
     placeholders_valid, placeholders_message = validate_template_placeholders(content)
     if not placeholders_valid:
         append_error(project_errors, "project", placeholders_message, rule_class="incident-backed")
-
-    example_templates_valid, example_templates_message, example_template_notes = (
-        validate_example_input_templates(skill_path)
-    )
-    if not example_templates_valid:
-        append_error(project_errors, "project", example_templates_message, rule_class="incident-backed")
-    for note in example_template_notes:
-        append_warning(project_warnings, "project", note)
-
-    for warning in validate_workflow_identification_pattern(skill_path, content):
-        append_warning(project_warnings, "project", warning)
 
     body_line_count = get_body_line_count(content)
     if body_line_count > 500:

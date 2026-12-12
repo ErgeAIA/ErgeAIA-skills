@@ -19,7 +19,12 @@ skill-workshop 所有值得注意的变更都记录在此文件中。
 
 ### 测试
 
-- `scripts/tests/test_validator.py`：扩充至 32 项，新增无 PyYAML 下 `metadata` 裸 `bool`/`int`/`null` 阻断、`spec` 非法/合法连字符顶层键检查，以及合规技能零噪音警告断言。
+- `scripts/tests/test_validator.py`：扩充并精简至 28 项——新增无 PyYAML 下 `metadata` 裸 `bool`/`int`/`null` 阻断、`spec` 非法/合法连字符顶层键检查及合规技能零噪音警告断言；移除已退役归档规则的 4 条旧 advisory 用例。
+
+### 移除
+
+- 删除 `skill-workshop/docs/archive/` 目录（75 文件 / ~523 KB，原占技能包分发体积 69.2%），历史资产改由 git 历史保留；如需恢复可执行 `git checkout e84ae15 -- skill-workshop/docs/archive`。同步清理 `SKILL.md`、`README.md`、`references/{core-method,review,validation}.md`、`scripts/skill_cli.py` 中 12 处对 `docs/archive/` 的引用。
+- `scripts/_impl/quick_validate.py`：移除 4 组已退役 v1 归档规则与伪配置函数（`is_builder_class_skill` / `validate_semantic_markup`、`validate_example_input_templates` + `validate_project_doc_frontmatter`、`validate_workflow_identification_pattern` + `count_workflow_headers`、`_load_profiles`），脚本由 1,504 行压减至 1,149 行，消除 `vibe-buddy` 等技能上的归档体系误报。
 
 ## [2.8.0] - 2026-10-23 · description 模型定为 What+When 两段式，Boundary 移出 frontmatter
 
