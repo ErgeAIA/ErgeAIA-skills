@@ -1,3 +1,9 @@
+---
+trigger-when: 需要核对 git-manager 技能的触发场景边界与典型用户话术时
+name: trigger-when
+description: git-manager 技能触发条件与场景清单。
+---
+
 # Git 技能触发说明
 
 trigger-when:

@@ -1,3 +1,9 @@
+---
+trigger-when: 需要查询 Conventional Commits 类型定义、scope 规范或提交信息格式示例时
+name: conventional-commits
+description: Conventional Commits 提交类型与格式规范参考。
+---
+
 # Conventional Commits 规范参考
 
 types:

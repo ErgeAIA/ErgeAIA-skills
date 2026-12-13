@@ -1,3 +1,9 @@
+---
+trigger-when: 需要按四步流程生成规范的 Git commit message 或分析 diff 拆解提交时
+name: commit-message-flow
+description: 提交信息生成四步流程（分析 diff、判断拆分、套用规范、确认提交）。
+---
+
 # 提交信息生成流程（Commit Message Flow）
 
 > 本文件承载 SKILL.md「提交规范」四步流程的详细操作指引。规范以本文件 + `conventional-commits.md` 为单一真相源。

@@ -1,3 +1,9 @@
+---
+trigger-when: 准备执行 force push、reset --hard、rebase、删除分支等高风险 Git 操作前需要核对红线与替代方案时
+name: dangerous-operations
+description: Git 高风险操作红线清单、影响说明与安全替代方案。
+---
+
 # Git 危险操作红线清单
 
 operations:

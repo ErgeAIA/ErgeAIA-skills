@@ -1,3 +1,9 @@
+---
+trigger-when: 需要新增、排查或修正项目 .gitignore 忽略规则时
+name: gitignore
+description: .gitignore 维护参考与追加规则。
+---
+
 # .gitignore 维护参考
 
 purpose: 新增或修正项目忽略规则，只追加不重写
