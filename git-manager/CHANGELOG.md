@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-13
+
 ### Added
 - **`.gitignore` 维护**：新增 `references/gitignore.md`（前置判定、栈证据采集、GitHub 官方模板取规则、只追加、已追踪碰撞检查、密钥例外、monorepo / 嵌套仓库分支、验收与失败处理）；SKILL 新增「忽略规则维护」节；README 增加速查与示例提示词。
 - **碰撞检查**：写入后跑 `git ls-files -ci --exclude-standard`，命中已追踪文件逐条报告，不自动 `git rm --cached`；已被追踪的密钥只报告并建议轮换凭据。
@@ -14,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - description 触发面加入 `.gitignore` 忽略规则维护；不适用场景由「文件内容编辑」收窄为「代码文件编辑」。
 - description 收为两段式（What + Use when）：删去「Trigger → Job → Safety boundary」旧结构，触发句移至 `Use when` 后，危险操作前确认的要求并入功能句；边界事实仍由正文「不适用场景」承载，行为不变。
+- `SKILL.md` 去除冗余 `## 描述` 节并补充跨平台多 `-m` 多行提交写法；`README.md` 头部补齐 `v1.3.4` 版本声明。
+
+### Removed
+- 删除与 `SKILL.md`「使用场景」逐字重复的 `references/trigger-when.md`，消除双份维护。
 
 ## [1.3.3] - 2026-09-26
 

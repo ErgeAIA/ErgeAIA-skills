@@ -6,6 +6,18 @@
 
 ## [Unreleased]
 
+## v1.2.1 (2026-12-13)
+
+### 修复
+
+- 移除 `SKILL.md` 中已废弃的 `skill_cli.py checklist` 命令与旧编号 `I2`（改为现行 `skill_cli.py validate`）。
+- 清除开源技能中残留的闭源技能名（`zhubi / long-article`）与私有项目名（`ErgeMD`），保留通用边界与真实版本核对教训。
+
+### 变更
+
+- 精简 `SKILL.md`（137 行 / 9.7 KB → 78 行 / 5.8 KB，-40% 字节），收敛末尾重复的 Plan-Validate-Handoff 与 V1–V5 复述段。
+- `README.md` 头部补齐 `v1.2.1` 版本声明并同步边界表述。
+
 ## v1.2.0 (2026-11-16)
 
 ### 变更

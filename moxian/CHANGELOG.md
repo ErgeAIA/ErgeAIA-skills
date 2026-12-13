@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## v0.3.1 (2026-12-13)
+
+### 变更
+
+- **彻底清除 v1 `@` 标记并瘦身 `SKILL.md`**：移除全部 31 处 `@工作流 / @步骤 / @动作 / @验证点` 与 HTML 注释元标签，合并重复自检与 Gotchas 条文，`SKILL.md` 由 145 行 / 9.9 KB 压减至 54 行 / 4.5 KB（-55% 字节），转为纯净 Markdown。
+- `SKILL.md` 与 `README.md` 补齐 `eval-set.json` 与 `references/` 目录说明。
+
 ## v0.3.0 (2026-11-16)
 
 ### 变更

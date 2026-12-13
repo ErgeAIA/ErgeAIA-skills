@@ -4,7 +4,7 @@
   <img src="assets/banner.svg" alt="git-manager" width="100%">
 </p>
 
-规范 Git 分支命名、Conventional Commits 提交信息、合并策略，所有危险操作强制二次确认。本文件是给你（人类）看的备忘——忘了 Git 操作规范，扫一眼这里。
+**v1.3.4** · 规范 Git 分支命名、Conventional Commits 提交信息、合并策略与 `.gitignore` 维护，所有危险操作强制二次确认。本文件是给你（人类）看的备忘——忘了 Git 操作规范，扫一眼这里。
 
 ## 一句话用法
 
@@ -80,5 +80,4 @@
 - 提交规范详解：[references/conventional-commits.md](./references/conventional-commits.md)
 - 危险操作恢复预案：[references/dangerous-operations.md](./references/dangerous-operations.md)
 - 忽略规则维护：[references/gitignore.md](./references/gitignore.md)
-- 触发词与边界：[references/trigger-when.md](./references/trigger-when.md)
 - 版本：[CHANGELOG.md](./CHANGELOG.md)

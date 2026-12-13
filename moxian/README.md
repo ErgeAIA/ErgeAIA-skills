@@ -50,6 +50,14 @@ vibe-buddy 蒸馏你**已做完**的决策与做法（显性经验）；moxian �
 
 组织学习 / 默会知识这条线：根 Polanyi（默会知识 + 隐含前提）、引擎 Nonaka（外化）、诊断 Argyris（宣称 vs 在用）、框架镜 Schön（行动反思 / 取景框），姿态取 Schein 过程咨询（不评判、长期同行）。
 
+## 目录结构
+
+- `SKILL.md`：运行时主文档（三层检测、闸门与存档规则）
+- `references/mental-models.md`：三层默会知识模型、可照证据与闸门依据
+- `references/card-templates.md`：词卡 / 更锋利的问题 / 微课模板与 `docs/moxian/` 存档结构
+- `eval-set.json`：触发回归测试集（20 条正反例）
+- `CHANGELOG.md`：版本历史
+
 ## 版本
 
-v0.3.0。详见 [CHANGELOG.md](CHANGELOG.md)。
+v0.3.1。详见 [CHANGELOG.md](CHANGELOG.md)。
