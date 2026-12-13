@@ -3,7 +3,7 @@ name: raster-to-svg
 description: "把一张图或几个字，变成能改的 SVG 轮廓：分组可编辑，单色模式另给顶点与控制点坐标，并附一个真渲染器验过的保真分。Use when 用户说 PNG 转 SVG、矢量化、描摹、抠轮廓、要顶点坐标、图标或平色插画转矢量、把几个字做成 SVG，或问照片能不能转矢量。"
 metadata:
   author: ErgeAIA
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # raster-to-svg
@@ -41,7 +41,7 @@ metadata:
 | 平色图标 | `--colors 6` |
 
 ```bash
-uv run --with numpy --with opencv-python-headless --with pillow --with resvg-py \
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python scripts/raster2svg.py -i in.png -o out --check
 ```
 
@@ -54,18 +54,13 @@ uv run --with numpy --with opencv-python-headless --with pillow --with resvg-py 
 **字体要先挑再描**。用户说"字不好看/换字体"或没说字体时，别一次次试跑——先开字体台：
 
 ```bash
-uv run --with numpy --with opencv-python-headless --with pillow --with resvg-py \
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python scripts/studio.py            # http://127.0.0.1:8765
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python scripts/studio.py --list-fonts   # 本机能画中文的字体（JSON）
 ```
 
-字体台右侧是**三条横带**（字体名 | 通栏预览 | 生成按钮），左边选**三款候选字体**——列表是**本机全部字体**（.ttc 里的每个 face 都算一条），可渲染中文的带标记、可勾「只看能渲染中文的」；过滤框匹配字体名与文件路径（中文名如「黑体」也搜得到），
-字号与字距，右侧**纯 CSS 预览**（不描摹、不耗时）；点某一栏「生成」才跑描摹并打开编辑器；生成记录留缩略图（**是描摹后的 SVG 本身**，不是源字图），
-常用字体点 ★ 收藏置顶，三栏选择记在浏览器里，下次打开还是那三款。
-脚本侧对应参数是 `--font <路径>` 与 `--font-index <ttc 里的第几face>`。
-
-顶栏打印**描摹器构建时间**；若代码在本进程启动后被改过，会出现黄色警告条并给出重启命令——生成走热重载
-所以产物是新的，但页面外壳要重启才更新。看到警告就先重启，别怀疑代码没生效。
+字体台列本机全部字体（含 `.ttc` 各 face，支持仅看中文与名称/路径过滤），三栏并排纯 CSS 预览（不描摹），确认后点对应栏生成并直达编辑器；CLI 侧对应 `--font <路径>` 与 `--font-index <face 索引>`。顶栏显示描摹器构建时间，磁盘代码更新后出现黄色提示条时按提示重启以刷新外壳。
 
 ## 数字怎么读
 
@@ -105,7 +100,7 @@ uv run --with numpy --with opencv-python-headless --with pillow --with resvg-py 
 | 文件 | 内容 | 出现条件 |
 | --- | --- | --- |
 | `<name>.svg` | 每个部件一条 `<path id="cNN" fill-rule="evenodd">`（外轮廓 + 孔洞），按横向间距进 `<g id="glyph-NN">` | 总是 |
-| `<name>.html` | 自包含**交互报告 + 编辑器**：四视图、缩放平移、部件开关、节点叠印、坐标表；还能改每个部件颜色（取色器 / HEX 输入 / 常用色板，HEX 自动去 "#" 与 "0x"）、拖节点（含贝塞尔控制点，手柄随缩放保持屏幕尺寸、拖动时显示坐标并同步 bbox）、调字距与视觉加粗，撤销/复位并导出改后的 SVG | 总是（`--no-html` 关） |
+| `<name>.html` | 自包含**交互报告 + 编辑器**：四视图、缩放平移、部件开关、坐标表；支持逐部件改色（取色器 / HEX / 常用色板）、拖锚点与贝塞尔控制点（实时坐标并同步 bbox）、调字距与视觉加粗、撤销/复位并导出改后的 SVG | 总是（`--no-html` 关） |
 | `<name>_coords.json` / `.txt` | 逐部件的引擎、bbox、顶点+内角或三次控制点、孔洞，外加三项指标 | 仅单色 |
 | `<name>_check.png` | 源图 \| 渲染 \| 差异；彩色只有前两栏 | 总是 |
 | `<name>_diff.png`、`<name>_overlay.png` | 差异图 / 轮廓与节点叠图 | 仅单色 |

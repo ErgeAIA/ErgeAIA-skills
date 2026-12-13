@@ -7,6 +7,20 @@
 
 ## [Unreleased]
 
+## v0.1.1 (2026-12-13)
+
+Documentation alignment, command hardening, and path clean-up (no tracing algorithm or output changes).
+
+### Fixed
+
+- Added `--no-project` and `--with pillow` consistently across `SKILL.md`, `README.md`, `README.en.md`, and `references/evidence.md` so `uv run` never triggers unrelated project builds or drops `pillow` under `--check`.
+- Removed stale "node overlay / 节点叠印" mentions after the static node layer was removed, and fixed the broken `SKILL 「Modes at a glance」` reference in `references/evidence.md`.
+
+### Changed
+
+- Added `scripts/studio.py` to bilingual README directory trees, updated self-check counts from 16 to 23, and aligned version tracking across 5 sources (including `VERSION` in `scripts/raster2svg.py`).
+- Tightened font-studio UI details in `SKILL.md` and removed local machine/draft paths from `CHANGELOG.md` and `references/evidence.md`.
+
 ## v0.1.0 (2026-11-22)
 
 First release. The draft `text-png-to-svg` was renamed `raster-to-svg` and the core was rewritten against measured evidence.

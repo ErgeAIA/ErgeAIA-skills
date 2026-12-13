@@ -8,7 +8,7 @@
 npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill raster-to-svg
 ```
 
-**v0.1.0** · Agent Skill ｜ [English](README.en.md) · [CHANGELOG](CHANGELOG.md)
+**v0.1.1** · Agent Skill ｜ [English](README.en.md) · [CHANGELOG](CHANGELOG.md)
 
 > 栅格描摹者，取其边以为线。直者还直，曲者还曲，成器而后可改。
 
@@ -45,15 +45,15 @@ npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill raster-to-svg
 
 ```bash
 # 给一张图
-uv run --with numpy --with opencv-python-headless --with resvg-py \
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python scripts/raster2svg.py -i tests/fixtures/kou_96.png -o /tmp/out --check
 
 # 只给几个字：直接渲染字体再描（不需要先找图）
-uv run --with numpy --with opencv-python-headless --with pillow --with resvg-py \
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python scripts/raster2svg.py --text "开源" --size 160 -o /tmp/out
 ```
 
-stdout 三行是判据：`components`（几个字形）、`iou_rendered`（真渲染 IoU）、`ink_ratio`（墨量比）。跑完会多出一份 `<name>.html`——自包含的可交互报告（滚轮缩放、对比/源图/矢量/差异四视图、按部件开关、节点叠印、坐标表悬停高亮），双击即可看。
+stdout 三行是判据：`components`（几个字形）、`iou_rendered`（真渲染 IoU）、`ink_ratio`（墨量比）。跑完会多出一份 `<name>.html`——自包含的可交互报告兼编辑器（滚轮缩放、对比/源图/矢量/差异四视图、按部件开关、节点编辑手柄、坐标表悬停高亮），双击即可看。
 
 ## 怎么用
 
@@ -120,13 +120,15 @@ raster-to-svg/
 ├── references/
 │   ├── parameters.md         参数语义、调参判据、别做的事
 │   └── evidence.md           语料、指标、前后对照、未测项
-├── scripts/raster2svg.py     追踪器（CLI）
+├── scripts/
+│   ├── raster2svg.py         追踪器（CLI）
+│   └── studio.py             本地字体台（三栏 CSS 预览 + 生成入口）
 └── tests/
-    ├── test_raster2svg.py    16 条自检
+    ├── test_raster2svg.py    23 条自检
     ├── tools/                gen_colour_corpus.py（8 图彩色语料生成器）
     └── fixtures/             口 96 / 之 128 / 平色图标 / 灰字 60%
 ```
 
 ## 版本
 
-- **v0.1.0** — 首次发布。版本号在 `SKILL.md` 的 `metadata.version`、本文件、`CHANGELOG.md` 顶部三处对齐。
+- **v0.1.1** — 文档口径对齐与示例命令加固。版本号在 `SKILL.md`、`scripts/raster2svg.py`、双语 `README`、双语 `CHANGELOG` 与仓库根双语 `README` 同步对齐。

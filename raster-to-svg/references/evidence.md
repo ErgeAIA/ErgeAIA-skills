@@ -68,7 +68,7 @@ description: "raster-to-svg 的验证记录：12 个字形的真值闭环语料�
 - 超大图（>4000px）与 `--ss 8` 的时间/内存。
 - autotrace 基线（potrace 1.16 已补，见 §9.1-9.3）。
 - 跨 resvg 版本的栅格化差异。
-- 彩色模式的逐部件坐标（该模式不产出坐标表，属设计限制而非遗漏，见 SKILL 「Modes at a glance」）。
+- 彩色模式的逐部件坐标（该模式不产出坐标表，属设计限制而非遗漏，见 `SKILL.md`「交付什么」）。
 
 ## 7. 彩色模式：8 图语料（平色 / 线条 / UI / 渐变）
 
@@ -99,15 +99,14 @@ chrome --headless=new --disable-gpu --hide-scrollbars --window-size=900,560 --sc
   "file:///<repo>/skills-browser.html"
 ```
 
-> 复算口径：这三个页面住在 **Skills-Depot 仓**（`skills-browser.html`、`ErgeAIA-skills/shese/assets/scene-preview.html`、
-> `local-tests/dudong-counter-demo/读懂.html`），不在本技能包内。上面的命令是**复现这份测量**用的，
+> 复算口径：这三个页面为本地私有基准样本（技能目录页、配色预览页、浅色长文页），不在本技能包内。上面的命令是**复现这份测量**用的，
 > 不是技能自带语料；技能包自带的语料只有 `tests/fixtures/` 与 `tests/tools/gen_colour_corpus.py`。
 
 | 页面 | 本版 K=6 | 本版 K=12 | vtracer color | 路径数 本版/vt | 文件 B 本版/vt |
 | --- | --- | --- | --- | --- | --- |
 | `skills-browser.html`（暗色卡片页） | 22.37 dB | 20.02 dB | **23.69 dB** | 5-8 / 738 | 31-49 KB / **631 KB** |
 | `shese/assets/scene-preview.html`（深色预览页） | 21.77 dB | 21.86 dB | **25.29 dB** | 5-10 / 348 | 7-25 KB / **276 KB** |
-| `local-tests/dudong-counter-demo/读懂.html`（浅色长文页） | 22.86 dB | 21.69 dB | **24.50 dB** | 5-6 / 454 | 23-27 KB / **351 KB** |
+| 浅色长文页（私有样本） | 22.86 dB | 21.69 dB | **24.50 dB** | 5-6 / 454 | 23-27 KB / **351 KB** |
 
 - K=6 均值 **22.33 dB vs vtracer 24.49 dB**，差 1.3-3.5 dB——与合成语料的「落后 1-4 dB」同量级，边界成立。
 - 但代价另一头：vtracer 为这 3 页产出 348-738 条路径、276-631 KB；本版 5-10 条路径、7-49 KB。**PSNR 低 2 dB，可编辑性与体积高一个量级**——UI 截图该用哪个，取决于要的是「像」还是「能改」。
@@ -168,9 +167,9 @@ potrace 是这条赛道二十年的事实标准，必须比。本机用官方 Wi
 
 ```bash
 # 单样本
-uv run --with numpy --with opencv-python-headless --with resvg-py \
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python scripts/raster2svg.py -i tests/fixtures/kou_96.png -o out --check --mode auto
 # 回归
-uv run --with numpy --with opencv-python-headless --with resvg-py \
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python -m unittest discover -s tests -v
 ```

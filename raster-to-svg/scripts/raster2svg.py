@@ -33,7 +33,7 @@ import argparse, base64, json, os, re, shutil, subprocess, sys, time
 import numpy as np
 import cv2
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 PATH_MAGIC = "raster2svg"
 
 

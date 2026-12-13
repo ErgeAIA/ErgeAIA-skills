@@ -8,7 +8,7 @@
 npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill raster-to-svg
 ```
 
-**v0.1.0** · Agent Skill | [中文](README.md) · [CHANGELOG](CHANGELOG.en.md) · **English**
+**v0.1.1** · Agent Skill | [中文](README.md) · [CHANGELOG](CHANGELOG.en.md) · **English**
 
 > A raster tracer: take the edge, make the line. Straight stays straight, curved stays curved — and the result can still be edited.
 
@@ -45,15 +45,15 @@ npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill raster-to-svg
 
 ```bash
 # from an image
-uv run --with numpy --with opencv-python-headless --with pillow --with resvg-py \
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python scripts/raster2svg.py -i tests/fixtures/kou_96.png -o /tmp/out --check
 
 # from typed words: render the font first, then trace (no image needed)
-uv run --with numpy --with opencv-python-headless --with pillow --with resvg-py \
+uv run --no-project --with numpy --with opencv-python-headless --with pillow --with resvg-py \
   python scripts/raster2svg.py --text "开源" --size 160 -o /tmp/out
 ```
 
-Three stdout lines are the judgement: `components` (how many glyphs), `iou_rendered` (real rendered IoU), `ink_ratio` (ink area ratio). Every run also drops a `<name>.html` — a self-contained interactive report (wheel zoom, 对比 / 源图 / 矢量 / 差异 views, per-component toggles, node overlay, coordinate table with hover highlight). Double-click to open.
+Three stdout lines are the judgement: `components` (how many glyphs), `iou_rendered` (real rendered IoU), `ink_ratio` (ink area ratio). Every run also drops a `<name>.html` — a self-contained interactive report and editor (wheel zoom, 对比 / 源图 / 矢量 / 差异 views, per-component toggles, live node-editing handles, coordinate table with hover highlight). Double-click to open.
 
 ## How to use
 
@@ -120,13 +120,15 @@ raster-to-svg/
 ├── references/
 │   ├── parameters.md         flag semantics, tuning criteria, what not to do
 │   └── evidence.md           corpus, metrics, before/after, untested items
-├── scripts/raster2svg.py     the tracer (CLI)
+├── scripts/
+│   ├── raster2svg.py         the tracer (CLI)
+│   └── studio.py             local font studio (3-band CSS preview + trace launcher)
 └── tests/
-    ├── test_raster2svg.py    16 self-checks
+    ├── test_raster2svg.py    23 self-checks
     ├── tools/                gen_colour_corpus.py (8-image colour corpus generator)
     └── fixtures/             口 96 / 之 128 / flat icon / 60% grey glyph
 ```
 
 ## Version
 
-- **v0.1.0** — first release. The version is kept in sync in `metadata.version` of `SKILL.md`, this file, and the top of `CHANGELOG.md`.
+- **v0.1.1** — documentation alignment and command hardening. Version is kept in sync across `SKILL.md`, `scripts/raster2svg.py`, bilingual `README` / `CHANGELOG`, and repo root bilingual `README`.
