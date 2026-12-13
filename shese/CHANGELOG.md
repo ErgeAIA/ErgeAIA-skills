@@ -6,13 +6,22 @@ shese 所有值得注意的变更都记录在此文件中。
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-12 · 常驻上下文瘦身、口径对齐与开源自包含清理
+
 ### 变更
 
-（暂无）
+- **精简 `SKILL.md` 常驻体积**：合并消除「不可违背 / 判定表 / 执行步骤 / 反例黑名单」四层重复条文，`SKILL.md` 由 213 行 / 20.6 KB 压减至 115 行 / 11.4 KB（-45% 字节），同时完整保留四轨、十二项判定、五道 CHECKPOINT、十二子命令速查与全部 96 项单测契约。
+- **去除开源技能中的本机路径与私仓引用**：清理 `references/theme-source.md` 中的本机绝对路径（`D:\Workspace\Code\ThemeVault`）、`README.md` 中的私仓名，以及 `references/{audit-report,theme-source,story}.md` 头部过期的独立 `version:` 字段。
+
+### 修复
+
+- 修复 `references/troubleshooting.md` 高频第 1 行与 v1.2.1 实现矛盾（明确 `rgb()`/`rgba()`/`hsl()`/`hsla()` 已原生支持，仅命名色、`lab()`、`oklch()` 与通道越界报 exit 2）。
+- 修复三处内部口径滞后：`references/tool-usage.md` 子命令数「九个」→「十二个」；`SKILL.md` 对 `troubleshooting.md` 范围表述「其余七类」→「十二类症状」；`SKILL.md` 与 `troubleshooting.md` 交付一致性统一为「四处同 token 同值」。
 
 ### 移除
 
-- 仓库内的历史预览产物（`preview-001.html`、`preview-002.html`、`preview-001-002-audit-compare.html`，约 86KB 生成副本）与本地测试草稿目录 `local-tests/` 一并清理；预览页改由 `preview` 子命令按需现生成。`audit-001-002` 内指向这些 html 的三处说明同步改写，不再留悬空指针；`theme-001.json` / `theme-002.json`（14 token 实测产物）保留作证据。
+- 删除技能根目录 3 个一次性历史审查产物（`audit-001-002-20261022.md`、`theme-001.json`、`theme-002.json`；历史快照保留在 git 记录中，正式示例已由 `assets/story-cards/` 承载），并同步更新 `references/story.md` 中的锚点来源说明。
+- 此前 `[Unreleased]` 记录的历史预览产物（`preview-001.html`、`preview-002.html`、`preview-001-002-audit-compare.html`）与 `local-tests/` 清理一并归入本版本。
 
 ## [1.2.1] - 2026-11-11 · 门面两段式与入参收口
 

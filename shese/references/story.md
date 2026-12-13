@@ -2,7 +2,6 @@
 trigger-when: "用户给出主题名称、一句话故事或意境词（如夜灯、晨光、安静、元气），或要判断一套色是否还说得出这个名字、要把故事落成可复算的目标时"
 name: story
 description: "shese 命名层：把名称与故事译成故事卡（明度骨架 / 彩度预算 / 色相窗 / 色相数 / 对比上限），用 story 命令回读验收；名称语义仍归人判断。"
-version: "1.2.0"
 reads-from: ["SKILL.md", "generate.md", "mechanisms.md", "thresholds.md"]
 writes-to: ["assets/story-cards/<名称>.json"]
 ---
@@ -42,7 +41,7 @@ writes-to: ["assets/story-cards/<名称>.json"]
 
 ## 三、意境词 → 机制 → 目标（经验锚点，非官方线）
 
-数字取自 ThemeVault #001/#002 实测与 `audit-001-002` 二轮修订，属**参考锚点**：换场景要重算并写明理由，不得当门禁。
+数字取自示例故事卡（`assets/story-cards/夜灯.json` / `晨光.json`）实测与校准，属**参考锚点**：换场景要重算并写明理由，不得当门禁。
 
 | 名称 | 场景与机制 | 底色 L | 彩度预算 | 色相窗 / 色相数 | 对比上限 | 典型禁忌 |
 | --- | --- | --- | --- | --- | --- | --- |

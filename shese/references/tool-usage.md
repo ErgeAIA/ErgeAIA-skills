@@ -1,7 +1,7 @@
 ---
 trigger-when: "要在命令里填参数、拼 matrix spec、把 14 个 token 名对应到 --role 三档，或要让预览页渲满 14 个变量时"
 name: tool-usage
-description: "shese 计算层参数手册：九个（含 selftest）子命令的完整旗标、14 个 token 名与 --role 三档的对应、matrix spec 字段、预览页 14 个变量名与常用配方。"
+description: "shese 计算层参数手册：十二个（含 selftest）子命令的完整旗标、14 个 token 名与 --role 三档的对应、matrix spec 字段、预览页 14 个变量名与常用配方。"
 ---
 
 # 参数手册（tool-usage）

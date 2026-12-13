@@ -2,7 +2,7 @@
 
 > 设色者，布色于位，明其阶次。先定其所用，再正其所失。
 
-**v1.2.1** · Agent Skill ｜ 配色审查、优化、生成与命名
+**v1.2.2** · Agent Skill ｜ 配色审查、优化、生成与命名
 
 在用户声明的阅读场景下，让一套配色读得舒服，同时不丢失它原本要表达的情绪——并且让不懂色彩学与设计的人也能拿到结论、看见这套色在真实界面里的样子。
 
@@ -165,8 +165,8 @@ python scripts/shese.py selftest  # 27 项官方数值锚定（APCA 官方向量
 - **不在 Display P3 下判定**：对比判定的分子分母是 sRGB 亮度，P3 色值在两块屏上有两种渲染，单值判定必错其一。拿到 P3 色值先转 sRGB 再判，并声明转色带来的偏差。
 - 不做插画、摄影、印刷配色。
 - 不替用户改品牌色相；若品牌色造成可读性问题，只指出并给替代用途。
-- 与 banxin、ThemeVault 无代码依赖：计算层按公开标准独立实现，ThemeVault 只作为可选取色来源（见 `references/theme-source.md`）。
+- 与外部主题仓库无代码依赖：计算层按公开标准独立实现，ThemeVault 等外部主题库只作为可选取色来源（见 `references/theme-source.md`）。
 
 ## 版本
 
-v1.2.1。详见 [CHANGELOG.md](CHANGELOG.md)。
+v1.2.2。详见 [CHANGELOG.md](CHANGELOG.md)。
