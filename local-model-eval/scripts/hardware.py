@@ -16,6 +16,7 @@ import time
 
 GIB = 1024 ** 3
 MIB = 1024 ** 2
+DEFAULT_BRAND = "B站 · 宝藏二哥AIA"
 
 # ThemeVault #001 夜灯：固定色值，不得修改
 TV_TOKENS = {
@@ -130,6 +131,7 @@ def budget_from_hw(hw: dict) -> tuple[float | None, float | None, list[str]]:
 def compute_matrix(hw: dict, models: list[dict], contexts: list[int],
                    quants: list[str]) -> dict:
     gpu_budget, ram_budget, budget_notes = budget_from_hw(hw)
+    gpu_available = bool(hw.get("gpu", {}).get("available", True))
     rows = []
     for m in models:
         for quant in quants:
@@ -139,10 +141,8 @@ def compute_matrix(hw: dict, models: list[dict], contexts: list[int],
                 actual = wq.get(quant)
             weight = float(actual) if actual is not None else estimate_weight_gib(
                 m.get("params_b"), quant)
-            w_source = "规格/实测" if actual is not None else "估算"
             for c in contexts:
                 kvg = kv_gib(m, c, batch=int(m.get("batch", 1)))
-                k_source = "计算" if kvg is not None else "缺失"
                 if weight is None or kvg is None or gpu_budget is None or ram_budget is None:
                     rows.append({
                         "model": m.get("name", "未命名"), "params_b": m.get("params_b"),
@@ -154,30 +154,32 @@ def compute_matrix(hw: dict, models: list[dict], contexts: list[int],
                     })
                     continue
                 runtime = max(0.5, weight * 0.08)
-                gpu_need = weight + kvg + runtime
-                sources = [w_source, k_source, "估算"]
-                overall = "估算" if "估算" in sources else "计算"
-                if gpu_need <= gpu_budget:
+                total_need = weight + kvg + runtime
+                has_gpu = gpu_available and gpu_budget > 0.0
+                # 运行时缓冲为按权重估算值，按「最弱来源」原则整体标为「估算」
+                overall = "估算"
+                if has_gpu and total_need <= gpu_budget:
                     state, bn, detail = STATE_GPU, "无", (
                         f"权重 {weight:.2f} + KV {kvg:.2f} + 运行时 {runtime:.2f} "
-                        f"= {gpu_need:.2f} GiB，未超 GPU 预算 {gpu_budget:.2f} GiB")
-                elif (weight + kvg + runtime) <= ram_budget:
+                        f"= {total_need:.2f} GiB，未超 GPU 预算 {gpu_budget:.2f} GiB")
+                elif has_gpu and total_need <= (gpu_budget + ram_budget):
                     state = STATE_OFFLOAD
-                    over = gpu_need - gpu_budget
+                    spill = total_need - gpu_budget
                     bn = "显存"
-                    detail = (f"GPU 侧需 {gpu_need:.2f} GiB，超预算 {over:.2f} GiB；"
-                              f"RAM 预算 {ram_budget:.2f} GiB 可承载，需引擎支持部分卸载")
-                elif weight <= ram_budget:
+                    detail = (f"总需 {total_need:.2f} GiB，超 GPU 预算 {gpu_budget:.2f} GiB 约 {spill:.2f} GiB；"
+                              f"GPU + RAM 合并预算 {gpu_budget + ram_budget:.2f} GiB 可承载，需引擎支持部分卸载")
+                elif total_need <= ram_budget:
                     state = STATE_CPU
                     bn = "显存 + 速度"
-                    detail = (f"全部放入系统内存可行（{weight + kvg + runtime:.2f} ≤ "
-                              f"{ram_budget:.2f} GiB），但仅代表容量可行，不代表速度实用")
+                    detail = (f"总需 {total_need:.2f} GiB ≤ 系统内存预算 {ram_budget:.2f} GiB，"
+                              f"仅 CPU 容量可行，不代表速度实用")
                 else:
                     state = STATE_NO
-                    miss = weight + kvg + runtime - ram_budget
-                    bn = "显存 + 系统物理内存"
-                    detail = (f"预计超预算：GPU 需 {gpu_need:.2f} GiB（预算 {gpu_budget:.2f}），"
-                              f"RAM 侧缺 {miss:.2f} GiB；预计在权重加载或 KV 分配阶段失败")
+                    cap = (gpu_budget + ram_budget) if has_gpu else ram_budget
+                    miss = total_need - cap
+                    bn = "显存 + 系统物理内存" if has_gpu else "系统物理内存"
+                    detail = (f"预计超预算：总需 {total_need:.2f} GiB（可用上限 {cap:.2f} GiB，"
+                              f"缺口 {miss:.2f} GiB）；预计在权重加载或 KV 分配阶段失败")
                 rows.append({
                     "model": m.get("name", "未命名"), "params_b": m.get("params_b"),
                     "quant": quant, "context": c, "state": state,
@@ -197,22 +199,30 @@ def pick_conclusion(matrix: dict, hw: dict) -> dict:
         return {"device": "未知设备", "bottleneck": "—", "first": "暂不能可靠判定",
                 "second": "—", "confidence": "数据不足",
                 "note": "缺少显存/内存或模型权重数据，首屏不下结论。"}
-    good = [r for r in known if r["state"] == STATE_GPU]
-    best = good[-1] if good else (known[-1] if known else None)
+    runnable_states = (STATE_GPU, STATE_OFFLOAD, STATE_CPU)
+    best = None
+    for st in runnable_states:
+        cand = [r for r in known if r["state"] == st]
+        if cand:
+            best = cand[-1]
+            break
     gpu = hw.get("gpu", {})
     name = val(gpu.get("name"), default="未知设备")
     free = val(gpu.get("vram_free_mib"))
     bottleneck = (f"显存空闲 {free/1024:.1f} GiB（实测）" if free is not None else "显存数据缺失")
     if best:
         first = f"{best['model']} · {best['quant']} · {best['context'] // 1024}k（{best['state']}）"
+        alt = [r for r in known if r is not best and r["state"] in (STATE_GPU, STATE_OFFLOAD)
+               and r["model"] != best["model"]]
+        if not alt:
+            alt = [r for r in known if r is not best and r["state"] in runnable_states]
+        second = (f"{alt[-1]['model']} · {alt[-1]['quant']} · {alt[-1]['context']//1024}k"
+                  f"（{alt[-1]['state']}）" if alt else "无备选")
+        note = "首选取预算内最高优先级可用配置；备选取次一档。速度未实测，档位仅代表容量可行性。"
     else:
-        first = "暂无可运行档位"
-    alt = [r for r in known if r is not best and r["state"] in (STATE_GPU, STATE_OFFLOAD)
-           and r["model"] != best["model"]]
-    if not alt:
-        alt = [r for r in known if r is not best and r["state"] in (STATE_GPU, STATE_OFFLOAD)]
-    second = (f"{alt[-1]['model']} · {alt[-1]['quant']} · {alt[-1]['context']//1024}k"
-              f"（{alt[-1]['state']}）" if alt else "无备选")
+        first = "当前硬件暂无可运行档位（候选全部放不下）"
+        second = "无备选"
+        note = "所有候选均超出当前显存与物理内存预算；建议降低模型规模、换更低量化或缩短上下文。"
     missing_fields = []
     for path, label in [("gpu.vram_free_mib", "显存空闲"), ("ram.available_gib", "可用内存"),
                         ("gpu_specs.memory_bandwidth_gbs", "有效带宽"),
@@ -226,7 +236,7 @@ def pick_conclusion(matrix: dict, hw: dict) -> dict:
     return {
         "device": str(name), "bottleneck": bottleneck, "first": first, "second": second,
         "confidence": conf,
-        "note": "首选取预算内最大可用配置；备选取次一档。速度未实测，档位仅代表容量可行性。",
+        "note": note,
         "missing_fields": missing_fields,
     }
 
@@ -387,7 +397,7 @@ JS = """
 
 def render(hw: dict, matrix: dict, conclusion: dict, models: list[dict],
            contexts: list[int], quants: list[str], poly: dict | None,
-           title: str) -> str:
+           title: str, brand: str = DEFAULT_BRAND) -> str:
     rows = matrix["rows"]
     size_vals = sorted({str(r["params_b"]) for r in rows if r["params_b"] is not None})
     ctx_vals = sorted({r["context"] for r in rows})
@@ -401,15 +411,21 @@ def render(hw: dict, matrix: dict, conclusion: dict, models: list[dict],
         return (f'<div class="fgroup"><span>{esc(label)}</span><div class="fbtns">'
                 + "".join(btns) + "</div></div>")
 
+    brand_text = (brand or "").strip()
+    meta_author = f'<meta name="author" content="{esc(brand_text)}">\n' if brand_text else ""
+    brand_html = (f"<b>{esc(brand_text)}</b> · 本地推理硬件适配评估"
+                  if brand_text else "本地推理硬件适配评估")
+    footer_brand = (f"{esc(brand_text)} · 本地推理硬件适配评估"
+                    if brand_text else "本地推理硬件适配评估")
+
     parts = []
     parts.append(f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="author" content="B站 · 宝藏二哥AIA">
-<title>{esc(title)} · 本地推理硬件适配评估</title>
+{meta_author}<title>{esc(title)} · 本地推理硬件适配评估</title>
 <style>{CSS}</style></head><body>
 <div class="topbar">
-  <div class="brand"><b>B站 · 宝藏二哥AIA</b> · 本地推理硬件适配评估</div>
+  <div class="brand">{brand_html}</div>
   <div class="navlinks">
     <a href="#s1">结论</a><a href="#s2">矩阵</a><a href="#s3">证据</a>
     <a href="#s4">计算</a><a href="#s5">性能与升级</a><a href="#s6">验证</a>
@@ -592,7 +608,7 @@ Decode 与 Prefill 必须分开。本机未执行负载测试，<b>没有可靠�
 <li>有效带宽：缺失 → 不能给速度区间，不能说明「更快」</li>
 </ul></div></details>
 
-<footer><span>B站 · 宝藏二哥AIA · 本地推理硬件适配评估</span>
+<footer><span>""" + footer_brand + """</span>
 <span>单文件离线报告 · 色值 ThemeVault #001 夜灯 · 生成于 """ +
              esc(time.strftime("%Y-%m-%d %H:%M")) + """</span>
 <button class="printbtn" id="print-btn">打印 / 存 PDF</button></footer>
@@ -600,7 +616,33 @@ Decode 与 Prefill 必须分开。本机未执行负载测试，<b>没有可靠�
     return "".join(parts)
 
 
-def main() -> int:
+def generate(hardware_path: str, models_path: str, out_path: str = "hardware-report.html",
+             poly_path: str | None = None, contexts: list[int] | None = None,
+             quants: list[str] | None = None, title: str = "本机硬件适配评估",
+             brand: str = DEFAULT_BRAND) -> dict:
+    """加载输入 JSON，计算容量矩阵并写出单文件 HTML 报告。"""
+    with open(hardware_path, encoding="utf-8") as fh:
+        hw = json.load(fh)
+    with open(models_path, encoding="utf-8") as fh:
+        models_doc = json.load(fh)
+    models = models_doc.get("models", models_doc) if isinstance(models_doc, dict) else models_doc
+    ctxs = contexts or list(CONTEXTS)
+    qs = quants or ["Q4_K_M", "Q5_K_M", "Q8_0", "F16"]
+    poly = None
+    if poly_path and os.path.exists(poly_path):
+        with open(poly_path, encoding="utf-8") as fh:
+            poly = json.load(fh)
+
+    matrix = compute_matrix(hw, models, ctxs, qs)
+    conclusion = pick_conclusion(matrix, hw)
+    html_text = render(hw, matrix, conclusion, models, ctxs, qs, poly, title, brand=brand)
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(html_text)
+    return {"matrix": matrix, "conclusion": conclusion, "out": os.path.abspath(out_path)}
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="生成本地推理硬件适配报告")
     ap.add_argument("--hardware", required=True, help="probe_hw.py 产出的 hardware.json")
     ap.add_argument("--models", required=True,
@@ -611,33 +653,24 @@ def main() -> int:
     ap.add_argument("--quants", default="Q4_K_M,Q5_K_M,Q8_0,F16")
     ap.add_argument("--out", default="hardware-report.html")
     ap.add_argument("--title", default="本机硬件适配评估")
-    args = ap.parse_args()
+    ap.add_argument("--brand", default=DEFAULT_BRAND,
+                    help="报告署名（传空字符串可隐藏署名）")
+    args = ap.parse_args(argv)
 
-    with open(args.hardware, encoding="utf-8") as fh:
-        hw = json.load(fh)
-    with open(args.models, encoding="utf-8") as fh:
-        models_doc = json.load(fh)
-    models = models_doc.get("models", models_doc) if isinstance(models_doc, dict) else models_doc
     contexts = [int(x) for x in args.contexts.split(",") if x.strip()]
     quants = [x.strip() for x in args.quants.split(",") if x.strip()]
-    poly = None
-    if args.poly and os.path.exists(args.poly):
-        with open(args.poly, encoding="utf-8") as fh:
-            poly = json.load(fh)
-
-    matrix = compute_matrix(hw, models, contexts, quants)
-    conclusion = pick_conclusion(matrix, hw)
-    html_text = render(hw, matrix, conclusion, models, contexts, quants, poly, args.title)
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        fh.write(html_text)
-
-    print(f"四态分布：")
+    res = generate(
+        hardware_path=args.hardware, models_path=args.models, out_path=args.out,
+        poly_path=args.poly, contexts=contexts, quants=quants,
+        title=args.title, brand=args.brand,
+    )
+    matrix = res["matrix"]
+    print("四态分布：")
     for st in STATE_ORDER:
         n = sum(1 for r in matrix["rows"] if r["state"] == st)
         if n:
             print(f"  {st}: {n}")
-    print(f"报告：{os.path.abspath(args.out)}")
+    print(f"报告：{res['out']}")
     return 0
 
 

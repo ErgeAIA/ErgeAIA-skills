@@ -2,7 +2,7 @@
 
 > 本地模型评测执行器：先判能不能跑，再判跑得怎么样。全程离线，程序化判分，报告可逐题下钻。
 
-版本：1.0.2
+版本：1.0.3
 
 ## 这是什么
 
@@ -74,7 +74,7 @@ python scripts/eval.py hardware --hardware evals/hardware.json \
 
 报告给四态矩阵（显存内 / 部分卸载 / 仅 CPU / 放不下），三维筛选（规模 × 量化 × 上下文），每个数字标来源（实测 / 规格 / 计算 / 估算 / 缺失）。速度没有可靠依据时写「暂无法可靠估算」，不编造 Token/s。方法见 `references/hardware-fit.md`。
 
-硬件报告固定夜灯 + B站·宝藏二哥AIA 署名，与能力报告的双主题无署名是两套规格，互不混用。
+硬件报告固定夜灯，默认附署名（可通过 `--brand` 自定义或传空隐藏），与能力报告的双主题无署名是两套规格，互不混用。
 
 ## 示例提示词
 
@@ -104,6 +104,7 @@ python scripts/eval.py hardware --hardware evals/hardware.json \
 | --- | --- | --- |
 | 判分器有效 | `python scripts/selftest.py` 全绿 | 修判分器 |
 | 链路可用 | `python scripts/smoke.py` 全绿 | 修链路 |
+| 硬件四态与复判有效 | `python scripts/test_hardware_recheck.py` 全绿 | 修容量判定或复判脚本 |
 | 测得出差异 | 负对照分数显著低于主配置 | 题库失效，重出题 |
 | 判分可信 | 人工复判 kappa ≥ 0.85 | 该维降级为「参考」 |
 
@@ -158,5 +159,6 @@ local-model-eval/
     ├── compare.py                 # 配对比较
     ├── recheck.py                 # 人机一致率
     ├── selftest.py                # 判分器对抗样例
-    └── smoke.py                   # 离线链路冒烟
+    ├── smoke.py                   # 离线链路冒烟
+    └── test_hardware_recheck.py   # 硬件四态与人机复判单测
 ```

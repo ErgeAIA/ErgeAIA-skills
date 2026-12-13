@@ -4,6 +4,26 @@
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-13
+
+### Fixed
+
+- **修复 `scripts/hardware.py` 三处容量判定与结论推荐 Bug**：
+  1. 修正四态数学判定逻辑：`部分卸载` 改为校验 `has_gpu and total_need <= gpu_budget + ram_budget`，`仅 CPU` 改为校验 `total_need <= ram_budget`（消除权重 ≤ 内存但总需超内存时误判「仅 CPU」并输出反数学文案的缺陷）；
+  2. 无可用 GPU（`gpu.available=False` 或 `vram_free_mib=0`）时不再误判「部分卸载」，直接按系统内存落入「仅 CPU」或「放不下」；
+  3. 修正 `pick_conclusion()`：仅从可运行状态（显存内 / 部分卸载 / 仅 CPU）择优推荐，全部候选「放不下」时明确返回「当前硬件暂无可运行档位」，不再把「放不下」推为首选。
+- 清理 `hardware.py` 中 `overall` 不可达死分支；将 `eval.py` 的 `cmd_hardware()` 由 `subprocess.call` 重起进程改为直接调用 `hardware.generate()`。
+- 修复 `SKILL.md` 第 1 步与 LM Studio / Ollama 兼容口径冲突（区分 `llama.cpp` 必检 `chat_template_present` 与通用 OpenAI 兼容端点放行并标注 `/props` 缺失）。
+
+### Changed
+
+- 补齐 `SKILL.md` 的 `description` 硬件适配触发场景（同时覆盖工作流 A 能力评测与工作流 B 硬件选型），精简正文至 91 行 / 6.8 KB（-41% 字节）。
+- `hardware.py` 与 `eval.py hardware` 新增可选 `--brand` 参数（默认保留原署名，支持自定义或传空隐藏）；微调 `references/hardware-fit.md` 的本地引擎视角措辞。
+
+### Added
+
+- 新增 `scripts/test_hardware_recheck.py`（8 项 `unittest` 零依赖回归测试），补齐 `hardware.py` 四态/结论/署名与 `recheck.py` 导出/kappa 分级的自动化测试覆盖。
+
 ## [1.0.2] - 2026-11-27
 
 文档结构调整版，无功能与产物变化。
@@ -59,6 +79,7 @@
 - 缺 chat 模板时 `run` 直接失败退出，与「探测失败不降级」的 HARD 声明对齐；此前只告警仍继续跑。
 - 版本声明加冒号，使四处版本对齐机检真正生效。
 
+[1.0.3]: https://github.com/ErgeAIA/ErgeAIA-skills/releases/tag/v1.0.3
 [1.0.2]: https://github.com/ErgeAIA/ErgeAIA-skills/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ErgeAIA/ErgeAIA-skills/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ErgeAIA/ErgeAIA-skills/releases/tag/v1.0.0

@@ -62,18 +62,29 @@ def cmd_probe_hw(args) -> int:
 
 
 def cmd_hardware(args) -> int:
-    import subprocess
-    here = os.path.dirname(os.path.abspath(__file__))
-    cmd = [sys.executable, os.path.join(here, "hardware.py"),
-           "--hardware", args.hardware, "--models", args.models,
-           "--out", args.out, "--title", args.title or "本机硬件适配评估"]
-    if args.poly:
-        cmd += ["--poly", args.poly]
-    if args.contexts:
-        cmd += ["--contexts", args.contexts]
-    if args.quants:
-        cmd += ["--quants", args.quants]
-    return subprocess.call(cmd)
+    import hardware
+    contexts = ([int(x) for x in args.contexts.split(",") if x.strip()]
+                if args.contexts else None)
+    quants = ([x.strip() for x in args.quants.split(",") if x.strip()]
+              if args.quants else None)
+    res = hardware.generate(
+        hardware_path=args.hardware,
+        models_path=args.models,
+        out_path=args.out,
+        poly_path=args.poly,
+        contexts=contexts,
+        quants=quants,
+        title=args.title or "本机硬件适配评估",
+        brand=hardware.DEFAULT_BRAND if args.brand is None else args.brand,
+    )
+    matrix = res["matrix"]
+    print("四态分布：")
+    for st in hardware.STATE_ORDER:
+        n = sum(1 for r in matrix["rows"] if r["state"] == st)
+        if n:
+            print(f"  {st}: {n}")
+    print(f"报告：{res['out']}")
+    return 0
 
 
 def cmd_tasks(args) -> int:
@@ -293,6 +304,7 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--contexts", default=None)
     sp.add_argument("--quants", default=None)
     sp.add_argument("--title", default=None)
+    sp.add_argument("--brand", default=None, help="报告署名（传空字符串可隐藏署名）")
     sp.set_defaults(func=cmd_hardware)
 
     sp = sub.add_parser("export-recheck", help="导出人工复判样本 CSV")
