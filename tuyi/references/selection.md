@@ -1,7 +1,6 @@
 ---
 name: selection
 description: 选型五步的完整判据：候选检索策略、四类排除项、推荐话术、歧义三问的展开与输出格式。
-version: 1.0.0
 trigger-when:
   - 用户要为一个徽章挑图标
   - 已有一组候选需要排序或排除
@@ -42,7 +41,7 @@ trigger-when:
 用脚本检索，不靠记忆：
 
 ```bash
-PYTHONIOENCODING=utf-8 uv run --no-project python scripts/iconlab.py search --query "本地 离线 安装来源" --slot source --top 12
+python scripts/iconlab.py search --query "本地 离线 安装来源" --slot source --top 12
 ```
 
 检索策略（按优先级）：

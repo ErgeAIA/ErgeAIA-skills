@@ -1,7 +1,6 @@
 ---
 name: motion-statemachine
 description: "过程型编排动效的判定：适用判据与不该用清单、五相位语法与形态映射、中断与重入、停留与回落分叉、per-key 循环预算、aria 联动与审查清单；编排规则由 profile 的 state_machine 块承载。"
-version: 1.0.0
 trigger-when:
   - 场景是「点了要等一会儿才有结果」的按钮或图标，要判该不该用过程编排
   - 已有 idle / burst / sync / done / error 一类相位实现要审查

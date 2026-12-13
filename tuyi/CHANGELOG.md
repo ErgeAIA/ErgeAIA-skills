@@ -2,9 +2,22 @@
 
 未发布条目在此累积；版本号只在切发布时改（版本与提交解耦）。
 
+## [1.2.1] - 2026-12-13
+
+自测加固、文档口径统一与常驻入口精简。
+
+### 修复
+
+- 修复 `tests/run_selfcheck.py` 中 `na 不冒充通过` 的恒真假断言（`or True`），改为真实校验 `na` 与 `passed` 严格互斥及 `rules_na` 计数一致。
+- 修复 `tests/run_selfcheck.py` 未清理临时文件的问题（改用 `TemporaryDirectory` 自动回收），并补齐 `iconlab.py search`、`measure`、`render`（含离线 0 外链验收）三条核心命令的端到端冒烟测试。
+- 修正 `SKILL.md`、`references/{review,render,selection}.md` 与 `scripts/iconlab.py` 中在 Windows PowerShell 下报错的 `PYTHONIOENCODING=utf-8` POSIX 前缀命令。
+- 统一文档口径：`SKILL.md` 与 `references/review.md`「审查三步」统一为「审查四步」；`references/profile.md`「八种 check」统一为「十二种 check」；`SKILL.md` 审查报告结构对齐 `templates/review-report.md` 6 节。
+
 ### 变更
 
 - description 收为两段式：触发段由「适用于…」改为 `Use when`，与仓内其余技能门面统一；边界仍由正文 `Not for` 行承载，触发面不变。
+- 精简 `SKILL.md` 常驻体积（176 行 / 12.6 KB → 100 行 / 8.0 KB，-36%），合并重复勾选清单为精炼交付闸。
+- 移除 8 份 `references/*.md` 头部过期的独立 `version: 1.0.0` 字段，版本以 `SKILL.md` 与 `CHANGELOG.md` 为单一真源。
 
 ## [1.2.0] - 2026-11-13
 

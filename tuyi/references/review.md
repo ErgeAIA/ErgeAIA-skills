@@ -1,7 +1,6 @@
 ---
 name: review
 description: 审查模式的完整流程：输入形态分级、机器检查与人判的分工、严重度口径、误报控制、报告结构与优化建议排序。
-version: 1.0.0
 trigger-when:
   - 用户要审查已有徽章系统或一批图标用法
   - 需要给出「哪里不对 + 最小改法」
@@ -26,7 +25,7 @@ trigger-when:
 
 拿不到源码时**不要假装能验证样式**：结论写「目测疑似 + 需要看源码确认」，这是证据纪律，不是保守。
 
-## 三步
+## 四步
 
 ### 1. 取规则
 
@@ -37,7 +36,7 @@ trigger-when:
 ### 2. 机器检查
 
 ```bash
-PYTHONIOENCODING=utf-8 uv run --no-project python scripts/badge_lint.py --profile profile.yaml --target src/ --format json --out findings.json
+python scripts/badge_lint.py --profile profile.yaml --target src/ --format json --out findings.json
 ```
 
 机器查的是**形态**：有没有边框、尺寸是不是允许值、有没有 aria-label、数字有没有塞进图标、热区够不够、有没有直接 import 图标库、图标旁是否挂了字。

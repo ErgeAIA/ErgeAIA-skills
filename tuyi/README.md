@@ -2,7 +2,7 @@
 
 > 图意者，辨图之所指，定其位而择其形。徽章之选，先明其意，而后取象。
 
-> **版本：1.2.0** ｜ 版本记录见 [CHANGELOG.md](./CHANGELOG.md)（顶部即最新）。
+> **版本：1.2.1** ｜ 版本记录见 [CHANGELOG.md](./CHANGELOG.md)（顶部即最新）。
 
 把徽章图标从审美偏好变成可复核的判定：先判槽位，再查既有映射，从真实图标库检索候选，给出首选、备选与排除理由，并输出离线 HTML 对照页；也能按设计规范审查已有徽章。流程与判据见 [SKILL.md](./SKILL.md)，本文件只留入口与用法。
 
@@ -58,8 +58,8 @@ tuyi/
 │   ├── badge_lint.py             # profile 驱动的徽章检查器
 │   └── _profile_yaml.py          # 受限 YAML 子集解析器（badge_lint 依赖）
 ├── tests/
-│   ├── run_selfcheck.py          # 自测：fixtures 行为 + exit code + file:line 集合
-│   └── fixtures/                 # good / bad
+│   ├── run_selfcheck.py          # 自测：fixtures 行为 + exit code + file:line + iconlab 全链路冒烟
+│   └── fixtures/                 # good / bad / motion-good / motion-bad
 └── data/
     └── lucide-catalog.json       # 由 iconlab.py catalog 从真实包生成（771.5 KiB）
 ```

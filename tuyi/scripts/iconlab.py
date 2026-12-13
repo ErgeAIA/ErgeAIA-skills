@@ -141,7 +141,7 @@ def load_catalog(path: Path) -> dict:
         raise IconlabError(
             "未找到图标目录：" + str(path) + "\n"
             "请先运行：\n"
-            "  PYTHONIOENCODING=utf-8 uv run --no-project python scripts/iconlab.py "
+            "  python scripts/iconlab.py "
             "catalog --from <lucide-static 解包根目录> --out data/lucide-catalog.json",
             2,
         )

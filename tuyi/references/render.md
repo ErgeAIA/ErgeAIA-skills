@@ -1,7 +1,6 @@
 ---
 name: render
 description: "渲染页的模块、视觉约束、case 结构与验收方法：单文件离线、双主题、灰度、真实行上下文、候选对比与混淆矩阵；另含过程型状态机演示页的生成与运行时验收。"
-version: 1.0.0
 trigger-when:
   - 要生成选型结论的 HTML 预览页
   - 要验收渲染页是否达标
@@ -67,7 +66,7 @@ context_line: 本地插件 · 已安装 · 3 个文件
 ## 生成
 
 ```bash
-PYTHONIOENCODING=utf-8 uv run --no-project python scripts/iconlab.py render --case case.yaml --out badge.html
+python scripts/iconlab.py render --case case.yaml --out badge.html
 ```
 
 ## 验收
@@ -89,7 +88,7 @@ PYTHONIOENCODING=utf-8 uv run --no-project python scripts/iconlab.py render --ca
 `render-motion` 是另一类产物：验证编排层判定（`references/motion-statemachine.md`），不替代选型预览页的八个模块。生成：
 
 ```bash
-PYTHONIOENCODING=utf-8 uv run --no-project python scripts/iconlab.py render-motion --out motion-demo.html
+python scripts/iconlab.py render-motion --out motion-demo.html
 ```
 
 参数是 proposal 锚点（`--burst-ms` / `--hold-done-ms` / `--hold-error-ms`），不是项目令牌。页面须可交互：五相位走完、reduce 两档（系统媒体查询 + 页面强制档）、失败路径、停留期重入、卸载清理、回落分叉、`getAnimations()` 审计面板。
