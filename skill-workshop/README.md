@@ -4,7 +4,7 @@
   <img src="assets/banner.svg" alt="skill-workshop" width="100%">
 </p>
 
-**v2.9.0** · Agent Skill 全生命周期工作台：创建、评审、优化、重构、校验、打包，从明确任务与边界到验证结果形成闭环。
+**v2.9.1** · Agent Skill 全生命周期工作台：创建、评审、优化、重构、校验、打包，从明确任务与边界到验证结果形成闭环。
 
 设计原则：最低审查成本发现致命缺陷；**Fast/Deep/Eval**（≡ L0/L1/L2）风险驱动分级；统一审计与判断框架见 `audit.md`（Core Task、证据链、规则生命周期、删除优先、T/E/C、P0/P1/P2 与报告结构）；优化方法见 `optimization.md`；**校验判据按来源分级**（官方 spec / 有后果的仓约定 = HARD，纯风格 = advisory，见 `validation.md`）。
 

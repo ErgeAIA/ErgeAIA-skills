@@ -7,6 +7,21 @@ skill-workshop 所有值得注意的变更都记录在此文件中。
 
 > 早期（v1.21.0 之前）的详细变更历史见 `git` 提交记录；本文件仅保留近期若干版本的精简记录。
 
+## [2.9.1] - 2026-12-13 · 校验器固化五项高信噪比卫生巡检
+
+### 新增
+
+- `scripts/_impl/quick_validate.py` 新增 5 项项目级非阻塞 warning 巡检（从 `ErgeAIA-skills` 12 技能全量第一性审查共性债务中沉淀，不破坏官方 spec 退出码）：
+  1. **本机绝对路径检测**：扫描 `SKILL.md`、`README*.md`、`references/**/*.md` 中的个人盘符/家目录路径（如 `D:\Workspace`、`C:\Users\xxx`、`/Users/xxx`），豁免通用系统路径（如 `C:\Windows\Fonts`）与占位路径；
+  2. **已退役 v1 `@` 标记检测**：扫描 `SKILL.md` 正文（跳过代码块）中的 `@工作流:`、`@步骤`、`@动作:` 及旧版 HTML 注释元标签；
+  3. **`references/` 独立 `version:` 检测**：提示保持 `SKILL.md` + `CHANGELOG.md` 为单一版本真源，豁免 `references/toolset/` 上游版本快照锚；
+  4. **POSIX 行内环境变量前缀检测**：扫描文档代码块中在 Windows PowerShell 会报错的 `PYTHONIOENCODING=... python` 类前缀；
+  5. **跨文件相对资产死链检测**：扫描 `references/**/*.md` 正文中引用的 `references/`、`scripts/`、`templates/`、`examples/`、`assets/` 相对路径是否存在。
+
+### 测试
+
+- `scripts/tests/test_validator.py` 新增 `HygieneProjectWarningsContract`（5 项正反例回归测试，总计 33 项全绿）。
+
 ## [2.9.0] - 2026-12-12 · 第一性原理瘦身、文档收敛与校验器加固
 
 ### 变更

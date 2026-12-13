@@ -22,7 +22,7 @@ metadata:
 
 ## 路由与硬规则
 
-### @步骤1: 路由决策
+### 1. 路由决策
 
 | 场景 | 命中信号 | 跳转到 |
 |---|---|---|
@@ -40,7 +40,7 @@ metadata:
 - **对象分流与只读探针**：`vibe-check` 查档案健康，`vibe-find` 查档案内容，`vibe-audit` 查代码，`vibe-req` 做 EARS（追问归 `grilling`，任务编译归 `qiao`）。遇裸调或「检查一下这个项目」等模糊意图，优先跑 `scripts/vibe_find.py --context` 给 1–3 条信号建议（不自动执行）；查会话状态地图用 `vibe_find.py --map`（只读、不建索引）。
 - **`vibe-wrap` 验收**：自审四行全、应写落盘且 `updated` 为当日、跳过项带原因码、停顿 ≤1 次且仅限高风险。
 
-### @步骤2: 全局硬红线
+### 2. 全局硬红线
 
 - 🔴 **自审闸、分级与高风险四类**：触发后先自审再动手（产物清单 / 依据 / 风险 / 跳过原因码），写前声明并入自审不逐文件重复。分级（T1/T2/T3）与高风险四类（覆盖既有文件 / 删除源文件 / `CLAUDE.md` 迁移 / 白名单外写入）见 `references/workflow-protocol.md` P1/P4/P11；无高风险连续执行到完，有高风险只停一次。🛑「停」= 只输出文字、不碰任何文件。
 - 🛑 **STOP · 目标类型前置判定**：`vibe-audit` / `vibe-check` 命中含 `SKILL.md` 且 frontmatter 有 `name` 的项目时，停止自审，只输出转交说明指向 `skill-workshop`；无法判定则停下问，不猜。
@@ -51,7 +51,7 @@ metadata:
 - **契约与职责唯一源**：`AGENTS.md` 是唯一契约源（不创建、不维护、不镜像 `CLAUDE.md`），只收「不这样就会做错」的约束，存量杂音按 `agents-md-generator.md` §6b `relocate` 迁出并留痕；契约区归 `vibe-init`、事实区可由 `vibe-sync` 回填。仓库三件只委托不自写（`README.md` → `shuxu`、`CHANGELOG.md` 建立与归档 → `changelog-manager`、`.gitignore` → `git-manager`）。`vibe-sync` 只记录不提炼、`vibe-distill` 只提炼且遇真冲突停下问用户；新会话接管由目标项目 `AGENTS.md` 的 `Permissions` 自动生效，不触发本技能。
 - **失败处理与完成判据**：统一以 `references/workflow-protocol.md` P6（J1–J7 + 人工项）/ P8 与各工作流 reference 的「失败处理 / 终止回复」节为单一真源，本文件不重复展开。
 
-### @步骤3: 按需触发（triage）
+### 3. 按需触发（triage）
 
 自审时按下表判定，跳过的必须填 P9 原因码；优先级：目标项目 `AGENTS.md` 收尾义务 > 本表 > 各 reference 默认动作。
 

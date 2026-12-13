@@ -420,5 +420,80 @@ class SpecCheckHyphenKeyAndNoiseContract(unittest.TestCase):
         self.assertNotIn("passed with warnings", blob, blob)
 
 
+class HygieneProjectWarningsContract(unittest.TestCase):
+    """v2.9.1：五项高信噪比卫生巡检（均以 project warning 报告，不破坏官方 spec 退出码）。"""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp(prefix="sw-hygiene-"))
+        self.addCleanup(shutil.rmtree, self.root, True)
+
+    def test_machine_local_path_warns_and_generic_paths_exempt(self):
+        d_bad = write_skill(self.root, "demo-local-bad", DESC_A,
+                            body="读取 `D:\\Workspace\\Code\\Secret` 获取数据。\n")
+        proc = run_cli("validate", d_bad)
+        blob = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 0, blob)
+        self.assertIn("Hardcoded machine-local path", blob, blob)
+
+        d_ok = write_skill(self.root, "demo-local-ok", DESC_A,
+                           body="系统字体在 `C:\\Windows\\Fonts`，示例 `/Users/username/project`。\n")
+        proc_ok = run_cli("validate", d_ok)
+        self.assertNotIn("Hardcoded machine-local path", proc_ok.stdout + proc_ok.stderr)
+
+    def test_retired_v1_markup_in_skill_warns_but_code_fence_exempt(self):
+        d_bad = write_skill(self.root, "demo-v1-bad", DESC_A,
+                            body="## @工作流: 主流程\n\n### @步骤1: 开始\n- @动作: 执行\n")
+        proc = run_cli("validate", d_bad)
+        blob = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 0, blob)
+        self.assertIn("Retired v1", blob, blob)
+
+        d_ok = write_skill(self.root, "demo-v1-ok", DESC_A,
+                           body="```markdown\n## @工作流: 仅示例\n```\n")
+        proc_ok = run_cli("validate", d_ok)
+        self.assertNotIn("Retired v1", proc_ok.stdout + proc_ok.stderr)
+
+    def test_reference_standalone_version_warns_but_toolset_exempt(self):
+        d = write_skill(self.root, "demo-ref-ver", DESC_A)
+        (d / "references" / "toolset").mkdir(parents=True)
+        (d / "references" / "guide.md").write_text(
+            "---\nname: guide\nversion: 1.0.0\ntrigger-when: 需要时\n---\n# Guide\n",
+            encoding="utf-8",
+        )
+        (d / "references" / "toolset" / "app-2.0.0.md").write_text(
+            "---\nname: app-2.0.0\nversion: 2.0.0\ntrigger-when: 查工具时\n---\n# Toolset\n",
+            encoding="utf-8",
+        )
+        proc = run_cli("validate", d)
+        blob = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 0, blob)
+        self.assertIn("references/guide.md", blob, blob)
+        self.assertNotIn("app-2.0.0.md", blob, blob)
+
+    def test_posix_env_prefix_in_code_block_warns(self):
+        d = write_skill(self.root, "demo-posix", DESC_A,
+                        body="```bash\nPYTHONIOENCODING=utf-8 python scripts/run.py\n```\n")
+        (d / "scripts").mkdir()
+        (d / "scripts" / "run.py").write_text("print('ok')\n", encoding="utf-8")
+        proc = run_cli("validate", d)
+        blob = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 0, blob)
+        self.assertIn("POSIX inline env-var", blob, blob)
+
+    def test_cross_file_broken_asset_path_in_references_warns(self):
+        d = write_skill(self.root, "demo-cross", DESC_A)
+        (d / "references").mkdir()
+        (d / "references" / "a.md").write_text(
+            "---\nname: a\ntrigger-when: 需要时\n---\n"
+            "详见 `references/missing.md` 与 `references/a.md`。\n",
+            encoding="utf-8",
+        )
+        proc = run_cli("validate", d)
+        blob = proc.stdout + proc.stderr
+        self.assertEqual(proc.returncode, 0, blob)
+        self.assertIn("Broken cross-file referenced asset", blob, blob)
+        self.assertIn("references/missing.md", blob, blob)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

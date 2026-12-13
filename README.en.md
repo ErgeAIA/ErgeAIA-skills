@@ -8,7 +8,7 @@ A collection of production-grade Agent Skills following the official [Agent Skil
 
 | Skill | One-liner | Usage example | Version |
 |-------|-----------|---------------|---------|
-| [skill-workshop](skill-workshop/) | Full-lifecycle workbench for Agent Skills: create, review, optimize, refactor, validate, package | `Optimize this skill and give me Before/After` | v2.9.0 |
+| [skill-workshop](skill-workshop/) | Full-lifecycle workbench for Agent Skills: create, review, optimize, refactor, validate, package | `Optimize this skill and give me Before/After` | v2.9.1 |
 | [vibe-buddy](vibe-buddy/) | Project-side collaboration management for AI-assisted coding: AGENTS.md contract, progress / handoff / experience, read-only audit (full / changeset / security), archive checkup and retrieval, release contract | `vibe-init` | v1.15.0 |
 | [git-manager](git-manager/) | Git workflow safety rail: branches, commits, merges by convention; dangerous ops require explicit confirmation | `commit these changes as a conventional commit` | v1.3.4 |
 | [changelog-manager](changelog-manager/) | Keep a Changelog maintenance (single-language default, adaptive bilingual), read-only git extraction & release archival | `+add Added user login` | v2.3.0 |

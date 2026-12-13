@@ -711,6 +711,203 @@ def validate_reference_trigger_when(skill_path: Path):
     return True, "All references declare a trigger-when"
 
 
+_LOCAL_PATH_RE = re.compile(
+    r"(?:[D-Zd-z]:\\[^\s`\"'<>）)\]]+|"
+    r"[Cc]:\\(?:Users|Workspace|Work|Projects|Code|Desktop|Documents|Downloads)\\[^\s`\"'<>）)\]]+|"
+    r"/(?:Users|home)/[A-Za-z0-9._-]+/[^\s`\"'<>）)\]]+)"
+)
+_LOCAL_PATH_PLACEHOLDER_RE = re.compile(
+    r"(?:<[^>]+>|\{[^}]+\}|/Users/(?:you|your|user|username|alice|bob|name)/|"
+    r"/home/(?:you|your|user|username|alice|bob|name)/|"
+    r"C:\\Users\\(?:you|your|user|username|alice|bob|name)\\)",
+    re.IGNORECASE,
+)
+_LEGACY_V1_MARKUP_RE = re.compile(
+    r"(?:^#{1,6}\s+@工作流:|^\s*#{1,6}\s+@步骤\d*:|^\s*-\s+@动作:|"
+    r"<!--\s*@(?:类型|目的|场景|前置条件|后置验证|验证点|触发条件|ID):)"
+)
+_REF_VERSION_RE = re.compile(r"^\s*version\s*:", re.MULTILINE)
+_POSIX_ENV_PREFIX_RE = re.compile(
+    r"^\s*(?:PYTHONIOENCODING=\S+|[A-Z][A-Z0-9_]{2,}=\S+)\s+"
+    r"(?:python3?|uv|node|npx|npm|pwsh|powershell)\b"
+)
+_CROSS_ASSET_RE = re.compile(
+    r"(?<![A-Za-z0-9_.\-/])"
+    r"(?:(?:references|scripts|templates|examples|assets)/[A-Za-z0-9_.\-/]+?\."
+    r"(?:md|py|json|html|css|ts|js|yaml|yml|png|svg))"
+)
+
+
+def _iter_hygiene_markdown_files(skill_path: Path) -> list[Path]:
+    """返回参与卫生巡检的 Markdown 文件（SKILL.md、README*.md、references/**/*.md，
+    跳过 CHANGELOG*.md 与 references/toolset/ 快照目录）。"""
+    out: list[Path] = []
+    for name in ("SKILL.md", "README.md", "README.en.md"):
+        p = skill_path / name
+        if p.is_file():
+            out.append(p)
+    refs_dir = skill_path / "references"
+    if refs_dir.is_dir():
+        for p in sorted(refs_dir.rglob("*.md")):
+            if not p.is_file():
+                continue
+            rel = p.relative_to(skill_path).as_posix()
+            if should_skip_markdown_file(p.relative_to(skill_path)):
+                continue
+            if "/toolset/" in f"/{rel}/":
+                continue
+            out.append(p)
+    return out
+
+
+def validate_machine_local_paths(skill_path: Path) -> tuple[bool, str]:
+    """检测文档中硬编码的本机绝对路径（如 D:\\Workspace、C:\\Users\\xxx、/Users/xxx）。"""
+    hits: list[str] = []
+    for md in _iter_hygiene_markdown_files(skill_path):
+        rel = md.relative_to(skill_path).as_posix()
+        try:
+            text = md.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            for m in _LOCAL_PATH_RE.finditer(line):
+                val = m.group(0)
+                if _LOCAL_PATH_PLACEHOLDER_RE.search(val):
+                    continue
+                hits.append(f"{rel}:{lineno} -> {val}")
+    if hits:
+        preview = hits[:8]
+        msg = "Hardcoded machine-local path(s) found (use relative path or placeholder):\n  - " + "\n  - ".join(preview)
+        if len(hits) > len(preview):
+            msg += f"\n  - ... and {len(hits) - len(preview)} more"
+        return False, msg
+    return True, "No hardcoded machine-local paths"
+
+
+def validate_legacy_v1_markup(content: str) -> tuple[bool, str]:
+    """检测 SKILL.md 正文中已退役的 v1 @工作流/@步骤/@动作/HTML 注释标记（跳过代码块）。"""
+    hits: list[str] = []
+    in_fence = False
+    for lineno, line in enumerate(content.splitlines(), start=1):
+        if line.strip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        if _LEGACY_V1_MARKUP_RE.search(line):
+            hits.append(f"SKILL.md:{lineno} -> {line.strip()[:60]}")
+    if hits:
+        preview = hits[:6]
+        msg = "Retired v1 '@工作流/@步骤/@动作' markup found in SKILL.md (use clean Markdown):\n  - " + "\n  - ".join(preview)
+        if len(hits) > len(preview):
+            msg += f"\n  - ... and {len(hits) - len(preview)} more"
+        return False, msg
+    return True, "No retired v1 markup in SKILL.md"
+
+
+def validate_reference_stale_version(skill_path: Path) -> tuple[bool, str]:
+    """检测 references/**/*.md frontmatter 中的独立 version: 字段（豁免 toolset/ 上游版本锚）。"""
+    hits: list[str] = []
+    refs_dir = skill_path / "references"
+    if refs_dir.is_dir():
+        for ref_path in sorted(refs_dir.rglob("*.md")):
+            if not ref_path.is_file():
+                continue
+            rel = ref_path.relative_to(skill_path).as_posix()
+            if "/toolset/" in f"/{rel}/" or "examples/" in rel or "templates/" in rel:
+                continue
+            try:
+                text = ref_path.read_text(encoding="utf-8")
+            except Exception:
+                continue
+            fm = _extract_frontmatter(text)
+            if fm and _REF_VERSION_RE.search(fm):
+                hits.append(rel)
+    if hits:
+        preview = hits[:10]
+        msg = (
+            "references files declare standalone 'version:' frontmatter "
+            "(keep version SSOT in SKILL.md + CHANGELOG.md):\n  - "
+            + "\n  - ".join(preview)
+        )
+        if len(hits) > len(preview):
+            msg += f"\n  - ... and {len(hits) - len(preview)} more"
+        return False, msg
+    return True, "No standalone version field in references"
+
+
+def validate_posix_env_prefix(skill_path: Path) -> tuple[bool, str]:
+    """检测文档代码块中在 Windows PowerShell 会报错的 POSIX 行内环境变量前缀（如 PYTHONIOENCODING=utf-8 python ...）。"""
+    hits: list[str] = []
+    for md in _iter_hygiene_markdown_files(skill_path):
+        rel = md.relative_to(skill_path).as_posix()
+        try:
+            text = md.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        in_fence = False
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            stripped = line.strip()
+            if stripped.startswith("```"):
+                in_fence = not in_fence
+                continue
+            if not in_fence:
+                continue
+            if _POSIX_ENV_PREFIX_RE.search(line):
+                hits.append(f"{rel}:{lineno} -> {stripped[:70]}")
+    if hits:
+        preview = hits[:8]
+        msg = (
+            "POSIX inline env-var command prefix found in code block "
+            "(fails in Windows PowerShell):\n  - "
+            + "\n  - ".join(preview)
+        )
+        if len(hits) > len(preview):
+            msg += f"\n  - ... and {len(hits) - len(preview)} more"
+        return False, msg
+    return True, "No POSIX inline env-var prefix"
+
+
+def validate_cross_file_asset_paths(skill_path: Path) -> tuple[bool, str]:
+    """检测 references/**/*.md 中引用的相对资产路径（references/scripts/templates/examples/assets）是否存在。"""
+    missing: list[str] = []
+    seen: set[tuple[str, str]] = set()
+    refs_dir = skill_path / "references"
+    if not refs_dir.is_dir():
+        return True, "No references directory"
+    for md in sorted(refs_dir.rglob("*.md")):
+        if not md.is_file():
+            continue
+        rel = md.relative_to(skill_path).as_posix()
+        if "/toolset/" in f"/{rel}/" or "examples/" in rel or "templates/" in rel:
+            continue
+        try:
+            text = md.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        in_fence = False
+        for lineno, line in enumerate(text.splitlines(), start=1):
+            if line.strip().startswith("```"):
+                in_fence = not in_fence
+                continue
+            if in_fence:
+                continue
+            for m in _CROSS_ASSET_RE.finditer(line):
+                token = m.group(0)
+                if (rel, token) in seen:
+                    continue
+                seen.add((rel, token))
+                if not (skill_path / token).resolve().exists():
+                    missing.append(f"{rel}:{lineno} -> {token} (missing file)")
+    if missing:
+        preview = missing[:10]
+        msg = "Broken cross-file referenced asset path(s) in references/:\n  - " + "\n  - ".join(preview)
+        if len(missing) > len(preview):
+            msg += f"\n  - ... and {len(missing) - len(preview)} more"
+        return False, msg
+    return True, "Cross-file referenced asset paths are valid"
+
+
 def collect_local_markdown_targets(content: str) -> list[tuple[str, str]]:
     targets: list[tuple[str, str]] = []
     link_pattern = re.compile(r"!?\[[^\]]+\]\(([^)]+)\)")
@@ -1055,6 +1252,17 @@ def validate_skill_detailed(skill_path, profile: str = "standard"):
     ref_trigger_valid, ref_trigger_message = validate_reference_trigger_when(skill_path)
     if not ref_trigger_valid:
         append_warning(project_warnings, "project", ref_trigger_message)
+
+    for check_fn, arg in (
+        (validate_machine_local_paths, skill_path),
+        (validate_legacy_v1_markup, content),
+        (validate_reference_stale_version, skill_path),
+        (validate_posix_env_prefix, skill_path),
+        (validate_cross_file_asset_paths, skill_path),
+    ):
+        ok, msg = check_fn(arg)
+        if not ok:
+            append_warning(project_warnings, "project", msg)
 
     fail_on = PROFILES.get(profile, PROFILES["standard"])
 
