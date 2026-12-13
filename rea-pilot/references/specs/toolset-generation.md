@@ -1,7 +1,6 @@
 ---
 name: "工具表生成规范"
 description: "按版本生成 references/toolset/rea-<版本>.md 的采集命令、列口径、分组规则、版本锚与自检判据。"
-version: 1.1.0
 trigger-when: REA 升级后重新生成工具面快照时
 reads-from: SKILL.md, references/workflows/version-sync.md
 writes-to: references/toolset/rea-<版本>.md
@@ -72,7 +71,7 @@ effects 中文标签：`launches_process`=启动进程 / `may_show_ui`=可能弹
 
 ## 输出与维护
 
-- 路径：`references/toolset/rea-<版本>.md`；**旧版本文件保留不删**，用于回溯「当时这个工具叫什么」。
+- 路径：`references/toolset/rea-<版本>.md`；采用**最新 2 版滑动窗口**（仅保留当前版 + 上一版供漂移与新增工具 diff），更早历史由 git 记录回溯。
 - frontmatter `description` 必须双引号单行（YAML 可解析、无反斜杠、无尖括号）。
 - 生成物**不手改**：要改口径就改本规范再重新生成。
 - 生成新版本后，`SKILL.md` 资源表与 `references/workflows/*.md` 里指向 `rea-<版本>.md` 的路径要一起更新（见 `references/workflows/version-sync.md`）。

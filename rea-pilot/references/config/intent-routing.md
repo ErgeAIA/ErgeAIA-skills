@@ -1,7 +1,6 @@
 ---
 name: "意图 → REA MCP 工具路由"
 description: "用户自然语言意图到 REA MCP 工具的路由表：只登记本技能接管并直接调用的工具，未接管项也留一行已评估。"
-version: 0.2.0
 trigger-when: 用户想让 REA 直接做某件事、或 W-SYNC 判出新工具需要做意图判定时
 reads-from: SKILL.md, references/toolset/rea-<版本>.md, references/specs/toolset-generation.md
 writes-to: 无（纯路由规则，不改用户配置）

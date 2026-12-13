@@ -4,7 +4,7 @@
 Run:
     python ErgeAIA-skills/rea-pilot/scripts/test_check_rea_drift.py
 Golden integration test (optional, needs the real tarball extracts):
-    REA_AUDIT_DIR=D:\\Workspace\\Code\\temp\\rea-audit python scripts/test_check_rea_drift.py
+    REA_AUDIT_DIR=<path-to-rea-audit-dir> python scripts/test_check_rea_drift.py
 """
 import json
 import os

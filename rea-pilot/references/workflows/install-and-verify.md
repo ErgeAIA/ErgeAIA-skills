@@ -1,7 +1,6 @@
 ---
 name: "W-INSTALL 接入与验证"
 description: "把 REA 装进用户当前的编程助手并验证真的连上：体检 → 出计划 → 人确认 → 执行 → 三问验证。"
-version: 1.0.1
 trigger-when: 用户要安装、配置、接入或验证 REA 时
 reads-from: SKILL.md, references/config/engines-and-providers.md, references/specs/mcp-registration-fields.md
 writes-to: 用户宿主的 MCP 配置文件（仅在用户确认后由 rea setup 写入）

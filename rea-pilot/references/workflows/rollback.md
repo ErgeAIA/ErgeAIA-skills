@@ -1,7 +1,6 @@
 ---
 name: "W-ROLLBACK 回滚"
 description: "取证 → 卸载 → 还原三步，把「改坏用户已有配置」这个唯一不可逆风险点关掉。"
-version: 1.0.1
 trigger-when: 用户要卸载 REA、或安装后配置被改坏需要还原时
 reads-from: SKILL.md, references/workflows/install-and-verify.md
 writes-to: 用户宿主的 MCP 配置文件（仅还原为原内容）

@@ -71,7 +71,7 @@ npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill rea-pilot
 | --- | --- | --- |
 | W-INSTALL 接入与验证 | 装、接、验 | 环境体检结论（按 classification 分流）+ 人读安装计划（改哪些文件、备份在哪）+ 执行结果 + 三问验证回执 |
 | W-HOST 宿主自接入 | `setup` 认不出你的宿主 | 通用字段与探索提示词（宿主自己插入）+ 重启后的验证方法 |
-| W-ROUTE 目标选路 | 问「这个目标怎么逆、用哪些工具」 | 目标类型 → 证据需求 → 引擎前置 → 3–5 条最小路径；无引擎时给替代路径 |
+| W-ROUTE 目标选路 | 问「这个目标怎么逆、用哪些工具」 | 目标类型 → 证据需求 → 引擎前置 → MCP 工具调用与原始输出要点（调用优先，用户明确要命令或 MCP 不可用时再给 CLI）；无引擎时给替代路径 |
 | W-HARDEN 逆向反推防护 | 问「我该怎么加密、加壳、防逆向」 | 通用方法论（算法 / 密钥 / 完整性 / 混淆 / 加壳 / 运行时）→ 该项目该补哪几层 → 每条给代价与 REA 复跑验收判据 |
 | W-SYNC 版本同步 | REA 升级、工具清单对不上 | 新的 `references/toolset/rea-<版本>.md` + 指向更新 + 四处版本对齐 |
 | W-ROLLBACK 回滚 | 要卸载 REA，或配置被改坏 | 取证 → 卸载 → 还原三步 + 为什么这么做 |
@@ -214,10 +214,10 @@ rea-pilot/
 
 ## 版本与许可
 
-当前版本：**v1.2.0**，详见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**v1.2.1**，详见 [CHANGELOG.md](CHANGELOG.md)。
 
 用户说人话，Agent 调 MCP：默认交付「工具 + 原始输出要点 + 结论」，不把命令清单当输出；意图路由见 `references/config/intent-routing.md`。
 
-工具面快照按 REA 版本生成：`references/toolset/rea-<版本>.md`（`<版本>` = 本机 `rea --version`；仓内保留历史版本），完整工具面以该快照为准，不在 README 照抄条数。
+工具面快照按 REA 版本生成：`references/toolset/rea-<版本>.md`（`<版本>` = 本机 `rea --version`；仓内保留最新 2 版滑动窗口，更早版本由 git 历史回溯），完整工具面以该快照为准，不在 README 照抄条数。
 
 许可：MIT License（[LICENSE](../LICENSE)，Copyright (c) 2026 ErgeAIA）。

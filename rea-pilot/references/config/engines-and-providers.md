@@ -1,7 +1,6 @@
 ---
 name: "引擎与 Provider 前置"
 description: "REA 的分析引擎与外部工具前置：四个 provider 的启用方式、其余外部工具环境变量、平台限制、无引擎时还能做什么、副作用词表。"
-version: 1.1.1
 trigger-when: 判断这台机器能不能做某类逆向、或用户问缺什么引擎时
 reads-from: SKILL.md
 writes-to: 无（只读说明）

@@ -1,7 +1,6 @@
 ---
 name: "W-HARDEN 逆向反推防护"
 description: "把 REA 的攻击面清单反过来当开发者的加固方法论，并给出代价与 REA 复跑验收判据。"
-version: 1.0.1
 trigger-when: 用户问自己的应用该怎么加密、加壳、防逆向时
 reads-from: SKILL.md, references/toolset/rea-<版本>.md, references/config/engines-and-providers.md
 writes-to: 无（只读建议；不修改用户代码）

@@ -1,7 +1,6 @@
 ---
 name: "宿主 MCP 注册字段"
 description: "宿主 MCP 配置的通用字段、宿主自探索提示词、各家配置路径与格式差异、写入前检查项与校验动作。"
-version: 1.0.2
 trigger-when: 要给宿主写 REA 的 MCP 注册、或宿主不在 rea setup 支持列表时
 reads-from: SKILL.md, references/workflows/host-registration.md
 writes-to: 用户宿主自己的 MCP 配置文件（由宿主 Agent 插入，本技能不代写）

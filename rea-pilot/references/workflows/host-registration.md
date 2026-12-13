@@ -1,7 +1,6 @@
 ---
 name: "W-HOST 宿主自接入"
 description: "宿主不在 setup 客户端列表时，由宿主自己探索并插入 MCP 通用字段，再验证。"
-version: 1.0.0
 trigger-when: 用户的助手未被 rea setup 识别或不在官方客户端列表时
 reads-from: SKILL.md, references/specs/mcp-registration-fields.md
 writes-to: 用户宿主自己的 MCP 配置文件（由宿主 Agent 插入，skill 不代写）

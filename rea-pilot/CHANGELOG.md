@@ -2,6 +2,19 @@
 
 > 只记录版本号、核心变更与修改文件。设计取舍见 README，生成规范见 references。
 
+## v1.2.1 (2026-12-13)
+
+### 变更
+
+- **工具面快照改为最新 2 版滑动窗口**：删除 `references/toolset/rea-6.7.0.md` 与 `rea-6.8.0.md`（减重 116.6 KB），仅保留当前与上一版快照（`rea-7.1.0.md` + `rea-6.10.1.md`，供 `audit_skill_refs.py` 自动 diff 新增工具），更早版本由 git 历史回溯；同步更新 `version-sync.md`、`toolset-generation.md` 与 `README.md`。
+- 移除 10 份非 toolset `references/**/*.md` 头部参差过期的独立 `version:` 字段（保留 `toolset/rea-*.md` 的上游 REA 版本锚）。
+
+### 修复
+
+- 修复 `references/workflows/version-sync.md` 步骤 6 表格中「根 `CHANGELOG.md`」与四处对齐口径的内部矛盾（统一为本技能 `CHANGELOG.md`，并补齐 `test-prompts.json` 版本同步说明）。
+- 同步 `README.md` 中 W-ROUTE 必须产出表述为调用优先口径（与 `SKILL.md` 一致）。
+- 清理 `scripts/test_check_rea_drift.py` 注释中的本机绝对路径示例。
+
 ## v1.2.0 (2026-12-12)
 
 ### 新增

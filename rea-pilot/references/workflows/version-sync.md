@@ -1,7 +1,6 @@
 ---
 name: "W-SYNC 版本同步"
 description: "REA 升级后用原始材料判漂移、给每个新工具做意图判定，再重生成版本化工具表并完成四处版本对齐。"
-version: 1.2.0
 trigger-when: REA 升级、工具清单对不上、或 toolset 文件版本与本机 version 不一致时
 reads-from: SKILL.md, references/specs/toolset-generation.md, references/config/intent-routing.md
 writes-to: references/toolset/rea-<新版本>.md, references/config/intent-routing.md, SKILL.md 资源表, CHANGELOG.md, 根 README 双语
@@ -72,7 +71,7 @@ python scripts/check_rea_drift.py --base references/toolset/rea-<新版本>.md  
 
 - 输入是四样（`mcp-catalog.json` + `capabilities` + `mcp doctor` + `--llms`）；MCP 侧直接读包内 catalog，不自起 stdio server。
 - **不手改**生成出来的文件；要改口径就改 `scripts/generate_toolset_snapshot.py` 与生成规范。
-- 旧版本文件**保留不删**，用于回溯历史工具面。
+- 快照采用**最新 2 版滑动窗口**（保留当前版 + 上一版，供 `audit_skill_refs.py` 自动 diff 新增工具），更早历史由 git 记录回溯。
 - 自检等式由脚本强制校验：`rea mcp doctor` tools expected==observed == catalog.counts.mcp_tools == `toolFamilies` 分组总数；CLI 命令数与 prompt 数一致；目录摘要与 capabilities 一致。
 
 ## @步骤5: 同步受影响文件并跑一键巡检
@@ -96,10 +95,9 @@ python scripts/audit_skill_refs.py
 | 位置 | 内容 |
 | --- | --- |
 | `SKILL.md` frontmatter | `metadata.version` |
-| 根 `CHANGELOG.md` | 顶部最新版本条目 + 技能索引 |
+| 本技能 `CHANGELOG.md` | 顶部最新版本条目（并记录「工具面同步到 <版本>：新增 N / 删除 M / 改名 K」） |
 | 根 `README.md` / `README.en.md` | 技能索引行的版本列 |
 | 本技能 `README.md` 末尾 | 「当前版本：**vX.Y.Z**」 |
-
-另外：本技能 `CHANGELOG.md` 追加一条「工具面同步到 <版本>：新增 N / 删除 M / 改名 K」。
+| `test-prompts.json` | 顶层 `version` 字段（同步对齐） |
 
 @验证点：交付必须贴出 ① `rea --version`/registry 最新版本 ② `check_rea_drift.py` 退出码与 delta 计数 ③ 每个新增工具的意图判定结论 ④ `generate_toolset_snapshot.py` 重生成后的计数与摘要自检 + 新快照 drift exit 0 ⑤ `audit_skill_refs.py` 巡检 PASS ⑥ 当前会话工具列表与 CLI 工具面是否一致（注册 `package_reference` 是否等于 `rea --version`，不一致先按 W-INSTALL 验证，不许假装已能调用） ⑦ 若未升版，明确写「版本未动，条目进 `[Unreleased]`」。缺任一项不许收尾。
