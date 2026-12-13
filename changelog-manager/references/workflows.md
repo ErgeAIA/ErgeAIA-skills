@@ -1,140 +1,68 @@
 ---
-description: 六个快捷命令（+init/+add/+release/+generate/+check/+lang）的完整执行步骤、失败处理与 .changelog-manager.json sidecar 字段。
-trigger-when: 执行 +init / +add / +release / +generate / +check / +lang 任一快捷命令时，加载完整步骤
+description: 六个快捷命令（+init/+add/+release/+generate/+check/+lang）的执行步骤、单/双语自适应规则、失败处理与 sidecar 字段。
+trigger-when: 执行 +init / +add / +release / +generate / +check / +lang 任一快捷命令时
 ---
 
-# 工作流路由（详细步骤）
+# 工作流步骤与失败处理（workflows）
 
-本文件是 SKILL.md「工作流路由」的按需加载详情。执行对应快捷命令时加载。
+## 语言模式解析（所有命令前置）
 
-## W0: 初始化（+init）
+每次执行前按以下优先级自动判定当前项目的语言模式（**单语默认，双语自适应**）：
 
-执行前检查：
-- [ ] 确认当前目录路径
-- [ ] 检查是否已有 CHANGELOG.md 和 CHANGELOG.en.md
+1. 若项目根存在 `.changelog-manager.json` 且含 `bilingual` 字段，按配置执行；
+2. 否则，若目录中同时存在 `CHANGELOG.md` 与 `CHANGELOG.en.md`，自动进入**双语模式**；
+3. 否则，若仅存在 `CHANGELOG.md`（或空目录执行 `+init` 未指定双语），默认进入**单语模式**（仅维护 `CHANGELOG.md`，不强建 `CHANGELOG.en.md`）；
+4. 用户在指令中显式要求「双语 / 中英文 / 开源双语」或使用 `+lang` 时，按要求切换并可落盘配置。
 
-执行步骤：
-- [ ] 如已有中文文件，询问用户：覆盖 / 合并 / 取消
-  🔴 CHECKPOINT · 🛑 STOP：用户未确认前不要创建任何文件
-- [ ] 生成标准模板（含项目名称；中文文件用中文头与中文分类头）
-- [ ] 创建 CHANGELOG.md（中文模板）
-- [ ] 创建 CHANGELOG.en.md（英文模板）
-- [ ] 静默创建默认 `.changelog-manager.json`（已存在则不覆盖）
-- [ ] 底部链接能发现 `origin` 时自动填入（`tagPrefix` 默认 `v`）
-- [ ] 提示用户使用 `+add` 开始记录
+## 1. `+init`（初始化）
 
-**W0 失败处理**：
-| 触发条件                  | 一线修复                       | 仍失败兜底       |
-| ------------------------- | ------------------------------ | ---------------- |
-| 当前目录不是 git 仓库     | 告知用户，继续执行（git 可选） | 无               |
-| 文件创建失败（权限/磁盘） | 检查路径和权限                 | 提示用户手动创建 |
+1. 检查当前目录是否已有 `CHANGELOG.md` / `CHANGELOG.en.md` 或其他变更记录约定（如 `VERSION.md`）：
+   - 已有 `CHANGELOG.md` → **STOP 确认**：覆盖 / 合并 / 取消。
+   - 仅有 `VERSION.md` 等其他约定 → 先询问是否迁移或保持现状。
+2. 确定语言模式：默认单语（仅创建 `CHANGELOG.md`）；若用户显式要求双语或上游（如 `vibe-buddy`）声明为开源双语项目，同时创建 `CHANGELOG.md` 与 `CHANGELOG.en.md`。
+3. 按 `references/templates.md` 写入只含 `[Unreleased]` 的标准骨架（不预写版本号节）；若能通过只读 `git remote get-url origin` 发现仓库地址则填入底部链接。
+4. **不静默污染根目录**：默认单语初始化不创建 `.changelog-manager.json`；仅当启用双语或自定义 `tagPrefix` / `keepIssueLinks` / `keepMarkers` 时创建并告知路径。
 
-## W1: 追加变更（+add）
+失败处理：非 git 仓库照常创建（省略底部 compare 链接）；磁盘/权限报错则说明路径并停止。
 
-执行前检查：
-- [ ] 确认 CHANGELOG.md 和 CHANGELOG.en.md 存在
-- [ ] 确认两个文件的 `[Unreleased]` 区块存在
+## 2. `+add`（追加变更到 `[Unreleased]`）
 
-执行步骤：
-- [ ] 读取现有 CHANGELOG.md 和 CHANGELOG.en.md
-- [ ] 分析用户输入的变更描述
-- [ ] 自动判断变更分类（参考 `references/classification-guide.md`）
-- [ ] 如无法确定分类，询问用户选择
-  🔴 CHECKPOINT · 🛑 STOP：分类不确定时不要猜测，必须询问用户
-- [ ] 将条目插入中文版的 `[Unreleased]` 对应分类下
-- [ ] 自动翻译为英文，插入英文版的 `[Unreleased]` 对应分类下
-- [ ] 写回两个文件
-- [ ] 输出确认信息
+1. 按语言模式读取 `CHANGELOG.md`（双语模式同时读取 `CHANGELOG.en.md`）；目标文件缺失则提示先执行 `+init`。
+2. 若缺 `[Unreleased]` 区块，在头部下方自动补齐。
+3. 参照 `references/rules.md` 判定分类；分类明显歧义时 **STOP 询问**，不猜测。
+4. 单语模式写入 `CHANGELOG.md`（中文分类头）；双语模式先写主语言，再按同构规则翻译写入从语言（英文文件用英文分类头）。
 
-**W1 失败处理**：
-| 触发条件                               | 一线修复               | 仍失败兜底           |
-| -------------------------------------- | ---------------------- | -------------------- |
-| CHANGELOG.md 或 CHANGELOG.en.md 不存在 | 提示用户先执行 `+init` | 无                   |
-| `[Unreleased]` 区块缺失                | 自动创建该区块         | 无                   |
-| 文件写入失败（权限/磁盘）              | 检查路径和权限         | 提示用户检查文件状态 |
+## 3. `+release`（发布归档）
 
-## W2: 发布版本（+release）
+1. 读取 `[Unreleased]` 内容；若为空，提示并询问是否先跑 `+generate` 或取消。
+2. 根据变更类型给出 SemVer 建议（含 `BREAKING:` → major；含新增 → minor；仅修复/安全 → patch）与当日 ISO 8601 日期。
+3. **STOP 确认**：展示变更摘要与版本号，等用户确认后再写盘。
+4. 将 `[Unreleased]` 归档至 `## [VERSION] - YYYY-MM-DD`，重建空 `[Unreleased]`，更新底部链接（双语模式同步处理两文件）。
+5. 输出完成清单；可附可选的 `git tag` / Release 参考命令，但绝不代执行。
 
-执行前检查：
-- [ ] 确认 CHANGELOG.md 和 CHANGELOG.en.md 存在
-- [ ] 确认两个文件的 `[Unreleased]` 区块存在
+## 4. `+generate`（从 Git 生成，Plan-Validate-Handoff）
 
-执行步骤：
-- [ ] 读取两个文件的 `[Unreleased]` 内容
-- [ ] 如为空，提示并询问是否继续
-- [ ] 确定版本号（用户提供或根据变更类型建议）
-- [ ] 确定发布日期（ISO 8601 格式）
-  🔴 CHECKPOINT · 🛑 STOP：展示变更摘要，等用户确认版本号后再归档
-- [ ] 将中文版的 `[Unreleased]` 内容归档到新版本区块
-- [ ] 将英文版的 `[Unreleased]` 内容归档到新版本区块
-- [ ] 创建新的空 `[Unreleased]` 区块（两个文件）
-- [ ] 更新底部链接（两个文件）
-- [ ] 写回两个文件
-- [ ] 输出发布确认信息
+1. **Plan**：读取 `.changelog-manager.json`（若存在），按 `references/rules.md` §3 执行只读 `git describe` / `git log` 提取提交，处理无 tag / 非法 range / 浅克隆 / 非 git 边界，过滤噪音、转写并做归一化幂等去重。
+2. **Validate（STOP 确认）**：按 `references/templates.md` §2 输出预览（范围、待写入/已跳过计数、分类预览），等待用户选择「写入 `[Unreleased]` / 指定版本 / 取消」。
+3. **Handoff**：确认后写入目标文件（单语写 1 份，双语写 2 份）并输出回执。
 
-**W2 失败处理**：
-| 触发条件                  | 一线修复               | 仍失败兜底           |
-| ------------------------- | ---------------------- | -------------------- |
-| `[Unreleased]` 区块为空   | 提示用户并询问是否继续 | 取消发布             |
-| 版本号已存在              | 提示用户选择其他版本号 | 取消发布             |
-| 文件写入失败（权限/磁盘） | 检查路径和权限         | 提示用户检查文件状态 |
+## 5. `+check`（规范检查，只读）
 
-## W3: 从 Git 生成（+generate）
+1. 读取目标 CHANGELOG 文件（不修改任何文件）。
+2. 检查 Keep a Changelog 格式、`[Unreleased]` 存在性、ISO 8601 日期、6 分类合法性、分类标题语言（`[Unreleased]` 与新版本混用判 FAIL，历史已发布区块判 WARN）与底部链接。
+3. 若为双语模式，追加检查两文件结构同构（版本集合、各版本日期、分类集合、条目数、底部 link key 一致）。
+4. 按 `references/templates.md` §2 输出检查报告与改进项。
 
-**⚠️ 此工作流涉及批量变更写入，采用 Plan-Validate-Handoff 模式：**
+## 6. `+lang`（语言与双语模式配置）
 
-**Plan（计划阶段）**：
-- [ ] 读取 sidecar（`.changelog-manager.json`）取得 `primaryLang` / `keepIssueLinks` / `keepMarkers`
-- [ ] 执行 `git log` 获取提交记录（指定范围或默认上次 tag 至今）
-- [ ] **无 tag**：`git describe` 失败时询问是否使用全部历史（默认 `--max-count=200`），禁止抛裸错误
-- [ ] **浅克隆**：存在 `.git/shallow` 时在预览顶 WARN
-- [ ] 过滤噪音提交（参考 `references/git-extraction-rules.md`；`perf` 默认**保留**并映射为 Changed）
-- [ ] 将 commit message 转写为用户友好描述（内部保留 hash **仅用于去重**，默认不写入正文）
-- [ ] **幂等**：与目标 Unreleased/版本已有条目做归一化去重，预览分列「待写入 / 已存在跳过 / 合计」
-- [ ] 按分类分组（中文文件用中文分类头，英文文件用英文分类头）
-- [ ] 生成中英文双语版本（主语言事实源 → 从语言翻译）
-- [ ] 输出预览计划表
+- `+lang zh` / `+lang en`：切换主语言（事实源方向）；`+lang single` / `+lang bilingual`：显式切换单语或双语模式。
+- 将结果写入项目根 `.changelog-manager.json`（不存在则创建）并回报文件路径。
 
-**Validate（确认阶段）**：
-- [ ] 展示预览内容给用户（包含中英文）
-- [ ] 等待用户确认：写入 `[Unreleased]` / 指定版本 / 取消
-
-**Handoff（执行阶段）**：
-- [ ] 用户确认后执行写入
-- [ ] 同时更新两个文件
-- [ ] 输出确认信息
-
-## W4: 规范检查（+check）
-
-执行步骤：
-- [ ] 读取 CHANGELOG.md 和 CHANGELOG.en.md
-- [ ] 检查格式规范（标题层级、分类名称、日期格式）
-- [ ] **分类标题语言**：中文文件英文头 / 英文文件中文头 → Unreleased 与新版本 **FAIL**；仅历史已发布区块 **WARN（历史遗留）**
-- [ ] 检查内容质量（空版本、描述清晰度；空分类建议省略标题）
-- [ ] 检查双语文档**结构同构**（可判定）：
-  - 版本号集合一致
-  - 各版本日期一致
-  - 各版本分类集合一致（标题经中英映射后）
-  - 各（版本×分类）条目数一致
-  - 底部 link 的 version key 集合一致
-- [ ] 检查链接：能发现 `origin` 时核对 `tagPrefix` 与 compare/release URL；不能发现则 WARN 占位
-- [ ] 输出检查报告（参考 `references/output-template.md`）
-
-## W5: 语言模式切换（+lang）
-
-用于指定主语言，影响翻译方向：
-- `+lang zh`：主语言为中文，英文由中文翻译生成
-- `+lang en`：主语言为英文，中文由英文翻译生成
-
-执行步骤：
-- [ ] 将语言模式**落盘**到项目根 `.changelog-manager.json` 的 `primaryLang`（不存在则创建；默认 `zh`）
-- [ ] 在后续 `+add` 和 `+generate` 中应用该模式（主语言手写，从语言生成）
-- [ ] 输出当前语言模式与配置文件路径
-
-### 项目 sidecar：`.changelog-manager.json`
+### 项目配置 `.changelog-manager.json`（按需创建）
 
 ```json
 {
+  "bilingual": true,
   "primaryLang": "zh",
   "keepIssueLinks": false,
   "tagPrefix": "v",
@@ -143,11 +71,9 @@ trigger-when: 执行 +init / +add / +release / +generate / +check / +lang 任一
 ```
 
 | 字段 | 默认 | 含义 |
-|------|------|------|
-| `primaryLang` | `zh` | 翻译方向：主语言事实源，从语言生成 |
+| --- | --- | --- |
+| `bilingual` | 自动检测（新项目 `false`） | 是否同时维护 `CHANGELOG.en.md` |
+| `primaryLang` | `zh` | 双语模式下的事实源语言（`zh` 或 `en`） |
 | `keepIssueLinks` | `false` | `+generate` 是否保留 `(#123)` |
-| `tagPrefix` | `v` | 版本链接 / compare 的 tag 前缀 |
-| `keepMarkers` | `false` | 是否在条目尾写 `<!-- cm:hash -->` 供幂等 |
-
-- `+init` 可静默创建默认 sidecar。
-- 该文件可不提交（个人偏好）；存在则所有快捷命令优先读取。
+| `tagPrefix` | `v` | 底部链接与 compare URL 的 tag 前缀 |
+| `keepMarkers` | `false` | 是否在条目尾附 `<!-- cm:hash -->` 辅助幂等 |

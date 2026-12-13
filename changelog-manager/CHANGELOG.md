@@ -6,6 +6,24 @@
 
 ## [Unreleased]
 
+## 2.3.0 (2026-12-12)
+
+### 变更
+
+- **单语默认、双语自适应**：`+init` 与日常命令不再强迫所有项目同时维护 `CHANGELOG.en.md` 与 `.changelog-manager.json`——默认单语维护 `CHANGELOG.md`，检测到已有 `CHANGELOG.en.md`、用户显式要求双语或 sidecar 开启 `bilingual: true` 时自动双语同步并校验同构；`+lang` 新增 `single` / `bilingual` 显式切换。
+- **文档体系第一性收敛**：`SKILL.md` 压减至 57 行 / 4.2 KB（较 v2.2.0 200 行 / 11.1 KB 缩减 62%）；将 5 份重叠 references 合并去重为 `references/rules.md`（分类边界 + Git 提取幂等 + 双语分类头 SSOT）与 `references/templates.md`（中英最小标准骨架 + 关键输出契约），删除 170 行常识英汉词典与 5 套虚构项目范文。
+- **双语 README 对齐与版本化**：`README.md` 与 `README.en.md` 头部补齐版本声明（纳入版本一致性检查），补全英文版「How to Use」三列表与最新项目结构树。
+
+### 修复
+
+- 修复原 `git-extraction-rules.md` 中不可执行的 `git log --separator` 参数，改为合法的 `--pretty=format` 命令。
+- 消除内部 4 处分类头语言自相矛盾（原示范中出现中文条目配 `### Added`/`### Fixed`）与 `BREAKING:` 格式不统一（统一无 emoji 前缀）。
+- 修正 `SKILL.md` 中 Keep a Changelog 中文链接大小写错误（`zh-Cn` → `zh-CN`），修正 `trigger-test-set.md` 中多语言负例歧义。
+
+### 移除
+
+- 删除零消费者且滞后的 `examples/basic-usage.md` 及空 `examples/` 目录，删除已被合并的 5 份旧 references 文件。
+
 ## 2.2.0 (2026-11-16)
 
 ### 变更

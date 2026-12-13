@@ -11,7 +11,7 @@
 | [skill-workshop](skill-workshop/) | Agent Skill 全生命周期工作台：创建、评审、优化、重构、校验、打包 | `优化这个 skill：改完给我 Before/After` | v2.9.0 |
 | [vibe-buddy](vibe-buddy/) | AI 编程全过程的项目侧协作管理：AGENTS.md 契约、进度 / 交接 / 经验、开发类项目只读审查（全项目 / 变更集 / 安全）、档案体检与检索、发布契约 | `vibe-init` | v1.15.0 |
 | [git-manager](git-manager/) | Git 工作流安全护栏：分支、提交、合并按规范走，危险操作强制二次确认 | `帮我把这些修改提交成一个规范的 commit` | v1.3.3 |
-| [changelog-manager](changelog-manager/) | 按 Keep a Changelog 规范维护更新日志，可从 git 提交生成、支持双语 | `+add 新增了用户登录功能` | v2.2.0 |
+| [changelog-manager](changelog-manager/) | 按 Keep a Changelog 规范维护更新日志（单语默认、双语自适应），可从 git 提交提取与版本归档 | `+add 新增了用户登录功能` | v2.3.0 |
 | [shuxu](shuxu/) | 书序：为代码项目写 / 优化 README（默认中文、开源可配英文版），只写能溯源到清单文件与源码的事实，命令逐个标注是否已运行验证 | `帮我给这个项目写个 README / 优化我的项目 README` | v1.2.0 |
 | [shese](shese/) | 设色：审查并优化既有配色，也能只凭一句风格意图或一个名字/故事生成新配色，给出可读性判定、最小改动方案、命名主题导出与可直接看效果的场景预览页 | `帮我看这套深色主题晚上读着累不累；或：做一套安静的低彩度深色编辑器配色` | v1.2.1 |
 | [rea-pilot](rea-pilot/) | REA 接入领航：装好并连到自己的 Agent、装前体检、装前出计划等确认、三问验证真的连上、逆向选路、逆向反推防护 | `帮我装好 REA 并证明真的连上了` | v1.2.0 |

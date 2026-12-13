@@ -1,110 +1,70 @@
 # changelog-manager
 
-A project changelog maintenance assistant that helps developers record and manage notable changes for each version in a standardized way.
+<p align="center">
+  <img src="assets/banner.svg" alt="changelog-manager" width="100%">
+</p>
 
-## Features
+**v2.3.0** · A project changelog maintenance assistant following [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and [SemVer](https://semver.org/spec/v2.0.0.html) — **single-language by default, bilingual on demand**.
 
-- Based on [Keep a Changelog](https://keepachangelog.com/1.0.0/) specification
-- Semantic Versioning (SemVer) support
-- Auto-generate changelog from git commit history
-- Manual entry addition + version release archival
-- Standard compliance checking
+## Core Features
 
-## Quick Start
+- **Single-language default, adaptive bilingual**: Maintains `CHANGELOG.md` only for standard/private repos without forcing extra files; automatically syncs `CHANGELOG.en.md` and verifies structural isomorphism when a bilingual file already exists, is requested, or is enabled via `+lang bilingual`
+- **Read-only Git extraction & idempotent generation**: Filters commit noise via read-only `git log`, rewrites into human-readable entries, and deduplicates before writing — never runs `commit`, `tag`, or `push`
+- **Incremental logging & release archival**: `+add` appends to `[Unreleased]`; `+release` suggests a SemVer bump and archives the release
+- **Compliance checking**: `+check` audits format, ISO dates, category-heading language (Chinese headings in `CHANGELOG.md`, English in `CHANGELOG.en.md`), compare links, and bilingual parity
 
-### Initialize
+## How to Use
 
+| Capability / Scenario | One-line Approach | Example Prompt |
+| --- | --- | --- |
+| Initialize CHANGELOG | `+init` creates single-language `CHANGELOG.md` (or bilingual if requested) | `+init my-project` or `+init my-project (bilingual)` |
+| Add an entry to Unreleased | `+add` classifies and appends (syncs both files in bilingual mode) | `+add Added user login support` |
+| Release & archive Unreleased | `+release` suggests SemVer, fills date & compare links | `+release 1.2.0` |
+| Generate from Git history | `+generate` extracts read-only, deduplicates, previews before write | `+generate v1.0.0..v1.1.0` |
+| Check compliance | `+check` audits format, dates, heading language & bilingual parity | `+check` |
+| Switch language / mode | `+lang` switches `zh`/`en` or `single`/`bilingual` | `+lang bilingual` or `+lang en` |
+| Boundary: Git ops or dev logs | Out of scope | `Create a git tag and push it` (belongs to `git-manager`) |
+
+## Shortcuts
+
+| Command | Description |
+| --- | --- |
+| `+init` | Initialize a clean `[Unreleased]` skeleton (single-language by default; bilingual on request) |
+| `+add` | Classify and append a change entry to `[Unreleased]` |
+| `+release` | Confirm version, archive `[Unreleased]`, and update bottom links |
+| `+generate` | Read-only `git log` extraction with idempotent preview and confirmation |
+| `+check` | Read-only compliance check (includes bilingual structural parity when applicable) |
+| `+lang` | Switch primary language (`zh`/`en`) or mode (`single`/`bilingual`) |
+
+## Optional Sidecar (`.changelog-manager.json`)
+
+Not created by default for single-language `+init`; created on demand when enabling bilingual mode or custom options:
+
+```json
+{ "bilingual": true, "primaryLang": "zh", "keepIssueLinks": false, "tagPrefix": "v", "keepMarkers": false }
 ```
-+init my-project
-```
-
-Generate a standard CHANGELOG.md.
-
-### Daily Recording
-
-```
-+add added user login feature
-+add fixed slow homepage loading
-```
-
-Automatically classified and written to `[Unreleased]` section.
-
-### Release Version
-
-```
-+release 1.0.0
-```
-
-Archive `[Unreleased]` to new version, auto-fill date and links.
-
-### Generate from Git
-
-```
-+generate
-```
-
-Extract commits since last tag, filter noise, organize by category, preview and confirm before writing.
-
-### Check Compliance
-
-```
-+check
-```
-
-Check format, dates, categories, links, and output improvement suggestions.
-
-## Project sidecar
-
-Optional `.changelog-manager.json` (`+init` creates defaults): `primaryLang`, `keepIssueLinks`, `tagPrefix`, `keepMarkers`. Chinese changelog uses Chinese category headings; English file keeps English headings. `+generate` is idempotent.
-
-## Workflow
-
-```
-Daily Dev → +add to [Unreleased] → +release at publish → repeat
-```
-
-## Change Categories
-
-| Category | Purpose | Example |
-|----------|---------|---------|
-| Added | New features | GitHub OAuth login support |
-| Changed | Feature changes | Upgraded React 17 → 18 |
-| Deprecated | Soon to be removed | `legacyLogin()` removed in next version |
-| Removed | Already removed | Removed v1.x API |
-| Fixed | Bug fixes | Fixed Safari layout issues |
-| Security | Security improvements | Fixed XSS vulnerability |
-
-## Use Cases
-
-- Individual developers maintaining multiple projects
-- Open source projects writing release notes
-- Small teams without a dedicated release manager
-- Anyone who says "I'll write the changelog next time" and never does
 
 ## Project Structure
 
-```
+```text
 changelog-manager/
-├── SKILL.md                      # Skill definition
-├── CHANGELOG.md                  # Skill version history (repo convention)
-├── README.md                    # Chinese docs
-├── README.en.md                 # English docs
+├── SKILL.md                      # AI runtime entry (routing + hard rules)
+├── CHANGELOG.md                  # Skill version history
+├── README.md                     # Chinese documentation
+├── README.en.md                  # English documentation
 ├── assets/
+│   ├── banner.json
 │   └── banner.svg
-├── examples/
-│   └── basic-usage.md           # Basic usage examples
 └── references/
-    ├── classification-guide.md  # Detailed classification guide
-    ├── git-extraction-rules.md   # Git commit extraction rules
-    ├── bilingual-guide.md        # Bilingual guide (category-heading SSOT)
-    ├── output-template.md        # Output templates
-    ├── template-examples.md      # CHANGELOG template examples
-    └── trigger-test-set.md       # Trigger test set
+    ├── workflows.md              # 6-command workflows, adaptive language & fallbacks
+    ├── rules.md                  # Classification boundaries, Git extraction & bilingual SSOT
+    ├── templates.md              # Minimal skeletons & core output contracts
+    └── trigger-test-set.md       # Trigger regression test set
 ```
 
 ## Related Specifications
 
-- [Keep a Changelog](https://keepachangelog.com/1.0.0/)
+- [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 - [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - [Conventional Commits](https://www.conventionalcommits.org/)
 
