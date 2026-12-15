@@ -1,6 +1,7 @@
 ---
 name: rea-pilot
 description: "把 REA 装进用户助手并验证连接，再把用户意图路由到 REA MCP 工具直接调用，并负责工具面刷新、加固与回滚。Use when 用户问 REA 装没装、连没连上，想让 REA 直接查一个目标或做加固，或要更新、卸干净。"
+disable-model-invocation: true
 metadata:
   author: ErgeAIA
   version: "1.2.1"

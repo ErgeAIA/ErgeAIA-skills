@@ -1,6 +1,7 @@
 ---
 name: moxian
 description: "照出对话里没内化的默会知识缺口，落成认知卡并追加存档。Use when 用户说默现或 moxian、哪没懂、照一下没懂的，或想盘点这轮懂没懂。"
+disable-model-invocation: true
 metadata:
   author: ErgeAIA
   version: "0.3.1"

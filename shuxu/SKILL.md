@@ -1,6 +1,7 @@
 ---
 name: shuxu
 description: "为代码项目撰写或优化 README，默认中文主文件、开源补英文版，按 Standard Readme 组织，命令与事实可溯源。Use when 用户说写 README、优化 README、项目说明书、说明文档。"
+disable-model-invocation: true
 metadata:
   author: ErgeAIA
   version: "1.2.1"

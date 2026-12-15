@@ -1,6 +1,7 @@
 ---
 name: local-model-eval
 description: "评测本地部署模型（llama.cpp、LM Studio、Ollama 等 OpenAI 兼容端点）的四维能力并产出可交互 HTML 报告，也能评估本机硬件能跑的模型规模、量化与上下文档位。Use when 用户要测本地模型能力、对比两个量化或模型、验证量化掉点、跑 benchmark，或问这台机器能跑多大参数或哪个量化、要不要升级显存或内存。"
+disable-model-invocation: true
 metadata:
   author: ErgeAIA
   version: "1.0.3"

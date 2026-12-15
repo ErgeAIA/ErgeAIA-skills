@@ -1,6 +1,7 @@
 ---
 name: zuiti
 description: "为一条想回击的评论生成不带脏字、戳中逻辑破绽的体面回击（默认六风格各 1 条，指定风格给 3 条），附顶部未过审警示闸。Use when 用户说怼回去、回一句、文明炮台、要个嘴替。"
+disable-model-invocation: true
 metadata:
   author: ErgeAIA
   version: "0.5.0"
