@@ -4,6 +4,15 @@
 
 ---
 
+## v1.16.0 (2026-12-15)
+
+### 变更
+
+- **升级 `vibe-req` 为纯编码需求前置编译器并按需保留 EARS（`references/ears-clarify.md`、`SKILL.md`、`README.md`、`README.en.md`、`references/trigger-test-set.md`）**：
+  - 将「升维四问」（高手隐性边界 / 最原始事实源 / 具体测量与取证手段 / 外部客观验真）收敛为内部静默执行，**严禁在回复中输出大段前置分析**，直接交付最小充分、可直接交给 Coding Agent 执行的编码指令（`Goal` / `Current Context` / `Expected Result` / `Important Constraints` / `Acceptance` 全字段按需可选，高影响歧义收口为 `≤3` 条「待确认」）。
+  - 确立执行者自由度（`Executor Freedom`）边界：第 3 问仅约束取证、基线测量与验收门禁，不越界替下游决定具体代码拆分、状态管理或实现路径；EARS 五类句式保留为显式点名时的按需输出模式。
+  - 同步收敛与外部技能的分界表述，移除已归档外部技能名耦合与通用 Prompt 诊断瘦身越界职责。
+
 ## v1.15.0 (2026-12-12)
 
 ### 新增

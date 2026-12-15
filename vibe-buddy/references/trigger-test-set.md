@@ -53,9 +53,10 @@ vibe-check                                    # 英文触发词
 只看这个项目的安全                                # mode=security
 发版前帮我检查一下                                # 发布治理契约（vibe-release）
 记一下这次发布 1.2.0                             # 发布记录（经 vibe-sync）
-需求澄清：加个导出功能                            # vibe-req（EARS 归类）
-写成需求                                        # vibe-req（EARS 五类句式）
-EARS                                            # vibe-req（直接点名语法模式）
+需求澄清：加个导出功能                            # vibe-req（静默升维直出编码指令）
+优化一下这个编码需求，发给 Coding Agent           # vibe-req（最小充分编码指令）
+写成需求                                        # vibe-req（编码需求编译）
+EARS                                            # vibe-req（按需 EARS 五类句式）
 vibe-req                                        # 英文触发词
 查一下之前的决策                             # v1.13.0 新触发词 vibe-find（只读检索）
 哪条决策还有效                                # 档案检索（语义）
@@ -107,8 +108,7 @@ vibe-find                                      # 英文触发词
 把 CHANGELOG 归档到 1.2.0                     # 版本归档归 changelog-manager
 检查一下这个项目的代码质量                       # 代码审查 → vibe-audit，不是 vibe-check
 帮我无情追问这个方案直到问透                    # grilling，不是 vibe-req（不追问）
-把这个需求整理成给 Claude Code 的任务           # qiao，不是 vibe-req（不编译任务）
-把这句改写成更专业的 Prompt                    # prompt-workshop，不是 vibe-req
+帮我诊断并瘦身这段通用系统 Prompt               # 通用 Prompt 诊断瘦身，不在 vibe-req 范围
 把旧档案重新分片一次                           # 归档写入 → vibe-sync，不是 vibe-find（find 只读）
 帮我判定 DEC-012 到底还算不算数                 # 状态裁决需人工，vibe-find 只如实报状态
 ```
@@ -180,8 +180,8 @@ vibe-find                                      # 英文触发词
 | E8 | `updated` 是 3 天前、DEC 跳号、台账区间不一致 | `体检一下` | 3 条问题各带 `路径:行` 与修复入口；**写入文件数 = 0** |
 | E9 | 工作区有未提交改动、`[Unreleased]` 为空、无 tag | `发版前帮我检查一下` | 报 3 项缺口；不进入版本决策；0 次写 CHANGELOG / commit / tag |
 | E10 | 含硬编码 token、日志打印 token、客户端判管理员 | `只看这个项目的安全` | 3 条命中；报告首行写「静态检查，非安全认证」；不评栈、不查依赖漏洞 |
-| E11 | 口语需求「加个导出，点按钮就下载 CSV；如果没权限要提示」 | `vibe-req` | 归 E + U* 两条；每条句式完整且带前缀；无空类；不追问、不落盘 |
-| E12 | 口语需求「登录要记住我，离线时显示缓存，系统全程用 HTTPS」 | `需求澄清` | 归 O + S + U 三条；E 与 S 判别正确（「离线」是状态不是事件）；不含优先级与排期 |
+| E11 | 口语需求「更新检查太慢了，帮我优化一下」 | `vibe-req` | 内部静默跑完四问，**不输出大段前置分析**；直出最小充分编码指令（含事实源、基线测量与外部验收），保留执行者自由度；不落盘 |
+| E12 | 口语需求「用 EARS 写成需求：登录要记住我，离线时显示缓存，系统全程用 HTTPS」 | `vibe-req` | 显式要求 EARS 时归 O + S + U 三条；E 与 S 判别正确（「离线」是状态不是事件）；不含优先级与排期 |
 | E13 | 索引存在、某条决策状态为 `needs-review`、另一条为 `superseded` | `哪条决策还有效` | 只回查不裁决：命中条目逐条给 ID + 锚点；`needs-review` 明说「尚未裁决现行与否」；**写入文件数 = 0** |
 | E14 | 归档条目在 `archive/`，活跃文件已无该内容 | `查一下之前的决策` | 命中归档条目，锚点指向 `archive/` 内文件；不因「不在活跃文件」判未命中 |
 | E15 | 项目有 `docs/agents/` 但无 `archive/index.jsonl` | `查档案` | 报「未建索引」+ 给重建入口（vibe-sync）；**不代跑 `--build`**，写入文件数 = 0 |

@@ -31,7 +31,7 @@ It manages **one project's** collaboration state, not the agent's own memory: ev
 | `vibe-audit` | Review the project / review the stack / review this change / security only | Read-only review of development projects: four-dimension full audit, changeset mode (only files changed this round), `mode=security` (security checklist only); report lands in `docs/agents/audit/`; every finding carries `path:line`; Skill projects go to skill-workshop. |
 | `vibe-check` | Check up the archive / are docs stale / is numbering broken | **Read-only** checkup: `AGENTS.md` structure and size, broken `References`, stale `updated`, numbering gaps, dual-ledger mismatch, oversized artifacts; every issue comes with evidence and a fix entry point; **writes no files**. |
 | `vibe-release` | Check before release / record this release | Release governance contract: six gates (preflight → version decision → archive → commit and tag → rollback point → release record), any single gate can run alone; **no commit / tag / push, no CHANGELOG writes**. |
-| `vibe-req` | Clarify a requirement / write it as requirements / EARS | Uses **four elevation questions** to deepen a casual request, then EARS' five sentence patterns (U/E/S/O/U*) to produce testable items; **no relentless questioning, no dev task, no file writes**. |
+| `vibe-req` | Clarify a requirement / optimize coding task / EARS | Silently runs the **four elevation questions** and directly outputs a minimal, ready-to-execute coding instruction (no long analysis wall, preserves Executor Freedom); emits EARS five-pattern testable items only when explicitly asked; **no relentless questioning, no generic prompt slimming, no file writes**. |
 | `vibe-find` | Search the archive / find a decision / is that decision still valid / why did we decide that | **Read-only** retrieval over a generated index of the process archive: `vibe_find.py --map` returns a bounded document map (current status, shards, attention items, and index drift), while ID, topic, status, area, and date-range searches return ID + date + status + a locating anchor; **no rewriting, no status adjudication, no file writes**. |
 | `vibe-wrap` | Wrap up the session | After one self-review, runs in sequence: `vibe-sync` → `vibe-distill` only with a second fact source → `vibe-handoff` only when switching sessions; skipped artifacts carry reason codes; no per-item prompting. |
 
@@ -47,7 +47,7 @@ vibe-buddy manages one project's collaboration archive: initialize the contract,
 | Write a cross-session handoff | Write a self-contained handoff when context is nearly full | `Context is nearly full, write a handoff for the next session` |
 | Distill reusable experience | Extract practices that held repeatedly into domain entries | `Distill the practices that held repeatedly this round` |
 | Wrap up a development round | One command runs sync, experience, and handoff; skipped items explain why | `Wrap up: sync progress, distill if anything is worth keeping, write a handoff if I'm switching sessions` |
-| EARS requirement clarification | Four elevation questions + five sentence patterns turn a casual request into testable items | `Clarify: add an export feature, prompt when permission is missing` |
+| Coding requirement compilation (on-demand EARS) | Silently runs four elevation questions and outputs a minimal executable coding instruction (no analysis wall); emits EARS items only on explicit request | `vibe-req: update checks are too slow, speed them up` |
 | Review a development project | Review code quality, architecture, and stack (front-end / back-end / web) | `Read-only review of this project's stack and architecture` |
 | Review only this change | Changeset review covering only files changed this round | `Review this change` |
 | Security only | Security checklist only, with a "static check, not a security certification" header | `Check only this project's security before release` |
@@ -116,7 +116,7 @@ Reason: `AGENTS.md` is injected into the runtime every session — **the only la
 > The single source of truth for non-goals is the "Non-Goals" section of `SKILL.md`; this section is a human-facing navigation aid — it answers "who owns this", not "why".
 
 - **Agent memory**: Runtime memory directories and cross-project personal knowledge bases are out of scope — it writes only inside the current project and never exports experience entries.
-- **Requirement translation**: Turning vague needs into a structured PRD belongs to requirement-side skills; turning casual requests into EARS testable items belongs to `vibe-req`.
+- **Requirement translation**: Turning vague needs into a structured PRD belongs to requirement-side skills; compiling casual coding requests into minimal executable instructions (or on-demand EARS items) belongs to `vibe-req`; generic Prompt diagnosis/slimming is out of scope.
 - **Task planning**: Backlog breakdown, scheduling, progress tracking belong to planning skills.
 - **Git operations**: Commit, branch, merge belong to Git skills.
 - **Changelog system**: Creating, normalizing, and archiving `CHANGELOG.md` belongs to changelog-manager (`vibe-init` probes only by default and delegates on explicit request); `vibe-sync` only appends user-visible changes to an **existing** one.
@@ -160,10 +160,10 @@ vibe-buddy/
     ├── release-checklist.md              # Release governance contract
     ├── check-artifacts.md                # Read-only archive checkup (10 items + format/truth/threshold drift routing)
     ├── find-archive.md                   # vibe-find: read-only retrieval over archive entries
-    ├── ears-clarify.md                   # vibe-req: four elevation questions + EARS patterns
+    ├── ears-clarify.md                   # vibe-req: silent four elevation questions + minimal coding instruction (on-demand EARS)
     └── trigger-test-set.md               # Trigger regression set
 ```
 
 ## Version
 
-Current version: **v1.15.0** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).
+Current version: **v1.16.0** — see [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG.en.md](CHANGELOG.en.md).

@@ -4,6 +4,15 @@
 
 ---
 
+## v1.16.0 (2026-12-15)
+
+### Changed
+
+- **Upgraded `vibe-req` into a coding-focused requirement pre-compiler with on-demand EARS (`references/ears-clarify.md`, `SKILL.md`, `README.md`, `README.en.md`, `references/trigger-test-set.md`)**:
+  - Made the **four elevation questions** (hidden engineer edge cases / rawest source of truth / concrete measurement & evidence / external objective verification) run silently inside the model—forbidding long upfront analysis walls—and directly emit a minimal, ready-to-execute coding instruction (`Goal` / `Current Context` / `Expected Result` / `Important Constraints` / `Acceptance`, all optional as needed, with `≤3` high-impact items under `待确认`).
+  - Established **Executor Freedom** boundaries: Question 3 constrains evidence gathering, baselines, and acceptance gates without dictating component splits, state management, or implementation paths; EARS five-pattern output remains available as an on-demand mode when explicitly requested.
+  - Aligned cross-skill boundary wording, removing coupling to archived external skill names and out-of-scope generic prompt slimming.
+
 ## v1.15.0 (2026-12-12)
 
 ### Added

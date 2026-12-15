@@ -1,9 +1,9 @@
 ---
 name: vibe-buddy
-description: "固化项目协作契约、进度与跨会话交接，产出开发项目只读审查、档案体检、档案检索与 EARS 需求澄清结论。Use when 用户说初始化项目、生成 AGENTS.md、同步进度、把踩的坑记下来、写交接文档、经验蒸馏、审查项目、审这次改动、只看安全、发版前检查、体检档案、查档案、找决策、哪条决策还有效、需求澄清、写成需求、EARS 或收尾，或直呼 vibe- 命令。"
+description: "固化项目协作契约、进度与跨会话交接，产出开发项目只读审查、档案体检、档案检索与编码需求编译（按需 EARS）。Use when 用户说初始化项目、生成 AGENTS.md、同步进度、把踩的坑记下来、写交接文档、经验蒸馏、审查项目、审这次改动、只看安全、发版前检查、体检档案、查档案、找决策、哪条决策还有效、需求澄清、优化需求、写成需求、EARS 或收尾，或直呼 vibe- 命令。"
 metadata:
   author: ErgeAIA
-  version: "1.15.0"
+  version: "1.16.0"
 ---
 
 # vibe-buddy
@@ -32,12 +32,12 @@ metadata:
 | 从已沉淀事实提炼跨项目可复用规则 | 经验蒸馏 / 提炼可复用经验 / `vibe-distill` | `references/distill-experience.md` |
 | 开发类项目代码/架构/技术栈只读审查（含变更集 / 安全模式） | 审查项目 / 审这次改动 / 只看安全 / `vibe-audit` | `references/audit-project.md` + `references/audit-checklist.md` |
 | 发版前六步闸、定版本依据、记发布与回滚点 | 准备发版 / 发版前检查 / 记发布 / `vibe-release` | `references/release-checklist.md`（只持契约，仅只读 Git 核对） |
-| 把口语需求归类为可测试 EARS 条目 | 需求澄清 / 写成需求 / EARS / `vibe-req` | `references/ears-clarify.md`（不落盘、最多 3 问） |
+| 把口语编码需求静默升维为最小充分指令（按需 EARS） | 需求澄清 / 优化需求 / 写成需求 / EARS / `vibe-req` | `references/ears-clarify.md`（直出指令、不落盘、最多 3 问） |
 | 只读体检协作档案健康度（过期 / 断号 / 台账 / 阈值） | 体检 / 检查项目档案 / `vibe-check` | `references/check-artifacts.md`（只读） |
 | 只读检索归档与活跃条目（ID / 主题 / 状态 / 领域） | 查档案 / 找决策 / 哪条还有效 / `vibe-find` | `references/find-archive.md`（只读） |
 | 一轮开发收尾（同步 + 蒸馏 + 交接） | 收尾 / 会话收尾 / `vibe-wrap` | 自审后按 triage 串行执行 `vibe-sync` → `vibe-distill` → `vibe-handoff` |
 
-- **对象分流与只读探针**：`vibe-check` 查档案健康，`vibe-find` 查档案内容，`vibe-audit` 查代码，`vibe-req` 做 EARS（追问归 `grilling`，任务编译归 `qiao`）。遇裸调或「检查一下这个项目」等模糊意图，优先跑 `scripts/vibe_find.py --context` 给 1–3 条信号建议（不自动执行）；查会话状态地图用 `vibe_find.py --map`（只读、不建索引）。
+- **对象分流与只读探针**：`vibe-check` 查档案健康，`vibe-find` 查档案内容，`vibe-audit` 查代码，`vibe-req` 直出编码指令或按需 EARS（无休止追问归 `grilling`）。遇裸调或「检查一下这个项目」等模糊意图，优先跑 `scripts/vibe_find.py --context` 给 1–3 条信号建议（不自动执行）；查会话状态地图用 `vibe_find.py --map`（只读、不建索引）。
 - **`vibe-wrap` 验收**：自审四行全、应写落盘且 `updated` 为当日、跳过项带原因码、停顿 ≤1 次且仅限高风险。
 
 ### 2. 全局硬红线
@@ -102,5 +102,5 @@ metadata:
 ## 非目标
 
 - 不拆任务、不排期、不写 PRD、不写代码/重构、不跑构建与测试；发布只持契约与记录，不执行 commit/tag/push。
-- 不代写 `README.md` / `CHANGELOG.md` / `.gitignore`；不评审 Skill 项目（转 `skill-workshop`）；不做无休止追问（`grilling`）或开发任务编译（`qiao`）。
+- 不代写 `README.md` / `CHANGELOG.md` / `.gitignore`；不评审 Skill 项目（转 `skill-workshop`）；不做无休止追问（`grilling`）或通用 Prompt 诊断瘦身。
 - 不读写 Agent 运行时记忆、跨项目个人知识库或外部仓库；不提供「接管汇报」触发词（由目标项目 `AGENTS.md` 自动承担）。
