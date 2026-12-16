@@ -1,5 +1,7 @@
 # 图意 · Tuyi
 
+![tuyi](assets/banner.svg)
+
 > 图意者，辨图之所指，定其位而择其形。徽章之选，先明其意，而后取象。
 
 > **版本：1.2.1** ｜ 版本记录见 [CHANGELOG.md](./CHANGELOG.md)（顶部即最新）。

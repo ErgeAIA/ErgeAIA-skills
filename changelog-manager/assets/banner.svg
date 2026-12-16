@@ -1,39 +1,328 @@
-<svg width="1200" height="400" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+<svg id="artboard" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">changelog-manager · Keep a Changelog + SemVer 更新日志治理 · 单语默认与双语同构</title>
+  <desc id="desc">从 git 提交只读提取、过滤开发流水噪音并幂等归档，单语默认轻量维护、双语结构严格对齐</desc>
   <defs>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap');
-    </style>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffe9dc" stroke-opacity="0.035" stroke-width="1"/>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#090706" flood-opacity="0.45"/>
+    </filter>
+    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="180" cy="60" r="980">
+      <stop offset="0" stop-color="#F2570F" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#F2570F" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#F2570F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A231E"/>
     </pattern>
+    <marker id="arrow-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#F2570F"/>
+    </marker>
+    <marker id="arrow-branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#C2460B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#E8A84C"/>
+    </marker>
+    <g id="node-brand">
+      <circle cx="0" cy="0" r="14" fill="#F2570F" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#F2570F" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#F2570F"/>
+    </g>
+    <g id="node-amber">
+      <circle cx="0" cy="0" r="14" fill="#E8A84C" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#E8A84C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#E8A84C"/>
+    </g>
   </defs>
-  <rect width="1200" height="400" fill="#1a0f0c"/>
-  <rect width="1200" height="400" fill="url(#grid)"/>
-  <rect x="0" y="0" width="1200" height="6" fill="#F26A1B"/>
-  <rect x="60" y="294" width="3" height="56" fill="#F26A1B"/>
-  <rect x="60" y="347" width="56" height="3" fill="#F26A1B"/>
-  <text x="80" y="88" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#F26A1B">AGENT SKILL · CHANGELOG AUTOMATION</text>
-  <text x="80" y="178" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="68" font-weight="900" fill="#ffe9dc" letter-spacing="-2">changelog-manager</text>
-  <text x="80" y="212" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" letter-spacing="4" fill="#c08a6e">CHANGELOG · KEEP A CHANGELOG + SEMVER</text>
-  <text x="80" y="252" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="24" font-weight="700" fill="#e6b49a" letter-spacing="1">中英双语同步的版本变更日志助手</text>
-  <text x="80" y="284" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#e6b49a">+init<tspan font-weight="400" fill="#F26A1B"> · </tspan>+add<tspan font-weight="400" fill="#F26A1B"> · </tspan>+release<tspan font-weight="400" fill="#F26A1B"> · </tspan>+generate<tspan font-weight="400" fill="#F26A1B"> · </tspan>+check</text>
-  <text x="80" y="312" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="14" font-weight="400" fill="#c08a6e" letter-spacing="0.3"><tspan font-weight="700" fill="#F26A1B">6</tspan> 类变更 · 中英双语同步 · <tspan font-weight="700" fill="#F26A1B">Git</tspan> 提交生成 · <tspan font-weight="700" fill="#F26A1B">v2.0.1</tspan></text>
-  <text x="80" y="370" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#c08a6e" letter-spacing="0.3">Keep a Changelog 1.0.0 · Semantic Versioning 2.0.0</text>
-  <text x="890" y="108" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#F26A1B">RELEASE PIPELINE</text>
-  <rect x="890" y="132" width="258" height="38" rx="4" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-  <text x="906" y="155" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" fill="#F26A1B">01</text>
-  <text x="932" y="155" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#e6b49a">+add<tspan font-family="'Noto Serif SC', 'Source Han Serif', serif" font-weight="400" fill="#c08a6e"> 记录变更</tspan></text>
-  <rect x="1019" y="170" width="1" height="8" fill="#c08a6e" opacity="0.5"/>
-  <rect x="890" y="178" width="258" height="38" rx="4" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-  <text x="906" y="201" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" fill="#c23e12">02</text>
-  <text x="932" y="201" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#e6b49a">[Unreleased]<tspan font-family="'Noto Serif SC', 'Source Han Serif', serif" font-weight="400" fill="#c08a6e"> 暂存</tspan></text>
-  <rect x="1019" y="216" width="1" height="8" fill="#c08a6e" opacity="0.5"/>
-  <rect x="890" y="224" width="258" height="38" rx="4" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-  <text x="906" y="247" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" fill="#8a4a2e">03</text>
-  <text x="932" y="247" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#e6b49a">+release<tspan font-family="'Noto Serif SC', 'Source Han Serif', serif" font-weight="400" fill="#c08a6e"> 归档版本</tspan></text>
-  <rect x="1019" y="262" width="1" height="8" fill="#c08a6e" opacity="0.5"/>
-  <rect x="890" y="270" width="258" height="38" rx="4" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-  <text x="906" y="293" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" fill="#5a4038">04</text>
-  <text x="932" y="293" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#e6b49a">CHANGELOG<tspan font-family="'Noto Serif SC', 'Source Han Serif', serif" font-weight="400" fill="#c08a6e"> 双语产出</tspan></text>
-  <text x="890" y="326" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="10" font-weight="500" letter-spacing="1" fill="#ffe9dc">日常开发 → 追加 → 归档 → 循环</text>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif; }
+    .font-mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    .eyebrow { font-size: 20px; font-weight: 800; fill: #F2570F; letter-spacing: 0.4px; }
+    .hero-title { font-size: 36px; font-weight: 800; fill: #F3ECE2; letter-spacing: -0.3px; }
+    .hero-sub { font-size: 15px; fill: #C5BBB0; }
+    .stage-label { font-size: 12.5px; font-weight: 700; fill: #F2570F; letter-spacing: 0.8px; }
+    .card-bg { fill: #241F1B; stroke: #3A322B; stroke-width: 1.2; }
+    .card-dashed { fill: #201A15; stroke: #6E522B; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .pill-brand-bg { fill: #F2570F; }
+    .pill-brand-txt { font-size: 11.8px; font-weight: 700; fill: #171614; }
+    .pill-amber-bg { fill: #382A17; stroke: #6E522B; stroke-width: 0.9; }
+    .pill-amber-txt { font-size: 11.8px; font-weight: 700; fill: #E8A84C; }
+    .tag-muted { font-size: 11px; fill: #9A8F84; }
+    .card-h { font-size: 14.5px; font-weight: 700; fill: #F3ECE2; }
+    .card-p { font-size: 11.8px; fill: #C5BBB0; }
+    .artifact-bg { fill: #2E2823; stroke: #3F3730; stroke-width: 0.8; }
+    .artifact-txt { font-size: 10.6px; fill: #F3B765; font-weight: 600; }
+    .prompt-bg { fill: #181411; stroke: #362E28; stroke-width: 1; }
+    .prompt-txt { font-size: 10.6px; fill: #EAE2D6; }
+    .prompt-note { font-size: 10.6px; fill: #9A8F84; }
+    .edge-main { fill: none; stroke: #F2570F; stroke-width: 2.2; stroke-linecap: butt; }
+    .edge-branch { fill: none; stroke: #C2460B; stroke-width: 1.85; stroke-linecap: butt; }
+    .edge-side { fill: none; stroke: #E8A84C; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: butt; }
+    .flow-pulse { fill: none; stroke: #FF9D6C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 24; opacity: 0.8; animation: pulse-flow 1.6s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -30; } }
+    .edge-label-bg { fill: #2E2823; stroke: #4A3D34; stroke-width: 0.9; }
+    .edge-label { font-size: 11px; font-weight: 600; fill: #F3ECE2; }
+  </style>
+
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="#16120E"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="url(#heroGlow)"/>
+  <rect x="0" y="0" width="1600" height="5" fill="#F2570F"/>
+  <rect x="16" y="16" width="1568" height="1168" rx="14" fill="url(#paper-dots)" stroke="#332C26" stroke-width="1.2"/>
+
+  <g transform="translate(48, 38)">
+    <g stroke="#F2570F" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 1) scale(1.05)">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+      <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+    </g>
+    <text x="34" y="22" class="font-sans eyebrow">02 · changelog-manager</text>
+    <rect x="294" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="327" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v2.3.0</text>
+    <text x="374" y="20" class="font-sans" font-size="14" fill="#A69B90">Keep a Changelog + SemVer 更新日志治理 · 单语默认与双语同构</text>
+
+    <text x="0" y="68" class="font-serif hero-title">让版本演进记录彻底<tspan fill="#F2570F">零噪音</tspan>且双语同构</text>
+    <text x="0" y="96" class="font-sans hero-sub">从 git 提交只读提取、过滤开发流水噪音并幂等归档，单语默认轻量维护、双语结构严格对齐</text>
+
+    <rect x="0" y="112" width="912" height="38" rx="10" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="16" y="136" class="font-sans" font-size="13.8">
+      <tspan fill="#F2570F" font-weight="700">标准交付：</tspan>
+      <tspan fill="#F3ECE2" font-weight="600">CHANGELOG.md（中文六分类） + CHANGELOG.en.md（双语自适应同构） + 幂等预览与六维规范体检报告</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(980, 38)">
+    <rect x="0" y="0" width="572" height="150" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="18" y="26" class="font-sans" font-size="13" font-weight="700" fill="#E8A84C">输入 → 处理 → 输出 · 核心机制</text>
+    <text x="18" y="52" class="font-sans" font-size="13.5" font-weight="600">
+      <tspan fill="#A69B90">输入：</tspan><tspan fill="#F3ECE2">Git 历史 / 变更描述</tspan>
+      <tspan fill="#F2570F">  ▸  </tspan>
+      <tspan fill="#A69B90">处理：</tspan><tspan fill="#F3ECE2">只读提取 · 过滤噪音 · 幂等去重</tspan>
+    </text>
+    <text x="18" y="76" class="font-sans" font-size="13.8" font-weight="700">
+      <tspan fill="#A69B90">输出：</tspan><tspan fill="#F3B765">人读级 Keep a Changelog（单语/双语同构）</tspan>
+    </text>
+    <line x1="18" y1="92" x2="554" y2="92" stroke="#332C26" stroke-width="1"/>
+    <line x1="18" y1="120" x2="52" y2="120" class="edge-main" marker-end="url(#arrow-brand)"/>
+    <text x="60" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">主线流向</text>
+    <line x1="146" y1="120" x2="180" y2="120" class="edge-branch" marker-end="url(#arrow-branch)"/>
+    <text x="188" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">条件 / 并行分支</text>
+    <line x1="336" y1="120" x2="370" y2="120" class="edge-side" marker-end="url(#arrow-amber)"/>
+    <text x="378" y="124" class="font-sans" font-size="12.5" fill="#E8A84C">只读探针 / 门禁校验</text>
+  </g>
+
+  <g transform="translate(48, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#3B1E18" stroke="#6E3328" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FF8A75">旧痛点</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" fill="#C5BBB0">直接把 git log 当更新日志充斥 merge/style/hash 噪音；中英文分类头混用；重复生成导致条目翻倍。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">硬核解法</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">剥离 commit 前缀与噪音，强制中英分类头语言隔离，同一 range 二次生成 0 重复，绝不越权写 git。</text>
+  </g>
+
+  <g transform="translate(810, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">适用主场</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">开源与业务仓库的日常变更追加（+add）、发版归档（+release）、从 git 补建日志（+generate）与体检。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#382A17" stroke="#6E522B" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#E8A84C">严格边界</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" fill="#C5BBB0">Git 提交/打 tag/推送→git-manager · 会话流水进度→vibe-buddy · 绝不执行 git write 命令。</text>
+  </g>
+
+  <line x1="48" y1="298" x2="1552" y2="298" stroke="#332C26" stroke-width="1"/>
+  <text x="213.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 01 · 初始化与语言模式</text>
+  <text x="604.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 02 · 变更录入与历史提取</text>
+  <text x="995.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 03 · 发版归档与规范体检</text>
+  <text x="1386.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 04 · 职责边界与交付闭环</text>
+
+  <line x1="409" y1="308" x2="409" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="800" y1="308" x2="800" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1191" y1="308" x2="1191" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <path d="M 213.5 690 L 213.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 379 490 L 434 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 379 490 L 430 490" class="flow-pulse"/>
+  <path d="M 379 880 C 402 880, 402 574, 412 574 L 434 574" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 604.5 690 L 604.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 770 490 L 825 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 770 490 L 821 490" class="flow-pulse"/>
+  <path d="M 770 564 C 798 564, 798 880, 806 880 L 825 880" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 995.5 580 L 995.5 597" class="edge-side" marker-end="url(#arrow-amber)"/>
+  <path d="M 1161 490 L 1216 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 1161 880 C 1188 880, 1188 574, 1196 574 L 1216 574" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1386.5 690 L 1386.5 717" class="edge-main" marker-end="url(#arrow-brand)"/>
+
+  <rect x="159.5" y="695" width="108" height="20" rx="5" class="edge-label-bg"/>
+  <text x="213.5" y="709" text-anchor="middle" class="font-sans edge-label">双语场景自动对齐</text>
+  <rect x="550.5" y="695" width="108" height="20" rx="5" class="edge-label-bg"/>
+  <text x="604.5" y="709" text-anchor="middle" class="font-sans edge-label">批量扫历史用提取</text>
+
+  <use href="#node-brand" x="213.5" y="340"/>
+  <g transform="translate(48, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">+init</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">入口 · 单语默认零污染</text>
+    <text x="16" y="62" class="font-sans card-h">创建只含 [Unreleased] 的标准骨架</text>
+    <text x="16" y="87" class="font-sans card-p">1. 默认仅生成单语 CHANGELOG.md，轻量无负担</text>
+    <text x="16" y="108" class="font-sans card-p">2. 不静默创建 .changelog-manager.json 配置</text>
+    <text x="16" y="129" class="font-sans card-p">3. 检测到已有文件或 VERSION.md 必停确认</text>
+    <text x="16" y="150" class="font-sans card-p">4. 无 git 仓库时自动降级纯手动模式运行</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">落盘: CHANGELOG.md（含 [Unreleased] 锚点）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"+init 初始化更新日志"</text>
+    <text x="26" y="273" class="font-mono prompt-txt">"帮我建立规范的 CHANGELOG"</text>
+    <text x="26" y="293" class="font-sans prompt-note">覆盖已有更新日志前强制 CHECKPOINT 确认</text>
+  </g>
+  <use href="#node-brand" x="213.5" y="732"/>
+  <g transform="translate(48, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">+lang</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">分支 · 单双语模式自适应</text>
+    <text x="16" y="62" class="font-sans card-h">单语默认 · 双语结构严格同构</text>
+    <text x="16" y="87" class="font-sans card-p">1. 检测到 CHANGELOG.en.md 自动开启双语同步</text>
+    <text x="16" y="108" class="font-sans card-p">2. 支持切换主语言（zh/en）或 single/bilingual</text>
+    <text x="16" y="129" class="font-sans card-p">3. 双语模式下版本号、日期、分类与条目数全同构</text>
+    <text x="16" y="150" class="font-sans card-p">4. 强制中英文分类头分离，严禁混写英文头</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">同步: CHANGELOG.md ↔ CHANGELOG.en.md</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"+lang bilingual 开启中英双语更新日志"</text>
+    <text x="26" y="273" class="font-sans prompt-note">中文用 新增/修复，英文用 Added/Fixed</text>
+    <text x="26" y="293" class="font-sans prompt-note">底部版本 diff 对比链接双语同步维护</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="340"/>
+  <g transform="translate(439, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">+add</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">常态 · 面向使用者转写</text>
+    <text x="16" y="62" class="font-sans card-h">归入标准六分类并重写为人读语言</text>
+    <text x="16" y="87" class="font-sans card-p">1. 严格归入 新增/变更/弃用/移除/修复/安全</text>
+    <text x="16" y="108" class="font-sans card-p">2. 去掉 feat: 等提交前缀，只写外部可见变化</text>
+    <text x="16" y="129" class="font-sans card-p">3. 破坏性变更归入变更并统一以 BREAKING: 开头</text>
+    <text x="16" y="150" class="font-sans card-p">4. 分类存在明显歧义时先停下确认再写入</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">写入: [Unreleased] 对应分类区块</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"+add 新增导出 Markdown 为 PDF 功能"</text>
+    <text x="26" y="273" class="font-mono prompt-txt">"把刚才修复的登录超时记进更新日志"</text>
+    <text x="26" y="293" class="font-sans prompt-note">跳过内部重构、格式化与 CI 流水账</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="732"/>
+  <g transform="translate(439, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="85" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="58.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">+generate</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">分支 · 只读提取与幂等去重</text>
+    <text x="16" y="62" class="font-sans card-h">扫描 git log 过滤噪音并幂等预览</text>
+    <text x="16" y="87" class="font-sans card-p">1. 仅调只读 git log，过滤 merge/style/CI 噪音</text>
+    <text x="16" y="108" class="font-sans card-p">2. 归一化去重：同一 range 二次执行 0 条新增</text>
+    <text x="16" y="129" class="font-sans card-p">3. 先展示待写入与已跳过统计预览，确认才落盘</text>
+    <text x="16" y="150" class="font-sans card-p">4. 保留 perf 性能改进并自动归入「变更」分类</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">预览: 待写入条数 + 已跳过噪音计数</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"+generate 从上次 tag 到现在的提交生成日志"</text>
+    <text x="26" y="273" class="font-sans prompt-note">预览确认后才写入文件，杜绝重复条目</text>
+    <text x="26" y="293" class="font-sans prompt-note">绝不越权执行 git commit / tag / push</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="340"/>
+  <g transform="translate(830, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">+release</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">收口 · SemVer 版本归档</text>
+    <text x="16" y="62" class="font-sans card-h">建议版本号 · 切分正式版本节</text>
+    <text x="16" y="87" class="font-sans card-p">1. 汇总 [Unreleased] 内容给出 SemVer 升版建议</text>
+    <text x="16" y="108" class="font-sans card-p">2. 展示归档摘要并等待用户确认最终版本号</text>
+    <text x="16" y="129" class="font-sans card-p">3. 切分带 YYYY-MM-DD 的正式版本并保留未发布区</text>
+    <text x="16" y="150" class="font-sans card-p">4. 自动更新文末全部版本的 GitHub 对比链接</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">归档: ## [vX.Y.Z] - YYYY-MM-DD</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"+release 归档当前未发布内容为 2.3.0"</text>
+    <text x="26" y="273" class="font-sans prompt-note">撤回问题版本支持标注 [YANKED]</text>
+    <text x="26" y="293" class="font-sans prompt-note">只改 CHANGELOG 文件，不代打 Git tag</text>
+  </g>
+  <use href="#node-amber" x="995.5" y="732"/>
+  <g transform="translate(830, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-dashed"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-amber-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-amber-txt">+check</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">只读体检 · 六维合规审查</text>
+    <text x="16" y="62" class="font-sans card-h">零写入核查格式、语言与双语同构</text>
+    <text x="16" y="87" class="font-sans card-p">1. 核查 [Unreleased] 保留与 ISO 8601 日期格式</text>
+    <text x="16" y="108" class="font-sans card-p">2. 检查中文文件是否混入英文分类头或 commit 哈希</text>
+    <text x="16" y="129" class="font-sans card-p">3. 校验文末版本对比链接键名与格式完整性</text>
+    <text x="16" y="150" class="font-sans card-p">4. 双语模式下逐节比对版本、分类与条目数同构</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">输出: 只读合规体检报告（零文件写入）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"+check 检查更新日志格式和双语是否对齐"</text>
+    <text x="26" y="273" class="font-sans prompt-note">修改已发布历史版本前必先说明原因等确认</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="340"/>
+  <g transform="translate(1221, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="97" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="64.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">Git 只读铁律</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">护栏一 · 绝不越权写仓库</text>
+    <text x="16" y="62" class="font-sans card-h">只读取证 · Git 写操作交 git-manager</text>
+    <text x="16" y="87" class="font-sans card-p">1. 仅允许只读 git log / describe / remote</text>
+    <text x="16" y="108" class="font-sans card-p">2. 严禁代执行 git add / commit / tag / push</text>
+    <text x="16" y="129" class="font-sans card-p">3. 写文件仅限当前调用方项目目录，绝不跨仓</text>
+    <text x="16" y="150" class="font-sans card-p">4. 发版前配合 vibe-release 做六步闸版本核验</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">白名单: git log / describe / remote（只读）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">协作分工：</text>
+    <text x="26" y="253" class="font-sans prompt-note">写 CHANGELOG 找 changelog-manager</text>
+    <text x="26" y="273" class="font-sans prompt-note">打 tag 与推送分支交 git-manager</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="732"/>
+  <g transform="translate(1221, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">内容去噪契约</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">护栏二 · 面向用户而非开发者</text>
+    <text x="16" y="62" class="font-sans card-h">对外行为变化 vs 内部开发流水</text>
+    <text x="16" y="87" class="font-sans card-p">1. 更新日志只记录影响使用者外部行为的变更</text>
+    <text x="16" y="108" class="font-sans card-p">2. 逐会话开发流水与踩坑归 vibe-buddy 沉淀</text>
+    <text x="16" y="129" class="font-sans card-p">3. 交付前自动复检语言分离、日期与双语同构</text>
+    <text x="16" y="150" class="font-sans card-p">4. 确保每条记录不经二次润色即可直接发版</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">准则: 外部行为进日志 · 过程流水进 docs/agents</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">防膨胀原则：</text>
+    <text x="26" y="253" class="font-sans prompt-note">拒绝逐会话往 CHANGELOG 堆流水账</text>
+    <text x="26" y="273" class="font-sans prompt-note">发版时一次性归档清晰可读的版本演进</text>
+  </g>
+
+  <g transform="translate(48, 1096)">
+    <rect x="0" y="0" width="1504" height="74" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.2"/>
+    <text x="20" y="28" class="font-sans" font-size="14.5">
+      <tspan fill="#A69B90" font-weight="700">安装 ▸ </tspan>
+      <tspan class="font-mono" fill="#E8A84C" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill changelog-manager</tspan>
+    </text>
+    <text x="1484" y="28" text-anchor="end" class="font-mono" font-size="13" fill="#9A8F84">GitHub · ErgeAIA/ErgeAIA-skills</text>
+    <line x1="20" y1="40" x2="1484" y2="40" stroke="#302923" stroke-width="1"/>
+    <text x="20" y="62" class="font-sans" font-size="13.2" fill="#A69B90" font-weight="700">用法</text>
+    <rect x="56" y="48" width="3" height="17" rx="1.5" fill="#F2570F"/>
+    <text x="69" y="62" class="font-sans" font-size="13.2" font-weight="700" fill="#F3ECE2">+init 建骨架 → 日常 +add 记变更或 +generate 扫 git 历史 → 发版 +release 归档定版 → +check 验同构</text>
+    <a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none">
+      <text x="1484" y="63" text-anchor="end" class="font-sans" font-size="16" font-weight="900" fill="#F2570F">B站·宝藏二哥AIA</text>
+    </a>
+  </g>
 </svg>

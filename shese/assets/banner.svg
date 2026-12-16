@@ -1,0 +1,323 @@
+<svg id="artboard" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">shese · 场景驱动的视觉可读性审查、最小改动优化与命名主题生成器</title>
+  <desc id="desc">告别玄学调色——在 OKLCH 空间结合 APCA 字号字重矩阵、Alpha 沿链合成与三类色觉模拟给出可验证结论</desc>
+  <defs>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#090706" flood-opacity="0.45"/>
+    </filter>
+    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="180" cy="60" r="980">
+      <stop offset="0" stop-color="#F2570F" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#F2570F" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#F2570F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A231E"/>
+    </pattern>
+    <marker id="arrow-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#F2570F"/>
+    </marker>
+    <marker id="arrow-branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#C2460B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#E8A84C"/>
+    </marker>
+    <g id="node-brand">
+      <circle cx="0" cy="0" r="14" fill="#F2570F" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#F2570F" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#F2570F"/>
+    </g>
+    <g id="node-amber">
+      <circle cx="0" cy="0" r="14" fill="#E8A84C" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#E8A84C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#E8A84C"/>
+    </g>
+  </defs>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif; }
+    .font-mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    .eyebrow { font-size: 20px; font-weight: 800; fill: #F2570F; letter-spacing: 0.4px; }
+    .hero-title { font-size: 36px; font-weight: 800; fill: #F3ECE2; letter-spacing: -0.3px; }
+    .hero-sub { font-size: 15px; fill: #C5BBB0; }
+    .stage-label { font-size: 12.5px; font-weight: 700; fill: #F2570F; letter-spacing: 0.8px; }
+    .card-bg { fill: #241F1B; stroke: #3A322B; stroke-width: 1.2; }
+    .card-dashed { fill: #201A15; stroke: #6E522B; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .pill-brand-bg { fill: #F2570F; }
+    .pill-brand-txt { font-size: 11.8px; font-weight: 700; fill: #171614; }
+    .pill-amber-bg { fill: #382A17; stroke: #6E522B; stroke-width: 0.9; }
+    .pill-amber-txt { font-size: 11.8px; font-weight: 700; fill: #E8A84C; }
+    .tag-muted { font-size: 11px; fill: #9A8F84; }
+    .card-h { font-size: 14.5px; font-weight: 700; fill: #F3ECE2; }
+    .card-p { font-size: 11.8px; fill: #C5BBB0; }
+    .artifact-bg { fill: #2E2823; stroke: #3F3730; stroke-width: 0.8; }
+    .artifact-txt { font-size: 10.6px; fill: #F3B765; font-weight: 600; }
+    .prompt-bg { fill: #181411; stroke: #362E28; stroke-width: 1; }
+    .prompt-txt { font-size: 10.6px; fill: #EAE2D6; }
+    .prompt-note { font-size: 10.6px; fill: #9A8F84; }
+    .edge-main { fill: none; stroke: #F2570F; stroke-width: 2.2; stroke-linecap: butt; }
+    .edge-branch { fill: none; stroke: #C2460B; stroke-width: 1.85; stroke-linecap: butt; }
+    .edge-side { fill: none; stroke: #E8A84C; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: butt; }
+    .flow-pulse { fill: none; stroke: #FF9D6C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 24; opacity: 0.8; animation: pulse-flow 1.6s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -30; } }
+    .edge-label-bg { fill: #2E2823; stroke: #4A3D34; stroke-width: 0.9; }
+    .edge-label { font-size: 11px; font-weight: 600; fill: #F3ECE2; }
+  </style>
+
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="#16120E"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="url(#heroGlow)"/>
+  <rect x="0" y="0" width="1600" height="5" fill="#F2570F"/>
+  <rect x="16" y="16" width="1568" height="1168" rx="14" fill="url(#paper-dots)" stroke="#332C26" stroke-width="1.2"/>
+
+  <g transform="translate(48, 38)">
+    <g stroke="#F2570F" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 1) scale(1.05)">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+      <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+    </g>
+    <text x="34" y="22" class="font-sans eyebrow">08 · shese</text>
+    <rect x="165" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="198" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.2</text>
+    <text x="245" y="20" class="font-sans" font-size="14" fill="#A69B90">场景驱动的视觉可读性审查、最小改动优化与命名主题生成器</text>
+
+    <text x="0" y="68" class="font-serif hero-title">让每一套配色读得<tspan fill="#F2570F">舒服</tspan>且可复算</text>
+    <text x="0" y="96" class="font-sans hero-sub">告别玄学调色——在 OKLCH 空间结合 APCA 字号字重矩阵、Alpha 沿链合成与三类色觉模拟给出可验证结论</text>
+
+    <rect x="0" y="112" width="912" height="38" rx="10" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="16" y="136" class="font-sans" font-size="13.8">
+      <tspan fill="#F2570F" font-weight="700">四件交付物：</tspan>
+      <tspan fill="#F3ECE2" font-weight="600">一句结论 + 决策摘要（标最差面） + 离线场景预览与优化对照页（HTML） + JSON / CSS / Tailwind Token</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(980, 38)">
+    <rect x="0" y="0" width="572" height="150" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="18" y="26" class="font-sans" font-size="13" font-weight="700" fill="#E8A84C">输入 → 处理 → 输出 · 核心机制</text>
+    <text x="18" y="52" class="font-sans" font-size="13.5" font-weight="600">
+      <tspan fill="#A69B90">输入：</tspan><tspan fill="#F3ECE2">场景目标 + 色值/故事</tspan>
+      <tspan fill="#F2570F">  ▸  </tspan>
+      <tspan fill="#A69B90">处理：</tspan><tspan fill="#F3ECE2">14 角色 · Alpha 合成 · APCA 验算</tspan>
+    </text>
+    <text x="18" y="76" class="font-sans" font-size="13.8" font-weight="700">
+      <tspan fill="#A69B90">输出：</tspan><tspan fill="#F3B765">最小改动色值 &amp; 交互对照预览页</tspan>
+    </text>
+    <line x1="18" y1="92" x2="554" y2="92" stroke="#332C26" stroke-width="1"/>
+    <line x1="18" y1="120" x2="52" y2="120" class="edge-main" marker-end="url(#arrow-brand)"/>
+    <text x="60" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">主线流向</text>
+    <line x1="146" y1="120" x2="180" y2="120" class="edge-branch" marker-end="url(#arrow-branch)"/>
+    <text x="188" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">条件 / 并行分支</text>
+    <line x1="336" y1="120" x2="370" y2="120" class="edge-side" marker-end="url(#arrow-amber)"/>
+    <text x="378" y="124" class="font-sans" font-size="12.5" fill="#E8A84C">只读探针 / 门禁校验</text>
+  </g>
+
+  <g transform="translate(48, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#3B1E18" stroke="#6E3328" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FF8A75">旧痛点</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" fill="#C5BBB0">深色纯黑底刺眼、弱化灰字看不清；带 alpha 文字在卡片底上失效；调完对比度把品牌色改面目全非。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">硬核解法</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">锁定阅读场景与字号字重，alpha 沿链合成到最差面定论，保品牌色相在 OKLCH 明度轴二分求最小改动。</text>
+  </g>
+
+  <g transform="translate(810, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">适用主场</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">深浅双模式 UI 主题体检、阅读疲劳与层级塌陷修复、按名称与故事生成主题（如夜灯/晨光）、Token 导出。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#382A17" stroke="#6E522B" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#E8A84C">严格边界</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" fill="#C5BBB0">热力图/地图等数据可视化色阶、插画摄影配色、整套布局排版系统、无角色整条色阶与 P3 直接判定。</text>
+  </g>
+
+  <line x1="48" y1="298" x2="1552" y2="298" stroke="#332C26" stroke-width="1"/>
+  <text x="213.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 01 · 四轨入口与目标声明</text>
+  <text x="604.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 02 · 感知空间验算与最差面合成</text>
+  <text x="995.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 03 · 十二项判定与保色相最小优化</text>
+  <text x="1386.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 04 · 场景预览对照页与多格式导出</text>
+
+  <line x1="409" y1="308" x2="409" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="800" y1="308" x2="800" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1191" y1="308" x2="1191" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <path d="M 213.5 690 L 213.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 379 490 L 434 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 379 490 L 430 490" class="flow-pulse"/>
+  <path d="M 379 880 C 402 880, 402 574, 412 574 L 434 574" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 604.5 690 L 604.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 770 490 L 825 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 770 490 L 821 490" class="flow-pulse"/>
+  <path d="M 770 564 C 798 564, 798 880, 806 880 L 825 880" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 995.5 580 L 995.5 597" class="edge-side" marker-end="url(#arrow-amber)"/>
+  <path d="M 1161 490 L 1216 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 1161 880 C 1188 880, 1188 574, 1196 574 L 1216 574" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1386.5 690 L 1386.5 717" class="edge-main" marker-end="url(#arrow-brand)"/>
+
+  <rect x="157.5" y="695" width="112" height="20" rx="5" class="edge-label-bg"/>
+  <text x="213.5" y="709" text-anchor="middle" class="font-sans edge-label">角色归一后进验算链</text>
+  <rect x="548.5" y="695" width="112" height="20" rx="5" class="edge-label-bg"/>
+  <text x="604.5" y="709" text-anchor="middle" class="font-sans edge-label">矩阵数据送十二项判</text>
+
+  <use href="#node-brand" x="213.5" y="340"/>
+  <g transform="translate(48, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">四轨入口</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">先判轨道 · 审查/命名/生成/取源</text>
+    <text x="16" y="62" class="font-sans card-h">一条判定链贯通审查、生成与命名主题</text>
+    <text x="16" y="87" class="font-sans card-p">1. 审查轨：给既有色值 + 阅读场景直接诊断优化</text>
+    <text x="16" y="108" class="font-sans card-p">2. 命名轨：给名称与故事先落故事卡再生成回读</text>
+    <text x="16" y="129" class="font-sans card-p">3. 生成轨：一句话意图出 2–3 套异构骨架候选</text>
+    <text x="16" y="150" class="font-sans card-p">4. 取源轨：报主题编号读取外部仓库对齐 token</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">轨道: 审查 / 命名 / 生成 / 取源（共用一条链）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"帮我看这套深色编辑器配色晚上读着累不累"</text>
+    <text x="26" y="273" class="font-mono prompt-txt">"按「夜灯」这个名字和故事生成一套护眼主题"</text>
+  </g>
+  <use href="#node-brand" x="213.5" y="732"/>
+  <g transform="translate(48, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="90" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="61.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">目标 &amp; 角色</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">CP1 门禁 · 14 标准语义角色</text>
+    <text x="16" y="62" class="font-sans card-h">声明六字段阅读目标并归一到 14 角色</text>
+    <text x="16" y="87" class="font-sans card-p">1. 声明用途、时长、环境亮度、字号字重与密度</text>
+    <text x="16" y="108" class="font-sans card-p">2. 归一到 bg/surface/card/text/accent 等 14 名</text>
+    <text x="16" y="129" class="font-sans card-p">3. 文字结论强制绑定字号字重，弱化档禁承载长句</text>
+    <text x="16" y="150" class="font-sans card-p">4. 缺关键条件先过 CP1 问 ≤3 问或取最近档标假设</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">规范: 14 标准角色 + 字号字重绑定</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">硬底线思维：</text>
+    <text x="26" y="253" class="font-sans prompt-note">同一组色值在 12px 细体与 20px 粗体下结论截然不同</text>
+    <text x="26" y="273" class="font-sans prompt-note">阅读舒适性永远优先于主观审美偏好</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="340"/>
+  <g transform="translate(439, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="85" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="58.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">composite</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">透明度治理 · 沿链 sRGB 合成</text>
+    <text x="16" y="62" class="font-sans card-h">带 Alpha 的 Token 沿叠加链合成到最差面</text>
+    <text x="16" y="87" class="font-sans card-p">1. 带透明度文字必须声明所有可能落点的背景面</text>
+    <text x="16" y="108" class="font-sans card-p">2. 按浏览器 sRGB 沿叠加链合成实色，取最差面定论</text>
+    <text x="16" y="129" class="font-sans card-p">3. 一 token 兼文字/边框/填充多职须分开验全过</text>
+    <text x="16" y="150" class="font-sans card-p">4. 严禁凭视觉感觉估算半透明文字的对比度</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">命令: shese.py composite rgba --on hex</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">防踩坑机制：</text>
+    <text x="26" y="253" class="font-sans prompt-note">半透明文字在主底色清晰，落到浮层卡片可能瞬间失明</text>
+    <text x="26" y="273" class="font-sans prompt-note">未声明最差基准面的 alpha token 一律判无效</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="732"/>
+  <g transform="translate(439, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="106" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="69.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">matrix / cvd</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">零依赖引擎 · OKLCH + APCA + 色觉</text>
+    <text x="16" y="62" class="font-sans card-h">精确计算对比度矩阵、层级差与色觉模拟</text>
+    <text x="16" y="87" class="font-sans card-p">1. 零依赖 Python 脚本算 APCA Lc 与 WCAG 比值</text>
+    <text x="16" y="108" class="font-sans card-p">2. delta 检相邻卡片层级差（默认 ΔE-OK≥0.10）</text>
+    <text x="16" y="129" class="font-sans card-p">3. cvd 模拟 protan/deutan/tritan 色觉可辨性</text>
+    <text x="16" y="150" class="font-sans card-p">4. 守住双向边界：深色避纯黑底，浅色避纯黑长文</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">命令: shese.py matrix / delta / cvd</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">实现精度：</text>
+    <text x="26" y="253" class="font-sans prompt-note">250 格字号-字重矩阵与官方 APCA LUT 逐格零误差</text>
+    <text x="26" y="273" class="font-sans prompt-note">派生 hover/selected 强制用 oklab 混色</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="340"/>
+  <g transform="translate(830, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="81" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="56.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">十二项判定</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">CP2 门禁 · 三级标注与机制挂靠</text>
+    <text x="16" y="62" class="font-sans card-h">硬底线 / 参考锚点 / 目标推导分级裁决</text>
+    <text x="16" y="87" class="font-sans card-p">1. 逐项列出等级、实测值、感知机制与区间建议</text>
+    <text x="16" y="108" class="font-sans card-p">2. 裁决序: 下限&gt;上限&gt;层级&gt;语义&gt;负荷&gt;审美</text>
+    <text x="16" y="129" class="font-sans card-p">3. 高彩度品牌色限小面积点睛（铺开上限约 10%）</text>
+    <text x="16" y="150" class="font-sans card-p">4. 偏离推荐点须给补偿（提字号、加字重或补边框）</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">输出: 区间 + 推荐点 + 取舍代价</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">挂靠机制：</text>
+    <text x="26" y="253" class="font-sans prompt-note">涵盖暗适应、光晕效应、同时对比与色像差机制</text>
+    <text x="26" y="273" class="font-sans prompt-note">命中硬底线未过（CP3）直接阻断，绝不带病交付</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="732"/>
+  <g transform="translate(830, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">solve</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">最小改动 · 保品牌色相二分求解</text>
+    <text x="16" y="62" class="font-sans card-h">锁死品牌色相 · 仅在 OKLCH 明度轴微调</text>
+    <text x="16" y="87" class="font-sans card-p">1. 绝不擅自替换品牌色相，也不为「高级」加新色相</text>
+    <text x="16" y="108" class="font-sans card-p">2. 在 OKLCH 明度轴 L 二分求解刚达标的最小改动值</text>
+    <text x="16" y="129" class="font-sans card-p">3. 输出原值/新值/ΔL/ΔE/色相漂移与端点风险</text>
+    <text x="16" y="150" class="font-sans card-p">4. 改完强制重跑合成与矩阵全流程防止连带回归</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">命令: shese.py solve --size 14 --weight 400</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">核心优势：</text>
+    <text x="26" y="253" class="font-sans prompt-note">修好可读性的同时完整保留原主题的灵魂与品牌基因</text>
+    <text x="26" y="273" class="font-sans prompt-note">同输入逐字节确定性可复现</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="340"/>
+  <g transform="translate(1221, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">preview</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">CP4 校验 · 双页实时预览对照</text>
+    <text x="16" y="62" class="font-sans card-h">生成自包含场景预览页与优化前后对照页</text>
+    <text x="16" y="87" class="font-sans card-p">1. 生成离线 HTML 预览页（色板+三级文字+双模）</text>
+    <text x="16" y="108" class="font-sans card-p">2. 内置三档字号切换与三类色觉盲视实时模拟预览</text>
+    <text x="16" y="129" class="font-sans card-p">3. 附优化前后并排对照页，不懂色彩学也能一眼看懂</text>
+    <text x="16" y="150" class="font-sans card-p">4. 交付前过 CP4 核对四处文件同 token 逐字节一致</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">交付: 场景预览页.html + 优化对照页.html</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">所见即所得：</text>
+    <text x="26" y="253" class="font-sans prompt-note">预览页只忠实呈现界面效果，判定结论归摘要报告</text>
+    <text x="26" y="273" class="font-sans prompt-note">无需启动本地服务器，双击即可验收</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="732"/>
+  <g transform="translate(1221, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="121" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="76.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">export / story</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">工程落地 · 三格式 Token 导出</text>
+    <text x="16" y="62" class="font-sans card-h">导出 JSON / CSS 变量 / Tailwind 主题</text>
+    <text x="16" y="87" class="font-sans card-p">1. 审查轨保留输入端原始命名导出 token JSON</text>
+    <text x="16" y="108" class="font-sans card-p">2. 命名轨额外输出故事卡并用 story 逐项回读验收</text>
+    <text x="16" y="129" class="font-sans card-p">3. 支持 json、css 变量与 Tailwind 主题格式</text>
+    <text x="16" y="150" class="font-sans card-p">4. 深档按需补全十二项实测全表与人眼验收清单</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">命令: shese.py export --formats json,css</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"把优化后的主题导出成 CSS 变量和 Tailwind 配置"</text>
+    <text x="26" y="273" class="font-sans prompt-note">直接粘贴进前端项目即可生效</text>
+  </g>
+
+  <g transform="translate(48, 1096)">
+    <rect x="0" y="0" width="1504" height="74" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.2"/>
+    <text x="20" y="28" class="font-sans" font-size="14.5">
+      <tspan fill="#A69B90" font-weight="700">安装 ▸ </tspan>
+      <tspan class="font-mono" fill="#E8A84C" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill shese</tspan>
+    </text>
+    <text x="1484" y="28" text-anchor="end" class="font-mono" font-size="13" fill="#9A8F84">GitHub · ErgeAIA/ErgeAIA-skills</text>
+    <line x1="20" y1="40" x2="1484" y2="40" stroke="#302923" stroke-width="1"/>
+    <text x="20" y="62" class="font-sans" font-size="13.2" fill="#A69B90" font-weight="700">用法</text>
+    <rect x="56" y="48" width="3" height="17" rx="1.5" fill="#F2570F"/>
+    <text x="69" y="62" class="font-sans" font-size="13.2" font-weight="700" fill="#F3ECE2">选审查/命名/生成轨并声明阅读目标 → shese.py 算合成与 APCA/OKLCH 矩阵 → solve 保色相微调 → 导出预览页与 Token</text>
+    <a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none">
+      <text x="1484" y="63" text-anchor="end" class="font-sans" font-size="16" font-weight="900" fill="#F2570F">B站·宝藏二哥AIA</text>
+    </a>
+  </g>
+</svg>

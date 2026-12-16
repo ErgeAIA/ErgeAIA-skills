@@ -1,143 +1,346 @@
-<svg id="artboard" data-theme="coding" xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="title desc">
-<title id="title">vibe-buddy</title>
-  <desc id="desc">AI 编程全过程的项目侧协作管理。</desc>
+<svg id="artboard" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">vibe-buddy · 单项目 AI 编程工程治理与协作闭环 · 十个触发词全图谱</title>
+  <desc id="desc">从需求编译、契约建制、客观源流水沉淀到多维只读审查与跨会话接管——十个触发词管住单项目协作</desc>
+  <defs>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#090706" flood-opacity="0.45"/>
+    </filter>
+    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="180" cy="60" r="980">
+      <stop offset="0" stop-color="#F2570F" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#F2570F" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#F2570F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A231E"/>
+    </pattern>
+    <marker id="arrow-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#F2570F"/>
+    </marker>
+    <marker id="arrow-branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#C2460B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#E8A84C"/>
+    </marker>
+    <g id="node-brand">
+      <circle cx="0" cy="0" r="14" fill="#F2570F" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#F2570F" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#F2570F"/>
+    </g>
+    <g id="node-amber">
+      <circle cx="0" cy="0" r="14" fill="#E8A84C" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#E8A84C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#E8A84C"/>
+    </g>
+  </defs>
+
   <style>
-    :root{--bg:#1A0E2E;--panel:#241540;--panel2:#2E1B52;--ink:#F3E9FF;--ink2:#C9B3E8;--muted:#9D86C4;--line:#3A2560;--accent:#FF6AC1;--accent2:#7C9CFF;--good:#63E6A0;--warn:#FBD38D;--bad:#FF8AA8;--neutral:#9D86C4;--brand:#FF6AC1;--glow:#FF6AC1}
-    [data-theme="coding"]{--bg:#00002C;--panel:#000124;--panel2:#171520;--ink:#FFFFFF;--ink2:#CCCCD5;--muted:#A1A1A1;--line:#333356;--accent:#FFD900;--accent2:#00F7FF;--good:#20A584;--warn:#FF4800;--bad:#FF0055;--neutral:#FF92A5;--brand:#FF0055;--glow:#FF0055}
-    [data-theme="news"]{--bg:#F8EFE8;--panel:#F6E4DB;--panel2:#FBF3EC;--ink:#171614;--ink2:#55524C;--muted:#6B655C;--line:#E2DDD3;--accent:#D6401A;--accent2:#2F6F8F;--good:#2F7A4F;--warn:#B7791F;--bad:#B3261E;--neutral:#7C756B;--brand:#D6401A;--glow:#D6401A}
-    .t-bg{fill:var(--bg)}.t-panel{fill:var(--panel)}.t-panel2{fill:var(--panel2)}
-    .c-ink{fill:var(--ink)}.c-ink2{fill:var(--ink2)}.c-muted{fill:var(--muted)}.c-bg{fill:var(--bg)}
-    .c-accent{fill:var(--accent)}.c-accent2{fill:var(--accent2)}.c-good{fill:var(--good)}.c-warn{fill:var(--warn)}.c-bad{fill:var(--bad)}.c-neutral{fill:var(--neutral)}.c-brand{fill:var(--brand)}
-    .s-line{stroke:var(--line)}.s-accent{stroke:var(--accent)}.s-accent2{stroke:var(--accent2)}.s-good{stroke:var(--good)}.s-warn{stroke:var(--warn)}.s-bad{stroke:var(--bad)}.s-neutral{stroke:var(--neutral)}
-    .sc-glow{stop-color:var(--glow)}.sc-accent{stop-color:var(--accent)}.sc-accent2{stop-color:var(--accent2)}.sc-neutral{stop-color:var(--neutral)}.sc-good{stop-color:var(--good)}.sc-warn{stop-color:var(--warn)}.sc-bad{stop-color:var(--bad)}
-    text{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
-    .serif{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif}
-    .flow-pulse{fill:none;stroke:var(--glow);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 22;opacity:.85;animation:tupu-flow 1.4s linear infinite}
-    @keyframes tupu-flow{to{stroke-dashoffset:-28}}
-    .s-card{transition:filter .25s ease,transform .25s ease;--card-glow:var(--glow)}
-    .s-card:hover{filter:brightness(1.2) drop-shadow(0 0 14px var(--card-glow));transform:translateY(-3px)}
-    .s-card[data-card="02"]{--card-glow:var(--bad)}
-    .s-card[data-card="03"]{--card-glow:var(--accent2)}
-    .s-card[data-card="04"]{--card-glow:var(--warn)}
-    .s-card[data-card="05"]{--card-glow:var(--neutral)}
-    .hl{fill:var(--accent)}
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif; }
+    .font-mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    .eyebrow { font-size: 20px; font-weight: 800; fill: #F2570F; letter-spacing: 0.4px; }
+    .hero-title { font-size: 36px; font-weight: 800; fill: #F3ECE2; letter-spacing: -0.3px; }
+    .hero-sub { font-size: 15px; fill: #C5BBB0; }
+    .stage-label { font-size: 12.5px; font-weight: 700; fill: #F2570F; letter-spacing: 0.8px; }
+    .card-bg { fill: #241F1B; stroke: #3A322B; stroke-width: 1.2; }
+    .card-dashed { fill: #201A15; stroke: #6E522B; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .pill-brand-bg { fill: #F2570F; }
+    .pill-brand-txt { font-size: 11.8px; font-weight: 700; fill: #171614; }
+    .pill-amber-bg { fill: #382A17; stroke: #6E522B; stroke-width: 0.9; }
+    .pill-amber-txt { font-size: 11.8px; font-weight: 700; fill: #E8A84C; }
+    .tag-muted { font-size: 11px; fill: #9A8F84; }
+    .card-h { font-size: 14.5px; font-weight: 700; fill: #F3ECE2; }
+    .card-p { font-size: 11.8px; fill: #C5BBB0; }
+    .artifact-bg { fill: #2E2823; stroke: #3F3730; stroke-width: 0.8; }
+    .artifact-txt { font-size: 10.6px; fill: #F3B765; font-weight: 600; }
+    .prompt-bg { fill: #181411; stroke: #362E28; stroke-width: 1; }
+    .prompt-txt { font-size: 10.6px; fill: #EAE2D6; }
+    .prompt-note { font-size: 10.6px; fill: #9A8F84; }
+    .edge-main { fill: none; stroke: #F2570F; stroke-width: 2.2; stroke-linecap: butt; }
+    .edge-branch { fill: none; stroke: #C2460B; stroke-width: 1.85; stroke-linecap: butt; }
+    .edge-side { fill: none; stroke: #E8A84C; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: butt; }
+    .flow-pulse { fill: none; stroke: #FF9D6C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 24; opacity: 0.8; animation: pulse-flow 1.6s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -30; } }
+    .edge-label-bg { fill: #2E2823; stroke: #4A3D34; stroke-width: 0.9; }
+    .edge-label { font-size: 11px; font-weight: 600; fill: #F3ECE2; }
   </style>
 
-  <rect class="t-bg" width="1920" height="1200"/>
-  <defs>
-    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1200"><stop class="sc-glow" offset="0" stop-opacity=".20"/><stop class="sc-glow" offset=".55" stop-opacity=".07"/><stop class="sc-glow" offset="1" stop-opacity="0"/></radialGradient>
-    <!-- 每条连线一条渐变：起点区块语义色 → 终点区块语义色（02 红 → 03 蓝 → 04 琥珀 → 05 灰） -->
-    <linearGradient id="grad-c1" gradientUnits="userSpaceOnUse" x1="960" y1="564" x2="1104" y2="596"><stop class="sc-bad" offset="0"/><stop class="sc-accent2" offset="1"/></linearGradient>
-    <linearGradient id="grad-c2" gradientUnits="userSpaceOnUse" x1="1470" y1="670" x2="528" y2="810"><stop class="sc-accent2" offset="0"/><stop class="sc-warn" offset="1"/></linearGradient>
-    <linearGradient id="grad-c3" gradientUnits="userSpaceOnUse" x1="960" y1="914" x2="1104" y2="940"><stop class="sc-warn" offset="0"/><stop class="sc-neutral" offset="1"/></linearGradient>
-  </defs>
-  <rect x="0" y="0" width="1920" height="1200" fill="url(#heroGlow)"/>
-  <rect class="c-brand" x="0" y="0" width="1920" height="5"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="#16120E"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="url(#heroGlow)"/>
+  <rect x="0" y="0" width="1600" height="5" fill="#F2570F"/>
+  <rect x="16" y="16" width="1568" height="1168" rx="14" fill="url(#paper-dots)" stroke="#332C26" stroke-width="1.2"/>
 
-  <!-- 安全边距：内容整体内缩，降低被 16:9 / 9:16 裁切丢失信息的概率 -->
-  <g id="safe-area" transform="translate(34,21) scale(0.965)">
+  <g transform="translate(48, 38)">
+    <g stroke="#F2570F" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 1) scale(1.05)">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+      <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+    </g>
+    <text x="34" y="22" class="font-sans eyebrow">01 · vibe-buddy</text>
+    <rect x="219" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="252" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.16.0</text>
+    <text x="299" y="20" class="font-sans" font-size="14" fill="#A69B90">单项目 AI 编程工程治理与协作闭环 · 十个触发词全图谱</text>
 
-  <!-- 连线：由 mapping 按 02/03/04/05 实际位置动态绘制 -->
-  <defs><linearGradient id="grad-l1" gradientUnits="userSpaceOnUse" x1="528" y1="618" x2="528" y2="736"><stop class="sc-bad" offset="0"/><stop class="sc-accent2" offset="1"/></linearGradient><linearGradient id="grad-l2" gradientUnits="userSpaceOnUse" x1="960" y1="858.5" x2="1120" y2="560.5"><stop class="sc-accent2" offset="0"/><stop class="sc-warn" offset="1"/></linearGradient><linearGradient id="grad-l3" gradientUnits="userSpaceOnUse" x1="1470" y1="703" x2="1470" y2="821"><stop class="sc-warn" offset="0"/><stop class="sc-neutral" offset="1"/></linearGradient></defs>
-<path d="M528 620 V724" stroke="url(#grad-l1)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path class="flow-pulse" d="M528 620 V724" fill="none"/>
-<path class="c-accent2" stroke="none" d="M520 724 L528 736 L536 724 Z"/>
-<path d="M1470 705 V809" stroke="url(#grad-l3)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path class="flow-pulse" d="M1470 705 V809" fill="none"/>
-<path class="c-neutral" stroke="none" d="M1462 809 L1470 821 L1478 809 Z"/>
-<path d="M960 858.5 C1030 858.5, 1050 560.5, 1106 560.5" stroke="url(#grad-l2)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path class="flow-pulse" d="M960 858.5 C1030 858.5, 1050 560.5, 1106 560.5" fill="none"/>
-<path class="c-warn" stroke="none" d="M1106 552.5 L1118 560.5 L1106 568.5 Z"/>
+    <text x="0" y="68" class="font-serif hero-title">让 AI 编程全周期变成<tspan fill="#F2570F">可审计</tspan>的工程流水线</text>
+    <text x="0" y="96" class="font-sans hero-sub">从需求编译、契约建制、客观源流水沉淀到多维只读审查与跨会话接管——十个触发词管住单项目协作</text>
 
-  <!-- 01 VALUE · 眉标 + 大标题 + 结果条 -->
-  <g class="s-accent" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(96,60) scale(1.3)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g>
-  <text x="140" y="86"><tspan class="c-accent" font-size="21" font-weight="700" letter-spacing="3">01 · </tspan><tspan class="c-accent" font-size="28" font-weight="800" dx="6">vibe-buddy</tspan></text>
-  <text class="c-ink serif" x="96" y="166" font-size="56" font-weight="800">让下一个会话<tspan class="hl">接得上</tspan></text>
-  <text class="c-ink2 serif" x="96" y="218" font-size="24">新会话不必重问命令、坑与进度</text>
-  <rect class="t-panel2 s-line" x="96" y="248" width="864" height="48" rx="14"/>
-  <text x="120" y="279" font-size="20"><tspan class="c-accent" font-weight="700">结果：</tspan><tspan class="c-ink">AGENTS.md + docs/.ai/ 过程档案 + handoff 交接 + audit 报告，四落点全在项目内</tspan></text>
+    <rect x="0" y="112" width="912" height="38" rx="10" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="16" y="136" class="font-sans" font-size="13.8">
+      <tspan fill="#F2570F" font-weight="700">四类落点：</tspan>
+      <tspan fill="#F3ECE2" font-weight="600">AGENTS.md（唯一协作契约） + docs/agents/（进度/决策/调试/经验） + docs/handoff/（增量交接） + audit/（报告）</tspan>
+    </text>
+  </g>
 
-  <!-- 一句话理解 · 标题留两行高度 -->
-  <rect class="t-panel s-line" x="1120" y="66" width="700" height="252" rx="14"/>
-  <text x="1470" y="118" text-anchor="middle"><tspan class="c-muted" font-size="15">输入 → 处理 → 输出 · </tspan><tspan class="c-accent2" font-size="21" font-weight="700">项目 + 会话 → 判状态取客观源 → 可审计文件</tspan></text>
-  <text class="c-ink serif" x="1148" y="178" font-size="30" font-weight="700">AI 编程全过程的项目侧协作管理。</text>
-  <text class="c-ink serif" x="1148" y="222" font-size="30" font-weight="700"></text>
-  <rect class="t-bg s-line" x="1694" y="48" width="140" height="36" rx="12"/>
-  <text class="c-muted" x="1764" y="71" text-anchor="middle" font-size="15" letter-spacing="2">一句话理解</text>
+  <g transform="translate(980, 38)">
+    <rect x="0" y="0" width="572" height="150" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="18" y="26" class="font-sans" font-size="13" font-weight="700" fill="#E8A84C">输入 → 处理 → 输出 · 核心机制</text>
+    <text x="18" y="52" class="font-sans" font-size="13.5" font-weight="600">
+      <tspan fill="#A69B90">输入：</tspan><tspan fill="#F3ECE2">口语需求 + 代码变更</tspan>
+      <tspan fill="#F2570F">  ▸  </tspan>
+      <tspan fill="#A69B90">处理：</tspan><tspan fill="#F3ECE2">编译指令 · 核事实沉淀 · 只读门禁</tspan>
+    </text>
+    <text x="18" y="76" class="font-sans" font-size="13.8" font-weight="700">
+      <tspan fill="#A69B90">输出：</tspan><tspan fill="#F3B765">可审计档案 &amp; 零冷启动交接</tspan>
+    </text>
+    <line x1="18" y1="92" x2="554" y2="92" stroke="#332C26" stroke-width="1"/>
+    <line x1="18" y1="120" x2="52" y2="120" class="edge-main" marker-end="url(#arrow-brand)"/>
+    <text x="60" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">主线流向</text>
+    <line x1="146" y1="120" x2="180" y2="120" class="edge-branch" marker-end="url(#arrow-branch)"/>
+    <text x="188" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">条件 / 并行分支</text>
+    <line x1="336" y1="120" x2="370" y2="120" class="edge-side" marker-end="url(#arrow-amber)"/>
+    <text x="378" y="124" class="font-sans" font-size="12.5" fill="#E8A84C">只读探针 / 门禁校验</text>
+  </g>
 
-  <!-- 分段小标：顶部居中 + 两侧横线（各 120px） -->
-  <line class="s-line" x1="700" y1="44" x2="820" y2="44"/>
-  <text class="c-muted" x="960" y="50" text-anchor="middle" font-size="17">从价值到边界 · 一条线读懂</text>
-  <line class="s-line" x1="1100" y1="44" x2="1220" y2="44"/>
+  <g transform="translate(48, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#3B1E18" stroke="#6E3328" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FF8A75">旧痛点</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" fill="#C5BBB0">口语需求直开易返工；新会话重问命令与进度耗尽上下文；多份契约文件并存必然漂移。</text>
 
-  <!-- 02 PROBLEM -->
-  <g class="s-card" data-card="02">
-<g class="s-bad" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(96,354) scale(1.4)"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
-<text class="c-bad serif" x="142" y="380" font-size="26" font-weight="700">02 · 解决什么麻烦</text>
-<rect class="t-panel s-line" x="96" y="418" width="864" height="200" rx="14"/>
-<line class="s-line" x1="484.8" y1="465" x2="484.8" y2="571"/>
-<text class="c-muted" x="120" y="452" text-anchor="start" font-size="18"><tspan x="120">新会话先问一遍：命令、坑、上次做到</tspan><tspan dy="26" x="120">哪。</tspan></text>
-<text class="c-bad" x="120" y="518" font-size="16" font-weight="700" letter-spacing="1">原来的成本</text>
-<text class="c-ink" x="120" y="546" text-anchor="start" font-size="19"><tspan x="120">答完这些，上下文已用掉一半，换一次</tspan><tspan dy="29" x="120">接手，同样的问题再来一遍</tspan></text>
-<text class="c-good" x="508.8" y="452" font-size="16" font-weight="700" letter-spacing="1">Skill 带来的改变</text>
-<text class="c-good" x="508.8" y="482" text-anchor="start" font-size="20" font-weight="700"><tspan x="508.8">答案落成项目内文件，每会话自动在场。</tspan></text>
-<text class="c-muted" x="508.8" y="520" text-anchor="start" font-size="17"><tspan x="508.8">契约载规则、过程载事实、只追加不改写——所以文件可审</tspan><tspan dy="25" x="508.8">计。</tspan></text>
-</g>
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">硬核解法</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">vibe-req 先编译最小指令；AGENTS.md 自动注入接管；过程文档只追加不覆盖，冲突改标 superseded。</text>
+  </g>
 
-  <!-- 03 MECHANISM -->
-  <g class="s-card" data-card="03">
-<g class="s-accent2" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(96,672) scale(1.4)"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g>
-<text class="c-accent2 serif" x="142" y="698" font-size="26" font-weight="700">03 · 它怎么做到</text>
-<rect class="t-panel s-line" x="96" y="736" width="864" height="245" rx="14"/>
-<rect class="t-panel2 s-line" x="110" y="750" width="261.3333333333333" height="135" rx="10"/>
-<text class="c-ink" x="240.66666666666666" y="787" text-anchor="middle" font-size="17" font-weight="700"><tspan x="240.66666666666666">判状态路由</tspan></text>
-<text class="c-muted" x="240.66666666666666" y="818" text-anchor="middle" font-size="13"><tspan x="240.66666666666666">init 过 A–E 状态机（全新 / 只有</tspan><tspan dy="19" x="240.66666666666666">AGENTS / 含 CLAUDE / 并存 / .</tspan><tspan dy="19" x="240.66666666666666">claude）；其余缺 docs/.ai/</tspan><tspan dy="19" x="240.66666666666666">即停引导</tspan></text>
-<rect class="t-panel2 s-line" x="397.3333333333333" y="750" width="261.3333333333333" height="135" rx="10"/>
-<text class="c-ink" x="528" y="787" text-anchor="middle" font-size="17" font-weight="700"><tspan x="528">取客观事实</tspan></text>
-<text class="c-muted" x="528" y="818" text-anchor="middle" font-size="13"><tspan x="528">git status·log·diff → 最新交接</tspan><tspan dy="19" x="528">→ 既有过程文档 → 上下文，冲突以</tspan><tspan dy="19" x="528">客观源为准</tspan></text>
-<rect class="t-panel2 s-line" x="684.6666666666666" y="750" width="261.3333333333333" height="135" rx="10"/>
-<text class="c-ink" x="815.3333333333333" y="787" text-anchor="middle" font-size="17" font-weight="700"><tspan x="815.3333333333333">落可审计文件</tspan></text>
-<text class="c-muted" x="815.3333333333333" y="818" text-anchor="middle" font-size="13"><tspan x="815.3333333333333">写入前声明、只追加、命名递增、</tspan><tspan dy="19" x="815.3333333333333">强制脱敏；CLAUDE 迁移须四态留痕</tspan><tspan dy="19" x="815.3333333333333">且实读验证后才删源</tspan></text>
-<text class="c-muted" x="110" y="907" text-anchor="start" font-size="14"><tspan x="110">组件：AGENTS.md（唯一项目级协作契约） · docs/.ai/ 过程档案 · references 契约 + command-policy 白名单</tspan></text>
-<text class="c-ink" x="110" y="957" text-anchor="start" font-size="18" font-weight="700"><tspan x="110">输出：补齐的 AGENTS.md 与 docs/.ai/ 过程文档 + 带 路径:行 证据的只读审计报告</tspan></text>
-</g>
+  <g transform="translate(810, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">适用主场</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">AI 长期维护的开发项目、半程接手他人仓库、留 路径:行 证据的代码安全审查与档案健康体检。</text>
 
-  <!-- 04 USAGE -->
-  <g class="s-card" data-card="04">
-<g class="s-warn" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1120,354) scale(1.4)"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></g>
-<text class="c-warn serif" x="1166" y="380" font-size="26" font-weight="700">04 · 我什么时候用</text>
-<rect class="t-panel s-line" x="1120" y="418" width="700" height="285" rx="14"/>
-<line class="s-line" x1="1435" y1="478" x2="1435" y2="643"/>
-<text class="c-warn" x="1144" y="452" font-size="16" font-weight="700" letter-spacing="1">什么时候用</text>
-<text class="c-ink" x="1144" y="482" text-anchor="start" font-size="19"><tspan x="1144">项目第一次让 AI 进来干活，</tspan><tspan dy="29" x="1144">一轮任务做完要留进度与决</tspan><tspan dy="29" x="1144">策，上下文快满或要换会话，</tspan><tspan dy="29" x="1144">要审查代码质量与架构</tspan></text>
-<text class="c-accent2" x="1144" y="608" text-anchor="start" font-size="18"><tspan x="1144">项目目录（可含 PRD、既有</tspan><tspan dy="27" x="1144">CLAUDE.md） / 本轮改动与实跑</tspan><tspan dy="27" x="1144">验证输出</tspan></text>
-<text class="c-warn" x="1459" y="452" font-size="16" font-weight="700" letter-spacing="1">怎么调用</text>
-<text class="c-ink" x="1459" y="482" text-anchor="start" font-size="20" font-weight="700"><tspan x="1459">说「初始化项目 / 同步进度 / 写交接 /</tspan><tspan dy="30" x="1459">经验蒸馏 / 审查项目」，或直接说五个</tspan><tspan dy="30" x="1459">vibe-* 触发词之一；一次只走一个</tspan></text>
-<text class="c-muted" x="1459" y="584" font-size="17">拿到：</text>
-<text class="c-good" x="1459" y="608" text-anchor="start" font-size="19" font-weight="700"><tspan x="1459">AGENTS.md 与 docs/.ai/ 文档 + 交接文</tspan><tspan dy="28" x="1459">档或审计报告</tspan></text>
-</g>
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#382A17" stroke="#6E522B" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#E8A84C">严格边界</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" fill="#C5BBB0">审技能交 skill-workshop · Git 交 git-manager · 日志交 changelog-manager · 不碰 Agent 记忆。</text>
+  </g>
 
-  <!-- 05 BOUNDARY -->
-  <g class="s-card" data-card="05">
-<g class="s-neutral" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1120,757) scale(1.4)"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></g>
-<text class="c-neutral serif" x="1166" y="783" font-size="26" font-weight="700">05 · 什么时候别用</text>
-<rect class="t-panel s-line" x="1120" y="821" width="700" height="246" rx="14"/>
-<line class="s-line" x1="1435" y1="866" x2="1435" y2="964"/>
-<text class="c-good" x="1134" y="855" font-size="16" font-weight="700" letter-spacing="1">适合</text>
-<text class="c-ink" x="1134" y="883" text-anchor="start" font-size="18"><tspan x="1134">用 AI 长期维护的开发项目，半程</tspan><tspan dy="27" x="1134">接手别人的仓库，要留证据的架构</tspan><tspan dy="27" x="1134">与技术栈审查</tspan></text>
-<text class="c-bad" x="1451" y="855" font-size="16" font-weight="700" letter-spacing="1">不适合</text>
-<text class="c-ink" x="1451" y="883" text-anchor="start" font-size="18"><tspan x="1451">Skill 项目评审（交 skill-workshop），</tspan><tspan dy="27" x="1451">任务计划与需求转译，Git 提交与代码改</tspan><tspan dy="27" x="1451">动，CHANGELOG 体系（交 changelog-</tspan><tspan dy="27" x="1451">manager）</tspan></text>
-<text class="c-muted" x="1134" y="1007" text-anchor="start" font-size="15"><tspan x="1134">默认不跑命令，仅白名单内只读与两个 init；永不覆盖既有文件，只追加或改名；不碰 Agent 自身</tspan><tspan dy="23" x="1134">记忆，也不跨项目</tspan></text>
-</g>
+  <line x1="48" y1="298" x2="1552" y2="298" stroke="#332C26" stroke-width="1"/>
+  <text x="213.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 01 · 冷启动与需求编译</text>
+  <text x="604.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 02 · 执行与双轨沉淀</text>
+  <text x="995.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 03 · 交付前多维只读门禁</text>
+  <text x="1386.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 04 · 检索、收尾与交接闭环</text>
 
-  <!-- FOOTER：安装命令 + 分隔线 + 左侧「怎么用」 + 右侧品牌与标语（位置由 mapping 按内容高度动态计算） -->
-  <text x="96" y="1070" text-anchor="start" font-size="15"><tspan class="c-muted">安装 ▸ </tspan><tspan class="c-accent2" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill vibe-buddy</tspan></text>
-<text class="c-muted" x="96" y="1112" font-size="15">怎么用</text>
-  <line class="s-accent" x1="149" y1="1098.4" x2="149" y2="1169.95" stroke-width="3" stroke-linecap="round"/>
-  <text class="c-ink" x="163" y="1112" font-size="17" font-weight="700">用 vibe-buddy 把 「我的项目」接入 AI 协作：先 vibe-init 判 A–E 状态建 AGENTS.md 与 docs/.ai/</text>
-  <text class="c-ink" x="163" y="1138" font-size="17" font-weight="700">，此后每轮 vibe-sync 记进度决策、收尾 vibe-handoff 写交接、整轮 vibe-distill 蒸经验；产物只</text>
-  <text class="c-ink" x="163" y="1164" font-size="17" font-weight="700">落在该项目内，不跑白名单外命令。</text>
-<line class="s-line" x1="1630.25" y1="1159" x2="1670.25" y2="1159" stroke-width="2"/>
-<a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none"><text x="1824" y="1164" text-anchor="end" font-size="17" font-weight="900" class="c-brand">B站·宝藏二哥AIA</text></a>
+  <line x1="409" y1="308" x2="409" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="800" y1="308" x2="800" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1191" y1="308" x2="1191" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <path d="M 213.5 690 L 213.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 379 490 L 434 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 379 490 L 430 490" class="flow-pulse"/>
+  <path d="M 379 880 C 402 880, 402 574, 412 574 L 434 574" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 604.5 690 L 604.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 770 462 L 825 462" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 770 462 L 821 462" class="flow-pulse"/>
+  <path d="M 770 526 C 795 526, 795 720, 804 720 L 825 720" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 770 584 C 800 584, 800 968, 806 968 L 825 968" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1161 482 C 1185 482, 1185 690, 1194 690 L 1216 690" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 1161 732 L 1216 732" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1161 968 L 1216 968" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1221 446 L 1166 446" class="edge-side" marker-end="url(#arrow-amber)"/>
+
+  <rect x="163.5" y="695" width="100" height="20" rx="5" class="edge-label-bg"/>
+  <text x="213.5" y="709" text-anchor="middle" class="font-sans edge-label">口语需求先编译</text>
+  <rect x="548.5" y="695" width="112" height="20" rx="5" class="edge-label-bg"/>
+  <text x="604.5" y="709" text-anchor="middle" class="font-sans edge-label">有第二事实源再炼</text>
+
+  <use href="#node-brand" x="213.5" y="340"/>
+  <g transform="translate(48, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="85" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="58.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">vibe-init</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">入口 · A–E 状态机冷启动</text>
+    <text x="16" y="62" class="font-sans card-h">探环境 · 立唯一协作契约骨架</text>
+    <text x="16" y="87" class="font-sans card-p">1. 只读探测环境与 git / codegraph 缺口</text>
+    <text x="16" y="108" class="font-sans card-p">2. 建立 AGENTS.md 契约与 docs/agents/ 目录</text>
+    <text x="16" y="129" class="font-sans card-p">3. 已有 CLAUDE.md 四态留痕迁移并验后删源</text>
+    <text x="16" y="150" class="font-sans card-p">4. 仓库三件默认只检不代跑，显式要求才委托</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">落盘: AGENTS.md + docs/agents/ + handoff/</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"vibe-init 初始化这个项目的协作档案"</text>
+    <text x="26" y="273" class="font-mono prompt-txt">"把 CLAUDE.md 迁移整理成 AGENTS.md"</text>
+    <text x="26" y="293" class="font-sans prompt-note">未初始化项目调写类指令会先询问跑窄版 init</text>
+  </g>
+  <use href="#node-brand" x="213.5" y="732"/>
+  <g transform="translate(48, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">vibe-req</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">分支 · 纯编码需求编译</text>
+    <text x="16" y="62" class="font-sans card-h">静默升维 · 直出最小充分编码指令</text>
+    <text x="16" y="87" class="font-sans card-p">1. 内部静默跑完升维四问，严禁输出大段分析</text>
+    <text x="16" y="108" class="font-sans card-p">2. 直出 Agent 可执行指令，保留实现自由度</text>
+    <text x="16" y="129" class="font-sans card-p">3. 显式点名 EARS 时输出五类可测试条目</text>
+    <text x="16" y="150" class="font-sans card-p">4. 高影响歧义收口为 ≤3 条「待确认」，不落盘</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">输出: Goal / Constraints / Acceptance</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"vibe-req：更新检查太慢了，帮我优化一下"</text>
+    <text x="26" y="273" class="font-mono prompt-txt">"把这段口语需求写成 EARS 验收规格"</text>
+    <text x="26" y="293" class="font-sans prompt-note">专注编码需求编译，不做通用 Prompt 瘦身</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="340"/>
+  <g transform="translate(439, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="85" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="58.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">vibe-sync</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">常态 · 每轮任务完成后</text>
+    <text x="16" y="62" class="font-sans card-h">核客观源 · 流水事实只追加落盘</text>
+    <text x="16" y="87" class="font-sans card-p">1. 先核 git status/log/diff，冲突以客观源为准</text>
+    <text x="16" y="108" class="font-sans card-p">2. 同步 updated 日期，超 200KB 先分片再写入</text>
+    <text x="16" y="129" class="font-sans card-p">3. 写进度（含机读台账）、决策日志与调试根因</text>
+    <text x="16" y="150" class="font-sans card-p">4. 按需回填 AGENTS.md 的 Commands 事实表</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">落盘: progress / decision-log / debug-log</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"vibe-sync 同步本轮进度和关键决策"</text>
+    <text x="26" y="273" class="font-mono prompt-txt">"把这个端口冲突的踩坑根因记下来"</text>
+    <text x="26" y="293" class="font-sans prompt-note">流水只追加不覆盖，决策优先级高于 PRD</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="732"/>
+  <g transform="translate(439, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="106" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="69.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">vibe-distill</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">分支 · 跨项目经验蒸馏</text>
+    <text x="16" y="62" class="font-sans card-h">提炼反复成立的跨项目可复用规则</text>
+    <text x="16" y="87" class="font-sans card-p">1. 判据：离开当前项目还成立吗？成立才蒸馏</text>
+    <text x="16" y="108" class="font-sans card-p">2. 按领域组织五要素：主张/适用/Why/How/反例</text>
+    <text x="16" y="129" class="font-sans card-p">3. 按 🔴🟡🟢 分级，修改历史靠 changelog 追溯</text>
+    <text x="16" y="150" class="font-sans card-p">4. 遇同前提真冲突时停下交由人裁决，不代判</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">落盘: docs/agents/experience/&lt;领域&gt;/</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"vibe-distill 把反复成立的做法炼成经验"</text>
+    <text x="26" y="273" class="font-sans prompt-note">流水事实归 sync，抽象规律归 distill</text>
+    <text x="26" y="293" class="font-sans prompt-note">单项目参数标 🟢，不混入跨项目通用规则</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="340"/>
+  <g transform="translate(830, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="222" rx="12" class="card-bg"/>
+    <rect x="16" y="13" width="92" height="23" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="28.5" text-anchor="middle" class="font-mono pill-brand-txt">vibe-audit</text>
+    <text x="315" y="28.5" text-anchor="end" class="font-sans tag-muted">门禁 A · 代码/安全只读审查</text>
+    <text x="16" y="57" class="font-sans card-h">全项目 / 变更集 / 安全清单审查</text>
+    <text x="16" y="79" class="font-sans card-p">纯只读扫描代码与 git diff，不修改源文件；</text>
+    <text x="16" y="98" class="font-sans card-p">每条结论附 路径:行 证据与 P0/P1/P2 修复方向。</text>
+    <rect x="16" y="123" width="299" height="24" rx="6" class="artifact-bg"/>
+    <text x="26" y="139" class="font-mono artifact-txt">落盘: docs/agents/audit/audit-YYYY-MM-DD.md</text>
+    <rect x="16" y="154" width="299" height="56" rx="7" class="prompt-bg"/>
+    <text x="26" y="173" class="font-mono prompt-txt">"vibe-audit 审查这次改动 / 只看安全"</text>
+    <text x="26" y="191" class="font-sans prompt-note">命中含 SKILL.md 项目自动转交 skill-workshop</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="596"/>
+  <g transform="translate(830, 612)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="222" rx="12" class="card-bg"/>
+    <rect x="16" y="13" width="92" height="23" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="28.5" text-anchor="middle" class="font-mono pill-brand-txt">vibe-check</text>
+    <text x="315" y="28.5" text-anchor="end" class="font-sans tag-muted">门禁 B · 档案健康只读体检</text>
+    <text x="16" y="57" class="font-sans card-h">10 项档案体检 + 三类漂移分流</text>
+    <text x="16" y="79" class="font-sans card-p">零写入核查体量、断链、updated 滞后与断号；</text>
+    <text x="16" y="98" class="font-sans card-p">按 [真相 &gt; 阈值 &gt; 格式] 排序给出修复入口。</text>
+    <rect x="16" y="123" width="299" height="24" rx="6" class="artifact-bg"/>
+    <text x="26" y="139" class="font-mono artifact-txt">输出: 问题 + 证据 + 修复入口（零文件写入）</text>
+    <rect x="16" y="154" width="299" height="56" rx="7" class="prompt-bg"/>
+    <text x="26" y="173" class="font-mono prompt-txt">"vibe-check 体检档案有没有过期或断号"</text>
+    <text x="26" y="191" class="font-sans prompt-note">只读诊断，不写任何文件</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="850"/>
+  <g transform="translate(830, 866)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="216" rx="12" class="card-bg"/>
+    <rect x="16" y="13" width="106" height="23" rx="6" class="pill-brand-bg"/>
+    <text x="69.0" y="28.5" text-anchor="middle" class="font-mono pill-brand-txt">vibe-release</text>
+    <text x="315" y="28.5" text-anchor="end" class="font-sans tag-muted">门禁 C · 发布六步闸契约</text>
+    <text x="16" y="57" class="font-sans card-h">前置核验 → 定版 → 回滚点 → 记发布</text>
+    <text x="16" y="79" class="font-sans card-p">六步闸核对版本依据、回滚点并记入进度；</text>
+    <text x="16" y="98" class="font-sans card-p">只持治理契约，不代执行 commit/tag/push。</text>
+    <rect x="16" y="123" width="299" height="24" rx="6" class="artifact-bg"/>
+    <text x="26" y="139" class="font-mono artifact-txt">契约: 六步闸验收 + 回滚命令 + 发布记录</text>
+    <rect x="16" y="154" width="299" height="50" rx="7" class="prompt-bg"/>
+    <text x="26" y="173" class="font-mono prompt-txt">"vibe-release 发版前检查一遍"</text>
+    <text x="26" y="191" class="font-mono prompt-txt">"记一下这次发布 v1.16.0 与回滚命令"</text>
+  </g>
+  <use href="#node-amber" x="1386.5" y="340"/>
+  <g transform="translate(1221, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="222" rx="12" class="card-dashed"/>
+    <rect x="16" y="13" width="85" height="23" rx="6" class="pill-amber-bg"/>
+    <text x="58.5" y="28.5" text-anchor="middle" class="font-mono pill-amber-txt">vibe-find</text>
+    <text x="315" y="28.5" text-anchor="end" class="font-sans tag-muted">随时只读 · 生成式索引检索</text>
+    <text x="16" y="57" class="font-sans card-h">生成式索引检索 &amp; 有界文档地图</text>
+    <text x="16" y="79" class="font-sans card-p">--context / --map 输出文档地图与状态分布；</text>
+    <text x="16" y="98" class="font-sans card-p">按 ID / 主题 / 状态 / 领域秒查历史决策锚点。</text>
+    <rect x="16" y="123" width="299" height="24" rx="6" class="artifact-bg"/>
+    <text x="26" y="139" class="font-mono artifact-txt">脚本: vibe_find.py --map / --context</text>
+    <rect x="16" y="154" width="299" height="56" rx="7" class="prompt-bg"/>
+    <text x="26" y="173" class="font-mono prompt-txt">"vibe-find 查之前关于配色主题的决策"</text>
+    <text x="26" y="191" class="font-sans prompt-note">纯只读检索，不改写正文、不代裁决状态</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="596"/>
+  <g transform="translate(1221, 612)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="222" rx="12" class="card-bg"/>
+    <rect x="16" y="13" width="85" height="23" rx="6" class="pill-brand-bg"/>
+    <text x="58.5" y="28.5" text-anchor="middle" class="font-mono pill-brand-txt">vibe-wrap</text>
+    <text x="315" y="28.5" text-anchor="end" class="font-sans tag-muted">一键收尾 · 串行推进三件套</text>
+    <text x="16" y="57" class="font-sans card-h">自审后按 triage 串行收尾</text>
+    <text x="16" y="79" class="font-sans card-p">串行执行 sync → distill → handoff；</text>
+    <text x="16" y="98" class="font-sans card-p">无条件项自动跳过并标注原因码，不逐项打断。</text>
+    <rect x="16" y="123" width="299" height="24" rx="6" class="artifact-bg"/>
+    <text x="26" y="139" class="font-mono artifact-txt">跳过原因码: no-change / same-session 等</text>
+    <rect x="16" y="154" width="299" height="56" rx="7" class="prompt-bg"/>
+    <text x="26" y="173" class="font-mono prompt-txt">"vibe-wrap 这轮收尾：同步进度并写交接"</text>
+    <text x="26" y="191" class="font-sans prompt-note">单次自审闸，无高风险一气执行到完</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="850"/>
+  <g transform="translate(1221, 866)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="216" rx="12" class="card-bg"/>
+    <rect x="16" y="13" width="106" height="23" rx="6" class="pill-brand-bg"/>
+    <text x="69.0" y="28.5" text-anchor="middle" class="font-mono pill-brand-txt">vibe-handoff</text>
+    <text x="315" y="28.5" text-anchor="end" class="font-sans tag-muted">增量交接 · 下轮自动接管</text>
+    <text x="16" y="57" class="font-sans card-h">四类增量交接 → 零冷启动续跑</text>
+    <text x="16" y="79" class="font-sans card-p">只写别处读不到的验证、聚焦点、卡点与待拍板；</text>
+    <text x="16" y="98" class="font-sans card-p">新会话由 AGENTS.md 自动注入读取并复述续跑。</text>
+    <rect x="16" y="123" width="299" height="24" rx="6" class="artifact-bg"/>
+    <text x="26" y="139" class="font-mono artifact-txt">落盘: docs/handoff/handoff-YYYY-MM-DD-*.md</text>
+    <rect x="16" y="154" width="299" height="50" rx="7" class="prompt-bg"/>
+    <text x="26" y="173" class="font-mono prompt-txt">"vibe-handoff 上下文快满了，写交接单"</text>
+    <text x="26" y="191" class="font-sans prompt-note">新会话自动接管，无需额外触发词</text>
+  </g>
+
+  <g transform="translate(48, 1096)">
+    <rect x="0" y="0" width="1504" height="74" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.2"/>
+    <text x="20" y="28" class="font-sans" font-size="14.5">
+      <tspan fill="#A69B90" font-weight="700">安装 ▸ </tspan>
+      <tspan class="font-mono" fill="#E8A84C" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill vibe-buddy</tspan>
+    </text>
+    <text x="1484" y="28" text-anchor="end" class="font-mono" font-size="13" fill="#9A8F84">GitHub · ErgeAIA/ErgeAIA-skills</text>
+    <line x1="20" y1="40" x2="1484" y2="40" stroke="#302923" stroke-width="1"/>
+    <text x="20" y="62" class="font-sans" font-size="13.2" fill="#A69B90" font-weight="700">用法</text>
+    <rect x="56" y="48" width="3" height="17" rx="1.5" fill="#F2570F"/>
+    <text x="69" y="62" class="font-sans" font-size="13.2" font-weight="700" fill="#F3ECE2">vibe-init 建契约（模糊需求走 vibe-req）→ 每轮 vibe-sync 记流水 / vibe-distill 炼经验 → 交付走 audit / check / release → 收尾 wrap / handoff</text>
+    <a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none">
+      <text x="1484" y="63" text-anchor="end" class="font-sans" font-size="16" font-weight="900" fill="#F2570F">B站·宝藏二哥AIA</text>
+    </a>
   </g>
 </svg>

@@ -1,44 +1,323 @@
-<svg width="1200" height="400" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+<svg id="artboard" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">skill-workshop · 技能工坊 · 从技能新建、审查到优化的生命周期全流程</title>
+  <desc id="desc">做新技能先聊清核心任务，查旧技能只看不改标行号，改旧技能先删废话再动文件，最后自动验格式、测用例并打包</desc>
   <defs>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap');
-    </style>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffe9dc" stroke-opacity="0.035" stroke-width="1"/>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#090706" flood-opacity="0.45"/>
+    </filter>
+    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="180" cy="60" r="980">
+      <stop offset="0" stop-color="#F2570F" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#F2570F" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#F2570F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A231E"/>
     </pattern>
+    <marker id="arrow-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#F2570F"/>
+    </marker>
+    <marker id="arrow-branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#C2460B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#E8A84C"/>
+    </marker>
+    <g id="node-brand">
+      <circle cx="0" cy="0" r="14" fill="#F2570F" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#F2570F" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#F2570F"/>
+    </g>
+    <g id="node-amber">
+      <circle cx="0" cy="0" r="14" fill="#E8A84C" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#E8A84C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#E8A84C"/>
+    </g>
   </defs>
-  <rect width="1200" height="400" fill="#1a0f0c"/>
-  <rect width="1200" height="400" fill="url(#grid)"/>
-  <rect x="0" y="0" width="1200" height="6" fill="#F26A1B"/>
-  <rect x="60" y="294" width="3" height="56" fill="#F26A1B"/>
-  <rect x="60" y="347" width="56" height="3" fill="#F26A1B"/>
-  <text x="80" y="88" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#F26A1B">AGENT SKILL · LIFECYCLE WORKSTATION</text>
-  <text x="80" y="178" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="76" font-weight="900" fill="#ffe9dc" letter-spacing="-2">skill-workshop</text>
-  <text x="80" y="212" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" letter-spacing="4" fill="#c08a6e">SKILL · CREATE REVIEW REFACTOR EVAL</text>
-  <text x="80" y="252" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="24" font-weight="700" fill="#e6b49a" letter-spacing="1">从创建到评测的技能全生命周期工作站</text>
-  <text x="80" y="284" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="15" font-weight="500" fill="#e6b49a" letter-spacing="0.5">创建<tspan font-family="'Inter', system-ui, sans-serif" font-weight="700" fill="#F26A1B"> · </tspan>评审<tspan font-family="'Inter', system-ui, sans-serif" font-weight="700" fill="#F26A1B"> · </tspan>重构<tspan font-family="'Inter', system-ui, sans-serif" font-weight="700" fill="#F26A1B"> · </tspan>评测<tspan font-family="'Inter', system-ui, sans-serif" font-weight="700" fill="#F26A1B"> · </tspan>合规校验</text>
-  <text x="80" y="312" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="14" font-weight="400" fill="#c08a6e" letter-spacing="0.3"><tspan font-weight="700" fill="#F26A1B">10</tspan> 维 <tspan font-weight="700" fill="#F26A1B">52</tspan> 项深度审查 · 双评估系统 · CLI 工具链 · <tspan font-weight="700" fill="#F26A1B">v1.25.0</tspan></text>
-  <text x="80" y="370" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#c08a6e" letter-spacing="0.3">决策矩阵路由 · P0→P1→P2 定级 · 裁判不下场</text>
-  <text x="890" y="108" font-family="'Inter', system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#F26A1B">FOUR MODES</text>
-  <rect x="890" y="132" width="4" height="34" fill="#F26A1B"/>
-  <rect x="902" y="132" width="258" height="34" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-  <text x="914" y="147" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#F26A1B">01</text>
-  <text x="940" y="147" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#F26A1B">CREATE</text>
-  <text x="914" y="160" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="10" fill="#e6b49a">需求到脚手架</text>
-  <rect x="890" y="176" width="4" height="34" fill="#c23e12"/>
-  <rect x="902" y="176" width="258" height="34" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-  <text x="914" y="191" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#c23e12">02</text>
-  <text x="940" y="191" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#e6b49a">REVIEW</text>
-  <text x="914" y="204" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="10" fill="#e6b49a">10 维 52 项定级</text>
-  <rect x="890" y="220" width="4" height="34" fill="#8a4a2e"/>
-  <rect x="902" y="220" width="258" height="34" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-  <text x="914" y="235" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#8a4a2e">03</text>
-  <text x="940" y="235" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#e6b49a">REFACTOR</text>
-  <text x="914" y="248" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="10" fill="#e6b49a">盘点到回归验证</text>
-  <rect x="890" y="264" width="4" height="34" fill="#5a4038"/>
-  <rect x="902" y="264" width="258" height="34" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-  <text x="914" y="279" font-family="'Inter', system-ui, sans-serif" font-size="10" font-weight="700" letter-spacing="1.5" fill="#e6b49a">04</text>
-  <text x="940" y="279" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#e6b49a">EVAL</text>
-  <text x="914" y="292" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="10" fill="#e6b49a">触发率与基准</text>
-  <text x="890" y="326" font-family="'Noto Serif SC', 'Source Han Serif', serif" font-size="10" font-weight="500" letter-spacing="1" fill="#ffe9dc">四条路径统一路由，按需加载工作流</text>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif; }
+    .font-mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    .eyebrow { font-size: 20px; font-weight: 800; fill: #F2570F; letter-spacing: 0.4px; }
+    .hero-title { font-size: 36px; font-weight: 800; fill: #F3ECE2; letter-spacing: -0.3px; }
+    .hero-sub { font-size: 15px; fill: #C5BBB0; }
+    .stage-label { font-size: 12.5px; font-weight: 700; fill: #F2570F; letter-spacing: 0.8px; }
+    .card-bg { fill: #241F1B; stroke: #3A322B; stroke-width: 1.2; }
+    .card-dashed { fill: #201A15; stroke: #6E522B; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .pill-brand-bg { fill: #F2570F; }
+    .pill-brand-txt { font-size: 11.8px; font-weight: 700; fill: #171614; }
+    .pill-amber-bg { fill: #382A17; stroke: #6E522B; stroke-width: 0.9; }
+    .pill-amber-txt { font-size: 11.8px; font-weight: 700; fill: #E8A84C; }
+    .tag-muted { font-size: 11px; fill: #9A8F84; }
+    .card-h { font-size: 14.5px; font-weight: 700; fill: #F3ECE2; }
+    .card-p { font-size: 11.8px; fill: #C5BBB0; }
+    .artifact-bg { fill: #2E2823; stroke: #3F3730; stroke-width: 0.8; }
+    .artifact-txt { font-size: 10.6px; fill: #F3B765; font-weight: 600; }
+    .prompt-bg { fill: #181411; stroke: #362E28; stroke-width: 1; }
+    .prompt-txt { font-size: 10.6px; fill: #EAE2D6; }
+    .prompt-note { font-size: 10.6px; fill: #9A8F84; }
+    .edge-main { fill: none; stroke: #F2570F; stroke-width: 2.2; stroke-linecap: butt; }
+    .edge-branch { fill: none; stroke: #C2460B; stroke-width: 1.85; stroke-linecap: butt; }
+    .edge-side { fill: none; stroke: #E8A84C; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: butt; }
+    .flow-pulse { fill: none; stroke: #FF9D6C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 24; opacity: 0.8; animation: pulse-flow 1.6s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -30; } }
+    .edge-label-bg { fill: #2E2823; stroke: #4A3D34; stroke-width: 0.9; }
+    .edge-label { font-size: 11px; font-weight: 600; fill: #F3ECE2; }
+  </style>
+
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="#16120E"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="url(#heroGlow)"/>
+  <rect x="0" y="0" width="1600" height="5" fill="#F2570F"/>
+  <rect x="16" y="16" width="1568" height="1168" rx="14" fill="url(#paper-dots)" stroke="#332C26" stroke-width="1.2"/>
+
+  <g transform="translate(48, 38)">
+    <g stroke="#F2570F" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 1) scale(1.05)">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+      <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+    </g>
+    <text x="34" y="22" class="font-sans eyebrow">10 · skill-workshop</text>
+    <rect x="262" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="295" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v2.9.1</text>
+    <text x="342" y="20" class="font-sans" font-size="14" fill="#A69B90">技能工坊 · 从技能新建、审查到优化的生命周期全流程</text>
+
+    <text x="0" y="68" class="font-serif hero-title">从新建、审查到优化，管好技能<tspan fill="#F2570F">全流程</tspan></text>
+    <text x="0" y="96" class="font-sans hero-sub">做新技能先聊清核心任务，查旧技能只看不改标行号，改旧技能先删废话再动文件，最后自动验格式、测用例并打包</text>
+
+    <rect x="0" y="112" width="912" height="38" rx="10" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="16" y="136" class="font-sans" font-size="13.8">
+      <tspan fill="#F2570F" font-weight="700">到手的实在产物：</tspan>
+      <tspan fill="#F3ECE2" font-weight="600">清爽的技能主文件 + 标清位置的体检报告 + 删减前后对比与实测结果 + 合格技能包</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(980, 38)">
+    <rect x="0" y="0" width="572" height="150" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="18" y="26" class="font-sans" font-size="13" font-weight="700" fill="#E8A84C">输入 → 处理 → 输出 · 核心机制</text>
+    <text x="18" y="52" class="font-sans" font-size="13.5" font-weight="600">
+      <tspan fill="#A69B90">输入：</tspan><tspan fill="#F3ECE2">新想法 / 现有技能目录</tspan>
+      <tspan fill="#F2570F">  ▸  </tspan>
+      <tspan fill="#A69B90">处理：</tspan><tspan fill="#F3ECE2">聊清任务 · 挑毛病 · 删废话验真</tspan>
+    </text>
+    <text x="18" y="76" class="font-sans" font-size="13.8" font-weight="700">
+      <tspan fill="#A69B90">输出：</tspan><tspan fill="#F3B765">精简顺手、直接能用的好技能</tspan>
+    </text>
+    <line x1="18" y1="92" x2="554" y2="92" stroke="#332C26" stroke-width="1"/>
+    <line x1="18" y1="120" x2="52" y2="120" class="edge-main" marker-end="url(#arrow-brand)"/>
+    <text x="60" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">主线流向</text>
+    <line x1="146" y1="120" x2="180" y2="120" class="edge-branch" marker-end="url(#arrow-branch)"/>
+    <text x="188" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">条件 / 并行分支</text>
+    <line x1="336" y1="120" x2="370" y2="120" class="edge-side" marker-end="url(#arrow-amber)"/>
+    <text x="378" y="124" class="font-sans" font-size="12.5" fill="#E8A84C">只读探针 / 门禁校验</text>
+  </g>
+
+  <g transform="translate(48, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#3B1E18" stroke="#6E3328" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FF8A75">旧痛点</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" fill="#C5BBB0">新技能上来硬凑一堆用不到的文件；审查光提空泛建议找不到哪行有问题；改旧技能越改越长，还把下游引用删断。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">硬核解法</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">新建先聊清再搭目录；审查只看不改标行号；优化先删废话再改文件，改完跑脚本验真。</text>
+  </g>
+
+  <g transform="translate(810, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">适用主场</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">从零做一个新技能、给现有技能体检挑毛病、精简臃肿的老技能、发版前验格式并打成标准压缩包。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#382A17" stroke="#6E522B" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#E8A84C">严格边界</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" fill="#C5BBB0">普通业务代码审查（交 vibe-buddy）、直接改动运行态目录、审查没经你点头就擅自改文件。</text>
+  </g>
+
+  <line x1="48" y1="298" x2="1552" y2="298" stroke="#332C26" stroke-width="1"/>
+  <text x="213.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 01 · 技能新建：先聊清任务再搭骨架</text>
+  <text x="604.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 02 · 技能审查：只看不改挑毛病</text>
+  <text x="995.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 03 · 技能优化：读透全仓先做减法</text>
+  <text x="1386.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 04 · 验收收口：验格式、测用例与打包</text>
+
+  <line x1="409" y1="308" x2="409" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="800" y1="308" x2="800" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1191" y1="308" x2="1191" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <path d="M 213.5 690 L 213.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 379 490 L 434 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 379 490 L 430 490" class="flow-pulse"/>
+  <path d="M 379 880 C 402 880, 402 574, 412 574 L 434 574" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 604.5 690 L 604.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 770 490 L 825 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 770 490 L 821 490" class="flow-pulse"/>
+  <path d="M 770 564 C 798 564, 798 880, 806 880 L 825 880" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 995.5 580 L 995.5 597" class="edge-side" marker-end="url(#arrow-amber)"/>
+  <path d="M 1161 490 L 1216 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 1161 880 C 1188 880, 1188 574, 1196 574 L 1216 574" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1386.5 690 L 1386.5 717" class="edge-main" marker-end="url(#arrow-brand)"/>
+
+  <rect x="157.5" y="695" width="112" height="20" rx="5" class="edge-label-bg"/>
+  <text x="213.5" y="709" text-anchor="middle" class="font-sans edge-label">建好骨架进只读体检</text>
+  <rect x="548.5" y="695" width="112" height="20" rx="5" class="edge-label-bg"/>
+  <text x="604.5" y="709" text-anchor="middle" class="font-sans edge-label">查出毛病再动手重构</text>
+
+  <use href="#node-brand" x="213.5" y="340"/>
+  <g transform="translate(48, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">先聊清再动手</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">新建第一步 · 拒绝硬塞无用文件</text>
+    <text x="16" y="62" class="font-sans card-h">先钉死它解决什么问题，再搭最小目录</text>
+    <text x="16" y="87" class="font-sans card-p">1. 需求还模糊时先追问几句，钉死唯一核心任务</text>
+    <text x="16" y="108" class="font-sans card-p">2. 不搞文件摊派：用不到的脚本和清单就绝不硬凑</text>
+    <text x="16" y="129" class="font-sans card-p">3. 每一条新加的规则，都要说清在防哪种真实翻车</text>
+    <text x="16" y="150" class="font-sans card-p">4. 不相关的场景直接写进「不做啥」，防止乱触发</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">起点: 核心任务 + 触发时机 + 明确边界</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"帮我把这套审核发票的流程做成一个新技能"</text>
+    <text x="26" y="273" class="font-sans prompt-note">用更少的规则把事办成，不靠长篇大论撑场面</text>
+  </g>
+  <use href="#node-brand" x="213.5" y="732"/>
+  <g transform="translate(48, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">生成标准骨架</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">建脚手架 · 先预览目录再落盘</text>
+    <text x="16" y="62" class="font-sans card-h">生成合规头部描述与清爽的技能主文件</text>
+    <text x="16" y="87" class="font-sans card-p">1. 自动补齐规范要求的名称、双引号描述和版本号</text>
+    <text x="16" y="108" class="font-sans card-p">2. 描述分两段写：先讲能产出什么，再写何时触发</text>
+    <text x="16" y="129" class="font-sans card-p">3. 主文件只留流程指引和硬边界，细则放进子文档</text>
+    <text x="16" y="150" class="font-sans card-p">4. 默认先预览目录结构，确认无误再真正写入</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">命令: skill_cli.py init &lt;名称&gt; [--write]</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"先预览一下新技能的目录骨架，没问题再生成"</text>
+    <text x="26" y="273" class="font-sans prompt-note">从第一天起就符合规范，省得后面反复返工</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="340"/>
+  <g transform="translate(439, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">快速体检</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">日常审查 · 只看不改短平快</text>
+    <text x="16" y="62" class="font-sans card-h">按需扫关键段落 · 几秒给出短平快诊断</text>
+    <text x="16" y="87" class="font-sans card-p">1. 审查时绝不一口气吞掉整个目录浪费上下文</text>
+    <text x="16" y="108" class="font-sans card-p">2. 先扫定位、触发条件和硬边界，抓真正影响用的病</text>
+    <text x="16" y="129" class="font-sans card-p">3. 出短报告直说哪里会卡壳、哪里规则互相打架</text>
+    <text x="16" y="150" class="font-sans card-p">4. 审查全程严格只读，没经你同意绝不改一个字</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">产出: 精简诊断报告（只读，不改动任何文件）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"帮我看看这个技能写得怎么样，有啥硬伤"</text>
+    <text x="26" y="273" class="font-sans prompt-note">不写客套吹捧废话，直接切中要害</text>
+  </g>
+  <use href="#node-amber" x="604.5" y="732"/>
+  <g transform="translate(439, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-dashed"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-amber-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-amber-txt">深度排雷</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">疑点深挖 · 每条标清文件与行号</text>
+    <text x="16" y="62" class="font-sans card-h">逐个核对关联文件 · 结论必须落到具体行号</text>
+    <text x="16" y="87" class="font-sans card-p">1. 发现路由混乱或要深查时，逐个打开关联文件核对</text>
+    <text x="16" y="108" class="font-sans card-p">2. 每条问题必须标出「哪个文件第几行」和轻重程度</text>
+    <text x="16" y="129" class="font-sans card-p">3. 分清哪些是死底线、哪些是看情况才用的废话</text>
+    <text x="16" y="150" class="font-sans card-p">4. 拿不准的地方老实标「待核实」，绝不瞎编问题</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">依据: 文件名:行号 + 轻重分级 + 删改建议</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">审查与修改分界：</text>
+    <text x="26" y="253" class="font-sans prompt-note">审查只回答「有没有病」，优化模式才真正动手术</text>
+    <text x="26" y="273" class="font-sans prompt-note">有需要时可配合真实测试集跑一遍触发准确率</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="340"/>
+  <g transform="translate(830, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">先读透再动手</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">优化前奏 · 先读透再动手</text>
+    <text x="16" y="62" class="font-sans card-h">动手术前全量读完所有脚本与参考文档</text>
+    <text x="16" y="87" class="font-sans card-p">1. 真正动手优化前，必须把技能里所有文件全读一遍</text>
+    <text x="16" y="108" class="font-sans card-p">2. 画出它实际怎么跑的骨架，列出每个文件的去留</text>
+    <text x="16" y="129" class="font-sans card-p">3. 合并重复啰嗦的段落，把大块细节下沉到子文档</text>
+    <text x="16" y="150" class="font-sans card-p">4. 只改几句表面措辞、不解决根源的优化算失职</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">蓝图: 改前改后结构对比 + 逐文件处置清单</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"帮我深度重构这个技能，把冗余规则精简掉"</text>
+    <text x="26" y="273" class="font-sans prompt-note">只改你的源码仓库，绝不直接碰运行态软链目录</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="732"/>
+  <g transform="translate(830, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">删减合并优先</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">瘦身顺序 · 删前必查谁在引用</text>
+    <text x="16" y="62" class="font-sans card-h">能删不留、能合不拆 · 绝不误砍被调用文件</text>
+    <text x="16" y="87" class="font-sans card-p">1. 整改顺序：先删废话，再合并，最后才补新规则</text>
+    <text x="16" y="108" class="font-sans card-p">2. 删任何脚本或文档前，先全局搜一遍还有谁在用</text>
+    <text x="16" y="129" class="font-sans card-p">3. 去掉自造的怪标记，全部用干净标准的格式</text>
+    <text x="16" y="150" class="font-sans card-p">4. 如果一轮优化下来一行没删，先反思是不是没读懂</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">原则: 规则越少越稳 · 删前先扫下游引用</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">判断标准：</text>
+    <text x="26" y="253" class="font-sans prompt-note">好技能看「能不能稳定办成事」，不看写了多少行</text>
+    <text x="26" y="273" class="font-sans prompt-note">具体正反例永远比空喊十条死规定管用</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="340"/>
+  <g transform="translate(1221, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="114" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="73.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">验格式 &amp; 跑实测</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">交付门禁 · 脚本验格式 + 真用例</text>
+    <text x="16" y="62" class="font-sans card-h">跑脚本验格式合规 · 拿正反例实测没丢功能</text>
+    <text x="16" y="87" class="font-sans card-p">1. 跑校验脚本查头部格式、目录结构和死链</text>
+    <text x="16" y="108" class="font-sans card-p">2. 机械格式全交给脚本，不为了凑格式把人话改拧巴</text>
+    <text x="16" y="129" class="font-sans card-p">3. 改完必跑 1 个该触发的正例 + 1 个不该触发的负例</text>
+    <text x="16" y="150" class="font-sans card-p">4. 大改之后还要测一遍不带辅助提示词能不能跑通</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">命令: skill_cli.py validate &lt;技能目录&gt;</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">底线要求：</text>
+    <text x="26" y="253" class="font-sans prompt-note">校验脚本只要报不通过，就绝不宣称已经改好</text>
+    <text x="26" y="273" class="font-sans prompt-note">确保瘦身之后，原本的核心本事一点没丢</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="732"/>
+  <g transform="translate(1221, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="114" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="73.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">对齐版本 &amp; 打包</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">发版收口 · 四处版本号同步</text>
+    <text x="16" y="62" class="font-sans card-h">同步四处版本号 · 出改前改后对比并打包</text>
+    <text x="16" y="87" class="font-sans card-p">1. 升版同步改主文件、更新日志和双层说明文档</text>
+    <text x="16" y="108" class="font-sans card-p">2. 交出一份人话版改前改后对比报告和实测结论</text>
+    <text x="16" y="129" class="font-sans card-p">3. 要对外分发时，一键打成标准压缩包</text>
+    <text x="16" y="150" class="font-sans card-p">4. 等你亲自试过确认好用，才算正式收工</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">对齐: 技能版本 · 更新日志 · 双层说明文档</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">python scripts/skill_cli.py package &lt;目录&gt;</text>
+    <text x="26" y="273" class="font-sans prompt-note">从想法起草、体检瘦身到验通打包，全流程闭环</text>
+  </g>
+
+  <g transform="translate(48, 1096)">
+    <rect x="0" y="0" width="1504" height="74" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.2"/>
+    <text x="20" y="28" class="font-sans" font-size="14.5">
+      <tspan fill="#A69B90" font-weight="700">安装 ▸ </tspan>
+      <tspan class="font-mono" fill="#E8A84C" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill skill-workshop</tspan>
+    </text>
+    <text x="1484" y="28" text-anchor="end" class="font-mono" font-size="13" fill="#9A8F84">GitHub · ErgeAIA/ErgeAIA-skills</text>
+    <line x1="20" y1="40" x2="1484" y2="40" stroke="#302923" stroke-width="1"/>
+    <text x="20" y="62" class="font-sans" font-size="13.2" fill="#A69B90" font-weight="700">用法</text>
+    <rect x="56" y="48" width="3" height="17" rx="1.5" fill="#F2570F"/>
+    <text x="69" y="62" class="font-sans" font-size="13.2" font-weight="700" fill="#F3ECE2">新建先聊清任务搭骨架 → 审查只看不改出体检单 → 优化先删废话再改文件 → 跑脚本验格式、测正反例并打包</text>
+    <a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none">
+      <text x="1484" y="63" text-anchor="end" class="font-sans" font-size="16" font-weight="900" fill="#F2570F">B站·宝藏二哥AIA</text>
+    </a>
+  </g>
 </svg>

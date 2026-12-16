@@ -1,5 +1,7 @@
 # 设色 · Shese
 
+![shese](assets/banner.svg)
+
 > 设色者，布色于位，明其阶次。先定其所用，再正其所失。
 
 **v1.2.2** · Agent Skill ｜ 配色审查、优化、生成与命名

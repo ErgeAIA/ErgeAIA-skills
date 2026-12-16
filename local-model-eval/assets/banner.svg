@@ -1,0 +1,323 @@
+<svg id="artboard" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">local-model-eval · 本地大模型离线评测与硬件适配执行器 · 零 LLM 裁判</title>
+  <desc id="desc">两条独立离线工作流：硬件四态容量矩阵摸底 + 四维 64 题全程序化判分，附置信区间与 McNemar 检验</desc>
+  <defs>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#090706" flood-opacity="0.45"/>
+    </filter>
+    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="180" cy="60" r="980">
+      <stop offset="0" stop-color="#F2570F" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#F2570F" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#F2570F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A231E"/>
+    </pattern>
+    <marker id="arrow-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#F2570F"/>
+    </marker>
+    <marker id="arrow-branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#C2460B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#E8A84C"/>
+    </marker>
+    <g id="node-brand">
+      <circle cx="0" cy="0" r="14" fill="#F2570F" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#F2570F" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#F2570F"/>
+    </g>
+    <g id="node-amber">
+      <circle cx="0" cy="0" r="14" fill="#E8A84C" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#E8A84C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#E8A84C"/>
+    </g>
+  </defs>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif; }
+    .font-mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    .eyebrow { font-size: 20px; font-weight: 800; fill: #F2570F; letter-spacing: 0.4px; }
+    .hero-title { font-size: 36px; font-weight: 800; fill: #F3ECE2; letter-spacing: -0.3px; }
+    .hero-sub { font-size: 15px; fill: #C5BBB0; }
+    .stage-label { font-size: 12.5px; font-weight: 700; fill: #F2570F; letter-spacing: 0.8px; }
+    .card-bg { fill: #241F1B; stroke: #3A322B; stroke-width: 1.2; }
+    .card-dashed { fill: #201A15; stroke: #6E522B; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .pill-brand-bg { fill: #F2570F; }
+    .pill-brand-txt { font-size: 11.8px; font-weight: 700; fill: #171614; }
+    .pill-amber-bg { fill: #382A17; stroke: #6E522B; stroke-width: 0.9; }
+    .pill-amber-txt { font-size: 11.8px; font-weight: 700; fill: #E8A84C; }
+    .tag-muted { font-size: 11px; fill: #9A8F84; }
+    .card-h { font-size: 14.5px; font-weight: 700; fill: #F3ECE2; }
+    .card-p { font-size: 11.8px; fill: #C5BBB0; }
+    .artifact-bg { fill: #2E2823; stroke: #3F3730; stroke-width: 0.8; }
+    .artifact-txt { font-size: 10.6px; fill: #F3B765; font-weight: 600; }
+    .prompt-bg { fill: #181411; stroke: #362E28; stroke-width: 1; }
+    .prompt-txt { font-size: 10.6px; fill: #EAE2D6; }
+    .prompt-note { font-size: 10.6px; fill: #9A8F84; }
+    .edge-main { fill: none; stroke: #F2570F; stroke-width: 2.2; stroke-linecap: butt; }
+    .edge-branch { fill: none; stroke: #C2460B; stroke-width: 1.85; stroke-linecap: butt; }
+    .edge-side { fill: none; stroke: #E8A84C; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: butt; }
+    .flow-pulse { fill: none; stroke: #FF9D6C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 24; opacity: 0.8; animation: pulse-flow 1.6s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -30; } }
+    .edge-label-bg { fill: #2E2823; stroke: #4A3D34; stroke-width: 0.9; }
+    .edge-label { font-size: 11px; font-weight: 600; fill: #F3ECE2; }
+  </style>
+
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="#16120E"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="url(#heroGlow)"/>
+  <rect x="0" y="0" width="1600" height="5" fill="#F2570F"/>
+  <rect x="16" y="16" width="1568" height="1168" rx="14" fill="url(#paper-dots)" stroke="#332C26" stroke-width="1.2"/>
+
+  <g transform="translate(48, 38)">
+    <g stroke="#F2570F" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 1) scale(1.05)">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+      <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+    </g>
+    <text x="34" y="22" class="font-sans eyebrow">04 · local-model-eval</text>
+    <rect x="284" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="317" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.0.3</text>
+    <text x="364" y="20" class="font-sans" font-size="14" fill="#A69B90">本地大模型离线评测与硬件适配执行器 · 零 LLM 裁判</text>
+
+    <text x="0" y="68" class="font-serif hero-title">先判能不能跑，再测<tspan fill="#F2570F">真本事</tspan></text>
+    <text x="0" y="96" class="font-sans hero-sub">两条独立离线工作流：硬件四态容量矩阵摸底 + 四维 64 题全程序化判分，附置信区间与 McNemar 检验</text>
+
+    <rect x="0" y="112" width="912" height="38" rx="10" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="16" y="136" class="font-sans" font-size="13.8">
+      <tspan fill="#F2570F" font-weight="700">可复现证据链：</tspan>
+      <tspan fill="#F3ECE2" font-weight="600">raw.jsonl（原始响应哈希） + scores.jsonl + summary.json（CI/ECE） + 离线可下钻 HTML 报告</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(980, 38)">
+    <rect x="0" y="0" width="572" height="150" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="18" y="26" class="font-sans" font-size="13" font-weight="700" fill="#E8A84C">输入 → 处理 → 输出 · 核心机制</text>
+    <text x="18" y="52" class="font-sans" font-size="13.5" font-weight="600">
+      <tspan fill="#A69B90">输入：</tspan><tspan fill="#F3ECE2">本地端点 / 本机硬件</tspan>
+      <tspan fill="#F2570F">  ▸  </tspan>
+      <tspan fill="#A69B90">处理：</tspan><tspan fill="#F3ECE2">探针验真 · 64 题跑分 / KV 建模</tspan>
+    </text>
+    <text x="18" y="76" class="font-sans" font-size="13.8" font-weight="700">
+      <tspan fill="#A69B90">输出：</tspan><tspan fill="#F3B765">可下钻离线审计报告（带 CI 与显著性）</tspan>
+    </text>
+    <line x1="18" y1="92" x2="554" y2="92" stroke="#332C26" stroke-width="1"/>
+    <line x1="18" y1="120" x2="52" y2="120" class="edge-main" marker-end="url(#arrow-brand)"/>
+    <text x="60" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">主线流向</text>
+    <line x1="146" y1="120" x2="180" y2="120" class="edge-branch" marker-end="url(#arrow-branch)"/>
+    <text x="188" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">条件 / 并行分支</text>
+    <line x1="336" y1="120" x2="370" y2="120" class="edge-side" marker-end="url(#arrow-amber)"/>
+    <text x="378" y="124" class="font-sans" font-size="12.5" fill="#E8A84C">只读探针 / 门禁校验</text>
+  </g>
+
+  <g transform="translate(48, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#3B1E18" stroke="#6E3328" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FF8A75">旧痛点</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" fill="#C5BBB0">盲猜显存够不够；拿公开污染题库自嗨；用大模型当裁判引入偏见；不看置信区间把波动当提升。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">硬核解法</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">64 道私有题全程序化判分（零 LLM 裁判）；对比强制 McNemar 检验 p&lt;0.05；硬件按 KV 算四态容量。</text>
+  </g>
+
+  <g transform="translate(810, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">适用主场</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">llama.cpp / LM Studio / Ollama 本地模型四维体检、量化掉点对比（Q4 vs Q8）、升级显卡前容量评估。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#382A17" stroke="#6E522B" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#E8A84C">严格边界</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" fill="#C5BBB0">训练 loss/perplexity、纯吞吐压测（用 llama-bench）、主观文风打分；工作流 B 非 A 的前置。</text>
+  </g>
+
+  <line x1="48" y1="298" x2="1552" y2="298" stroke="#332C26" stroke-width="1"/>
+  <text x="213.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 01 · 工作流 B：硬件适配摸底</text>
+  <text x="604.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 02 · 工作流 A：服务探测与题库</text>
+  <text x="995.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 03 · 确定性跑分与程序化判分</text>
+  <text x="1386.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 04 · 显著性检验与离线报告</text>
+
+  <line x1="409" y1="308" x2="409" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="800" y1="308" x2="800" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1191" y1="308" x2="1191" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <path d="M 213.5 690 L 213.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 379 490 L 434 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 379 490 L 430 490" class="flow-pulse"/>
+  <path d="M 379 880 C 402 880, 402 574, 412 574 L 434 574" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 604.5 690 L 604.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 770 490 L 825 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 770 490 L 821 490" class="flow-pulse"/>
+  <path d="M 770 564 C 798 564, 798 880, 806 880 L 825 880" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 995.5 580 L 995.5 597" class="edge-side" marker-end="url(#arrow-amber)"/>
+  <path d="M 1161 490 L 1216 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 1161 880 C 1188 880, 1188 574, 1196 574 L 1216 574" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1386.5 690 L 1386.5 717" class="edge-main" marker-end="url(#arrow-brand)"/>
+
+  <rect x="157.5" y="695" width="112" height="20" rx="5" class="edge-label-bg"/>
+  <text x="213.5" y="709" text-anchor="middle" class="font-sans edge-label">输出四态容量矩阵</text>
+  <rect x="550.5" y="695" width="108" height="20" rx="5" class="edge-label-bg"/>
+  <text x="604.5" y="709" text-anchor="middle" class="font-sans edge-label">验通后加载私有题库</text>
+
+  <use href="#node-brand" x="213.5" y="340"/>
+  <g transform="translate(48, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">probe-hw</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">独立工作流 B · 本机探测</text>
+    <text x="16" y="62" class="font-sans card-h">实测显存与内存事实并逐项标来源</text>
+    <text x="16" y="87" class="font-sans card-p">1. 与工作流 A 完全独立，未下载模型即可先摸底</text>
+    <text x="16" y="108" class="font-sans card-p">2. 探测 GPU VRAM、系统内存与带宽硬件参数</text>
+    <text x="16" y="129" class="font-sans card-p">3. 缺失参数按公式估算并显式标注「估算」</text>
+    <text x="16" y="150" class="font-sans card-p">4. 关键字段不足时标「数据不足，暂不判定」</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">落盘: evals/hardware.json（带证据来源标注）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发命令：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">python scripts/eval.py probe-hw --out hw</text>
+    <text x="26" y="273" class="font-sans prompt-note">绝不凭空虚构显存容量或 Token/s 吞吐</text>
+  </g>
+  <use href="#node-brand" x="213.5" y="732"/>
+  <g transform="translate(48, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">hardware</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">四态判定 · KV 与注意力建模</text>
+    <text x="16" y="62" class="font-sans card-h">显存内 / 部分卸载 / 仅 CPU / 放不下</text>
+    <text x="16" y="87" class="font-sans card-p">1. 按参数量、层数、KV 字节与上下文长度建模</text>
+    <text x="16" y="108" class="font-sans card-p">2. 识别 MLA / 滑动窗口等非标准注意力架构</text>
+    <text x="16" y="129" class="font-sans card-p">3. 落「放不下」立即 STOP 列缺口与失败阶段</text>
+    <text x="16" y="150" class="font-sans card-p">4. 生成夜灯主题离线硬件适配报告（可自定义署名）</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">交付: evals/hardware-report.html（四态矩阵）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发命令：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"我这台机器能跑 Qwen2.5-14B 哪个量化？"</text>
+    <text x="26" y="273" class="font-sans prompt-note">落「仅 CPU」时提醒确认是否接受慢速推理</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="340"/>
+  <g transform="translate(439, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">probe</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">工作流 A 步骤 1 · 端点门禁</text>
+    <text x="16" y="62" class="font-sans card-h">探测 OpenAI 兼容服务与 Jinja 模板</text>
+    <text x="16" y="87" class="font-sans card-p">1. 探测 /v1/models 连通性，失败立即 STOP 不降级</text>
+    <text x="16" y="108" class="font-sans card-p">2. llama.cpp 强制核验 chat_template_present</text>
+    <text x="16" y="129" class="font-sans card-p">3. 缺 --jinja 立即阻断，防止工具调用维全线误判</text>
+    <text x="16" y="150" class="font-sans card-p">4. LM Studio / Ollama 兼容端点标注元数据局限</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">命令: eval.py probe --base-url .../v1</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">避坑提示：</text>
+    <text x="26" y="253" class="font-sans prompt-note">llama-server 必加 --jinja 与 --parallel 1</text>
+    <text x="26" y="273" class="font-sans prompt-note">并发请求会破坏同 seed 复现确定性</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="732"/>
+  <g transform="translate(439, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">tasks</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">工作流 A 步骤 2 · 私有题库</text>
+    <text x="16" y="62" class="font-sans card-h">64 道手写私有题（防公开基准污染）</text>
+    <text x="16" y="87" class="font-sans card-p">1. 四维各 16 题：数学/指令遵循/幻觉/工具调用</text>
+    <text x="16" y="108" class="font-sans card-p">2. 避开 GSM8K / IFEval / BFCL 等训练污染原题</text>
+    <text x="16" y="129" class="font-sans card-p">3. 支持 --dims math,tools 按需局部快速评测</text>
+    <text x="16" y="150" class="font-sans card-p">4. 改题库后必跑 selftest 与 smoke 回归验证</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">题库: assets/tasks/*.jsonl（64 题私有基准）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发命令：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">python scripts/eval.py tasks</text>
+    <text x="26" y="273" class="font-mono prompt-txt">"只跑工具调用维度，看它会不会乱调工具"</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="340"/>
+  <g transform="translate(830, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">run</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">工作流 A 步骤 3 · 断点续跑</text>
+    <text x="16" y="62" class="font-sans card-h">锁定 seed 跑分 · raw.jsonl 为唯一真源</text>
+    <text x="16" y="87" class="font-sans card-p">1. 默认 temperature=0、seed=20260101 锁随机性</text>
+    <text x="16" y="108" class="font-sans card-p">2. 中断重跑自动从断点续接，不浪费已完成请求</text>
+    <text x="16" y="129" class="font-sans card-p">3. raw.jsonl 记录 prompt 哈希、原始响应与耗时</text>
+    <text x="16" y="150" class="font-sans card-p">4. 推理模型若把 max_tokens 烧在思考上自动告警</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">落盘: raw.jsonl + manifest.json（哈希可追溯）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发命令：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">python scripts/eval.py run --out evals/q4</text>
+    <text x="26" y="273" class="font-sans prompt-note">任一维度 errors &gt; 0 标「不完整」，总分不作结论</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="732"/>
+  <g transform="translate(830, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">score</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">硬约束 · 零 LLM 裁判程序化判分</text>
+    <text x="16" y="62" class="font-sans card-h">四维确定性代码判分 · 支持离线重算</text>
+    <text x="16" y="87" class="font-sans card-p">1. 数学：最终数值抽取与容差比较 + 识别信息不足</text>
+    <text x="16" y="108" class="font-sans card-p">2. 指令：长度/行数/禁词/JSON 结构逐条代码判定</text>
+    <text x="16" y="129" class="font-sans card-p">3. 幻觉：三分类 + 弃答率联看（防硬猜）+ ECE 校准</text>
+    <text x="16" y="150" class="font-sans card-p">4. 工具：选工具、参数与并行调用结构化比对</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">落盘: scores.jsonl + summary.json（CI）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">复现纪律：</text>
+    <text x="26" y="253" class="font-sans prompt-note">禁止手改 scores.jsonl，改判分器后调 score 重算</text>
+    <text x="26" y="273" class="font-sans prompt-note">支持 export-recheck / recheck 算人机一致率 kappa</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="340"/>
+  <g transform="translate(1221, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">compare</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">统计学门禁 · McNemar 精确检验</text>
+    <text x="16" y="62" class="font-sans card-h">配对比较与负对照（p &lt; 0.05 才认差异）</text>
+    <text x="16" y="87" class="font-sans card-p">1. 换量化/换模型先核 manifest 配置一致再对比</text>
+    <text x="16" y="108" class="font-sans card-p">2. 用 McNemar 精确检验判显著性，不靠均值差猜</text>
+    <text x="16" y="129" class="font-sans card-p">3. 差异小于 Wilson 置信区间宽度时不构成有效差异</text>
+    <text x="16" y="150" class="font-sans card-p">4. 支持用 Q2_K 或高温跑负对照验证题库区分度</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">命令: eval.py compare --a q4km --b q8</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"对比同一模型的 Q4_K_M 和 Q8_0 掉了多少分"</text>
+    <text x="26" y="273" class="font-sans prompt-note">人工复判 kappa &lt; 0.85 的维度自动降级为「参考」</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="732"/>
+  <g transform="translate(1221, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">report</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">单文件交付 · 逐题下钻审计</text>
+    <text x="16" y="62" class="font-sans card-h">离线双主题可交互 HTML 能力报告</text>
+    <text x="16" y="87" class="font-sans card-p">1. 生成零外链单文件 report.html，支持深浅双主题</text>
+    <text x="16" y="108" class="font-sans card-p">2. 展示四维均值、置信区间、幻觉率与 ECE 曲线</text>
+    <text x="16" y="129" class="font-sans card-p">3. 按维度与错题下钻查看原始响应与判分理由</text>
+    <text x="16" y="150" class="font-sans card-p">4. 每条结论均可回溯至 manifest 与 raw.jsonl</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">交付: evals/results/&lt;run&gt;/report.html</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发命令：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">python scripts/eval.py report --dir evals/q4</text>
+    <text x="26" y="273" class="font-sans prompt-note">彻底告别无法核查的黑盒跑分截图</text>
+  </g>
+
+  <g transform="translate(48, 1096)">
+    <rect x="0" y="0" width="1504" height="74" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.2"/>
+    <text x="20" y="28" class="font-sans" font-size="14.5">
+      <tspan fill="#A69B90" font-weight="700">安装 ▸ </tspan>
+      <tspan class="font-mono" fill="#E8A84C" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill local-model-eval</tspan>
+    </text>
+    <text x="1484" y="28" text-anchor="end" class="font-mono" font-size="13" fill="#9A8F84">GitHub · ErgeAIA/ErgeAIA-skills</text>
+    <line x1="20" y1="40" x2="1484" y2="40" stroke="#302923" stroke-width="1"/>
+    <text x="20" y="62" class="font-sans" font-size="13.2" fill="#A69B90" font-weight="700">用法</text>
+    <rect x="56" y="48" width="3" height="17" rx="1.5" fill="#F2570F"/>
+    <text x="69" y="62" class="font-sans" font-size="13.2" font-weight="700" fill="#F3ECE2">未选模型先跑 probe-hw + hardware 判容量 → 模型就绪跑 probe + run 跑 64 题 → compare 做显著性对比</text>
+    <a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none">
+      <text x="1484" y="63" text-anchor="end" class="font-sans" font-size="16" font-weight="900" fill="#F2570F">B站·宝藏二哥AIA</text>
+    </a>
+  </g>
+</svg>

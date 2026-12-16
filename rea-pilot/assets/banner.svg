@@ -1,145 +1,323 @@
-<svg id="artboard" data-theme="coding" xmlns="http://www.w3.org/2000/svg" width="1920" height="1200" viewBox="0 0 1920 1200" role="img" aria-labelledby="title desc">
-<title id="title">rea-pilot</title>
-  <desc id="desc">把 REA 接进你现在的助手，并确认真的连上</desc>
+<svg id="artboard" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">rea-pilot · REA 逆向工具领航 · 从配置到使用，只管提需求不用记工具</title>
+  <desc id="desc">帮你把 REA 逆向工具装进编程助手、确认真连上，之后你想查什么直接说，我来挑对工具帮你查，还能顺手查防破解和干净卸载</desc>
+  <defs>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#090706" flood-opacity="0.45"/>
+    </filter>
+    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="180" cy="60" r="980">
+      <stop offset="0" stop-color="#F2570F" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#F2570F" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#F2570F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A231E"/>
+    </pattern>
+    <marker id="arrow-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#F2570F"/>
+    </marker>
+    <marker id="arrow-branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#C2460B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#E8A84C"/>
+    </marker>
+    <g id="node-brand">
+      <circle cx="0" cy="0" r="14" fill="#F2570F" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#F2570F" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#F2570F"/>
+    </g>
+    <g id="node-amber">
+      <circle cx="0" cy="0" r="14" fill="#E8A84C" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#E8A84C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#E8A84C"/>
+    </g>
+  </defs>
+
   <style>
-    :root{--bg:#1A0E2E;--panel:#241540;--panel2:#2E1B52;--ink:#F3E9FF;--ink2:#C9B3E8;--muted:#9D86C4;--line:#3A2560;--accent:#FF6AC1;--accent2:#7C9CFF;--good:#63E6A0;--warn:#FBD38D;--bad:#FF8AA8;--neutral:#9D86C4;--brand:#FF6AC1;--glow:#FF6AC1}
-    [data-theme="coding"]{--bg:#00002C;--panel:#000124;--panel2:#171520;--ink:#FFFFFF;--ink2:#CCCCD5;--muted:#A1A1A1;--line:#333356;--accent:#FFD900;--accent2:#00F7FF;--good:#20A584;--warn:#FF4800;--bad:#FF0055;--neutral:#FF92A5;--brand:#FF0055;--glow:#FF0055}
-    [data-theme="news"]{--bg:#F8EFE8;--panel:#F6E4DB;--panel2:#FBF3EC;--ink:#171614;--ink2:#55524C;--muted:#6B655C;--line:#E2DDD3;--accent:#D6401A;--accent2:#2F6F8F;--good:#2F7A4F;--warn:#B7791F;--bad:#B3261E;--neutral:#7C756B;--brand:#D6401A;--glow:#D6401A}
-    .t-bg{fill:var(--bg)}.t-panel{fill:var(--panel)}.t-panel2{fill:var(--panel2)}
-    .c-ink{fill:var(--ink)}.c-ink2{fill:var(--ink2)}.c-muted{fill:var(--muted)}.c-bg{fill:var(--bg)}
-    .c-accent{fill:var(--accent)}.c-accent2{fill:var(--accent2)}.c-good{fill:var(--good)}.c-warn{fill:var(--warn)}.c-bad{fill:var(--bad)}.c-neutral{fill:var(--neutral)}.c-brand{fill:var(--brand)}
-    .s-line{stroke:var(--line)}.s-accent{stroke:var(--accent)}.s-accent2{stroke:var(--accent2)}.s-good{stroke:var(--good)}.s-warn{stroke:var(--warn)}.s-bad{stroke:var(--bad)}.s-neutral{stroke:var(--neutral)}
-    .sc-glow{stop-color:var(--glow)}.sc-accent{stop-color:var(--accent)}.sc-accent2{stop-color:var(--accent2)}.sc-neutral{stop-color:var(--neutral)}.sc-good{stop-color:var(--good)}.sc-warn{stop-color:var(--warn)}.sc-bad{stop-color:var(--bad)}
-    text{font-family:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif}
-    .serif{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",SimSun,serif}
-    .flow-pulse{fill:none;stroke:var(--glow);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:6 22;opacity:.85;animation:tupu-flow 1.4s linear infinite}
-    @keyframes tupu-flow{to{stroke-dashoffset:-28}}
-    .s-card{transition:filter .25s ease,transform .25s ease;--card-glow:var(--glow)}
-    .s-card:hover{filter:brightness(1.2) drop-shadow(0 0 14px var(--card-glow));transform:translateY(-3px)}
-    .s-card[data-card="02"]{--card-glow:var(--bad)}
-    .s-card[data-card="03"]{--card-glow:var(--accent2)}
-    .s-card[data-card="04"]{--card-glow:var(--warn)}
-    .s-card[data-card="05"]{--card-glow:var(--neutral)}
-    .hl{fill:var(--accent)}
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif; }
+    .font-mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    .eyebrow { font-size: 20px; font-weight: 800; fill: #F2570F; letter-spacing: 0.4px; }
+    .hero-title { font-size: 36px; font-weight: 800; fill: #F3ECE2; letter-spacing: -0.3px; }
+    .hero-sub { font-size: 15px; fill: #C5BBB0; }
+    .stage-label { font-size: 12.5px; font-weight: 700; fill: #F2570F; letter-spacing: 0.8px; }
+    .card-bg { fill: #241F1B; stroke: #3A322B; stroke-width: 1.2; }
+    .card-dashed { fill: #201A15; stroke: #6E522B; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .pill-brand-bg { fill: #F2570F; }
+    .pill-brand-txt { font-size: 11.8px; font-weight: 700; fill: #171614; }
+    .pill-amber-bg { fill: #382A17; stroke: #6E522B; stroke-width: 0.9; }
+    .pill-amber-txt { font-size: 11.8px; font-weight: 700; fill: #E8A84C; }
+    .tag-muted { font-size: 11px; fill: #9A8F84; }
+    .card-h { font-size: 14.5px; font-weight: 700; fill: #F3ECE2; }
+    .card-p { font-size: 11.8px; fill: #C5BBB0; }
+    .artifact-bg { fill: #2E2823; stroke: #3F3730; stroke-width: 0.8; }
+    .artifact-txt { font-size: 10.6px; fill: #F3B765; font-weight: 600; }
+    .prompt-bg { fill: #181411; stroke: #362E28; stroke-width: 1; }
+    .prompt-txt { font-size: 10.6px; fill: #EAE2D6; }
+    .prompt-note { font-size: 10.6px; fill: #9A8F84; }
+    .edge-main { fill: none; stroke: #F2570F; stroke-width: 2.2; stroke-linecap: butt; }
+    .edge-branch { fill: none; stroke: #C2460B; stroke-width: 1.85; stroke-linecap: butt; }
+    .edge-side { fill: none; stroke: #E8A84C; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: butt; }
+    .flow-pulse { fill: none; stroke: #FF9D6C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 24; opacity: 0.8; animation: pulse-flow 1.6s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -30; } }
+    .edge-label-bg { fill: #2E2823; stroke: #4A3D34; stroke-width: 0.9; }
+    .edge-label { font-size: 11px; font-weight: 600; fill: #F3ECE2; }
   </style>
 
-  <rect class="t-bg" width="1920" height="1200"/>
-  <defs>
-    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1200"><stop class="sc-glow" offset="0" stop-opacity=".20"/><stop class="sc-glow" offset=".55" stop-opacity=".07"/><stop class="sc-glow" offset="1" stop-opacity="0"/></radialGradient>
-    <!-- 每条连线一条渐变：起点区块语义色 → 终点区块语义色（02 红 → 03 蓝 → 04 琥珀 → 05 灰） -->
-    <linearGradient id="grad-c1" gradientUnits="userSpaceOnUse" x1="960" y1="564" x2="1104" y2="596"><stop class="sc-bad" offset="0"/><stop class="sc-accent2" offset="1"/></linearGradient>
-    <linearGradient id="grad-c2" gradientUnits="userSpaceOnUse" x1="1470" y1="670" x2="528" y2="810"><stop class="sc-accent2" offset="0"/><stop class="sc-warn" offset="1"/></linearGradient>
-    <linearGradient id="grad-c3" gradientUnits="userSpaceOnUse" x1="960" y1="914" x2="1104" y2="940"><stop class="sc-warn" offset="0"/><stop class="sc-neutral" offset="1"/></linearGradient>
-  </defs>
-  <rect x="0" y="0" width="1920" height="1200" fill="url(#heroGlow)"/>
-  <rect class="c-brand" x="0" y="0" width="1920" height="5"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="#16120E"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="url(#heroGlow)"/>
+  <rect x="0" y="0" width="1600" height="5" fill="#F2570F"/>
+  <rect x="16" y="16" width="1568" height="1168" rx="14" fill="url(#paper-dots)" stroke="#332C26" stroke-width="1.2"/>
 
-  <!-- 安全边距：内容整体内缩，降低被 16:9 / 9:16 裁切丢失信息的概率 -->
-  <g id="safe-area" transform="translate(34,21) scale(0.965)">
+  <g transform="translate(48, 38)">
+    <g stroke="#F2570F" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 1) scale(1.05)">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+      <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+    </g>
+    <text x="34" y="22" class="font-sans eyebrow">07 · rea-pilot</text>
+    <rect x="208" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="241" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.1</text>
+    <text x="288" y="20" class="font-sans" font-size="14" fill="#A69B90">REA 逆向工具领航 · 从配置到使用，只管提需求不用记工具</text>
 
-  <!-- 连线：由 mapping 按 02/03/04/05 实际位置动态绘制 -->
-  <defs><linearGradient id="grad-l1" gradientUnits="userSpaceOnUse" x1="528" y1="685" x2="528" y2="845"><stop class="sc-bad" offset="0"/><stop class="sc-accent2" offset="1"/></linearGradient><linearGradient id="grad-l2" gradientUnits="userSpaceOnUse" x1="960" y1="948.5" x2="1120" y2="583"><stop class="sc-accent2" offset="0"/><stop class="sc-warn" offset="1"/></linearGradient><linearGradient id="grad-l3" gradientUnits="userSpaceOnUse" x1="1470" y1="684" x2="1470" y2="844"><stop class="sc-warn" offset="0"/><stop class="sc-neutral" offset="1"/></linearGradient></defs>
-<path d="M528 687 V833" stroke="url(#grad-l1)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path class="flow-pulse" d="M528 687 V833" fill="none"/>
-<path class="c-accent2" stroke="none" d="M520 833 L528 845 L536 833 Z"/>
-<path d="M1470 686 V832" stroke="url(#grad-l3)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path class="flow-pulse" d="M1470 686 V832" fill="none"/>
-<path class="c-neutral" stroke="none" d="M1462 832 L1470 844 L1478 832 Z"/>
-<path d="M960 948.5 C1030 948.5, 1050 583, 1106 583" stroke="url(#grad-l2)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<path class="flow-pulse" d="M960 948.5 C1030 948.5, 1050 583, 1106 583" fill="none"/>
-<path class="c-warn" stroke="none" d="M1106 575 L1118 583 L1106 591 Z"/>
+    <text x="0" y="68" class="font-serif hero-title">只管提需求，不用<tspan fill="#F2570F">记工具</tspan></text>
+    <text x="0" y="96" class="font-sans hero-sub">帮你把 REA 逆向工具装进编程助手、确认真连上，之后你想查什么直接说，我来挑对工具帮你查，还能顺手查防破解和干净卸载</text>
 
-  <!-- 01 VALUE · 眉标 + 大标题 + 结果条 -->
-  <g class="s-accent" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(96,60) scale(1.3)"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g>
-  <text x="140" y="86"><tspan class="c-accent" font-size="21" font-weight="700" letter-spacing="3">01 · </tspan><tspan class="c-accent" font-size="28" font-weight="800" dx="6">rea-pilot</tspan></text>
-  <text class="c-ink serif" x="96" y="166" font-size="56" font-weight="800">把 REA 接进助手，并<tspan x="96" dy="64"><tspan class="hl">确认真的连上</tspan></tspan></text>
-  <!-- 01 下方内容（promise / 结果条）：主标题折两行时整体下移 HL_SHIFT -->
-  <g transform="translate(0, 64)">
-  <text class="c-ink2 serif" x="96" y="218" font-size="24">先体检、再出计划、你确认后才动手</text>
-  <rect class="t-panel2 s-line" x="96" y="248" width="864" height="48" rx="14"/>
-  <text x="120" y="279" font-size="20"><tspan class="c-accent" font-weight="700">结果：</tspan><tspan class="c-ink">可用的 REA 接入 + 选路与加固清单</tspan></text>
+    <rect x="0" y="112" width="912" height="38" rx="10" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="16" y="136" class="font-sans" font-size="13.8">
+      <tspan fill="#F2570F" font-weight="700">到手的实在结果：</tspan>
+      <tspan fill="#F3ECE2" font-weight="600">改配置前的备份清单 + 三步真连上回执 + 直接查出来的分析结论或防破解建议</tspan>
+    </text>
   </g>
 
-  <!-- 一句话理解 · 标题留两行高度 -->
-  <rect class="t-panel s-line" x="1120" y="66" width="700" height="252" rx="14"/>
-  <text x="1148" y="118"><tspan class="c-accent2" font-size="21" font-weight="700">本机现状 → 六条工作流选一 → 带实测输出的回执</tspan></text>
-  <text class="c-ink serif" x="1148" y="178" font-size="30" font-weight="700">把 REA 接进你现在的助手，并确认真的连上</text>
-  <text class="c-ink serif" x="1148" y="222" font-size="30" font-weight="700"></text>
-  <rect class="t-bg s-line" x="1694" y="48" width="140" height="36" rx="12"/>
-  <text class="c-muted" x="1764" y="71" text-anchor="middle" font-size="15" letter-spacing="2">一句话理解</text>
+  <g transform="translate(980, 38)">
+    <rect x="0" y="0" width="572" height="150" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="18" y="26" class="font-sans" font-size="13" font-weight="700" fill="#E8A84C">输入 → 处理 → 输出 · 核心机制</text>
+    <text x="18" y="52" class="font-sans" font-size="13.5" font-weight="600">
+      <tspan fill="#A69B90">输入：</tspan><tspan fill="#F3ECE2">想装好 / 想查软件</tspan>
+      <tspan fill="#F2570F">  ▸  </tspan>
+      <tspan fill="#A69B90">处理：</tspan><tspan fill="#F3ECE2">先备份再配 · 验通 · 按需求挑工具</tspan>
+    </text>
+    <text x="18" y="76" class="font-sans" font-size="13.8" font-weight="700">
+      <tspan fill="#A69B90">输出：</tspan><tspan fill="#F3B765">真连上的工具 &amp; 直接查出的结果</tspan>
+    </text>
+    <line x1="18" y1="92" x2="554" y2="92" stroke="#332C26" stroke-width="1"/>
+    <line x1="18" y1="120" x2="52" y2="120" class="edge-main" marker-end="url(#arrow-brand)"/>
+    <text x="60" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">主线流向</text>
+    <line x1="146" y1="120" x2="180" y2="120" class="edge-branch" marker-end="url(#arrow-branch)"/>
+    <text x="188" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">条件 / 并行分支</text>
+    <line x1="336" y1="120" x2="370" y2="120" class="edge-side" marker-end="url(#arrow-amber)"/>
+    <text x="378" y="124" class="font-sans" font-size="12.5" fill="#E8A84C">只读探针 / 门禁校验</text>
+  </g>
 
-  <!-- 分段小标：顶部居中 + 两侧横线（各 120px） -->
-  <line class="s-line" x1="700" y1="44" x2="820" y2="44"/>
-  <text class="c-muted" x="960" y="50" text-anchor="middle" font-size="17">从价值到边界 · 一条线读懂</text>
-  <line class="s-line" x1="1100" y1="44" x2="1220" y2="44"/>
+  <g transform="translate(48, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#3B1E18" stroke="#6E3328" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FF8A75">旧痛点</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" fill="#C5BBB0">装完以为连上了，对话里却找不到工具；REA 工具几十个，每次都要翻文档背参数；升级后配置还卡在旧版本。</text>
 
-  <!-- 02 PROBLEM -->
-  <g class="s-card" data-card="02">
-<g class="s-bad" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(96,418) scale(1.4)"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
-<text class="c-bad serif" x="142" y="444" font-size="26" font-weight="700">02 · 解决什么麻烦</text>
-<rect class="t-panel s-line" x="96" y="482" width="864" height="203" rx="14"/>
-<line class="s-line" x1="484.8" y1="529" x2="484.8" y2="638"/>
-<text class="c-muted" x="120" y="516" text-anchor="start" font-size="18"><tspan x="120">REA 装得上，却接不上、说不清</tspan></text>
-<text class="c-bad" x="120" y="556" font-size="16" font-weight="700" letter-spacing="1">原来的成本</text>
-<text class="c-ink" x="120" y="584" text-anchor="start" font-size="19"><tspan x="120">Node 版本与宿主配置格式全靠猜，</tspan><tspan dy="29" x="120">doctor 绿了 ≠ 会话里有工具，工具多到</tspan><tspan dy="29" x="120">不知先用哪个</tspan></text>
-<text class="c-good" x="508.8" y="516" font-size="16" font-weight="700" letter-spacing="1">Skill 带来的改变</text>
-<text class="c-good" x="508.8" y="546" text-anchor="start" font-size="20" font-weight="700"><tspan x="508.8">接入变成一条可核对流水线</tspan></text>
-<text class="c-muted" x="508.8" y="584" text-anchor="start" font-size="17"><tspan x="508.8">每条结论都带实测输出</tspan></text>
-</g>
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">硬核解法</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">改配置前先列清单和备份，你点头才动；三步实测确认真连上；你说想查什么我直接调工具，不用背命令。</text>
+  </g>
 
-  <!-- 03 MECHANISM -->
-  <g class="s-card" data-card="03">
-<g class="s-accent2" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(96,781) scale(1.4)"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></g>
-<text class="c-accent2 serif" x="142" y="807" font-size="26" font-weight="700">03 · 它怎么做到</text>
-<rect class="t-panel s-line" x="96" y="845" width="864" height="207" rx="14"/>
-<rect class="t-panel2 s-line" x="110" y="859" width="261.3333333333333" height="97" rx="10"/>
-<text class="c-ink" x="240.66666666666666" y="896" text-anchor="middle" font-size="17" font-weight="700"><tspan x="240.66666666666666">体检分流</tspan></text>
-<text class="c-muted" x="240.66666666666666" y="927" text-anchor="middle" font-size="13"><tspan x="240.66666666666666">rea doctor 按 classification</tspan><tspan dy="19" x="240.66666666666666">分流</tspan></text>
-<rect class="t-panel2 s-line" x="397.3333333333333" y="859" width="261.3333333333333" height="97" rx="10"/>
-<text class="c-ink" x="528" y="896" text-anchor="middle" font-size="17" font-weight="700"><tspan x="528">出计划再执行</tspan></text>
-<text class="c-muted" x="528" y="927" text-anchor="middle" font-size="13"><tspan x="528">dry-run 计划先给人看，同意才动手</tspan></text>
-<rect class="t-panel2 s-line" x="684.6666666666666" y="859" width="261.3333333333333" height="97" rx="10"/>
-<text class="c-ink" x="815.3333333333333" y="896" text-anchor="middle" font-size="17" font-weight="700"><tspan x="815.3333333333333">三问验证</tspan></text>
-<text class="c-muted" x="815.3333333333333" y="927" text-anchor="middle" font-size="13"><tspan x="815.3333333333333">doctor / aligned / 重启后真出现</tspan></text>
-<text class="c-muted" x="110" y="978" text-anchor="start" font-size="14"><tspan x="110">组件：SKILL.md · workflows/ · toolset 版本锚</tspan></text>
-<text class="c-ink" x="110" y="1028" text-anchor="start" font-size="18" font-weight="700"><tspan x="110">输出：人读安装计划与执行结果 + 三问验证回执 + 最小路径命令 / 加固清单</tspan></text>
-</g>
+  <g transform="translate(810, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">适用主场</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">把 REA 接到编程助手、分析 App/桌面软件/网页通信、给自家软件做防破解体检、升级同步或卸载还原。</text>
 
-  <!-- 04 USAGE -->
-  <g class="s-card" data-card="04">
-<g class="s-warn" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1120,418) scale(1.4)"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></g>
-<text class="c-warn serif" x="1166" y="444" font-size="26" font-weight="700">04 · 我什么时候用</text>
-<rect class="t-panel s-line" x="1120" y="482" width="700" height="202" rx="14"/>
-<line class="s-line" x1="1435" y1="529" x2="1435" y2="637"/>
-<text class="c-warn" x="1144" y="516" font-size="16" font-weight="700" letter-spacing="1">什么时候用</text>
-<text class="c-ink" x="1144" y="546" text-anchor="start" font-size="19"><tspan x="1144">装 REA 或换宿主重接，确认连</tspan><tspan dy="29" x="1144">接真的生效，给具体目标选最</tspan><tspan dy="29" x="1144">小路径</tspan></text>
-<text class="c-accent2" x="1144" y="643" text-anchor="start" font-size="18"><tspan x="1144">宿主名与平台 / 目标类型或文件</tspan></text>
-<text class="c-warn" x="1459" y="516" font-size="16" font-weight="700" letter-spacing="1">怎么调用</text>
-<text class="c-ink" x="1459" y="546" text-anchor="start" font-size="20" font-weight="700"><tspan x="1459">说「帮我装 REA」或「这个 exe 怎么</tspan><tspan dy="30" x="1459">逆」</tspan></text>
-<text class="c-muted" x="1459" y="618" font-size="17">拿到：</text>
-<text class="c-good" x="1459" y="642" text-anchor="start" font-size="19" font-weight="700"><tspan x="1459">接入与验证流程 + 选路命令与加固建议</tspan></text>
-</g>
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#382A17" stroke="#6E522B" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#E8A84C">严格边界</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" fill="#C5BBB0">普通看源码项目（用不到逆向工具）、破解他人软件或偷密钥；绝不凭记忆瞎编工具名。</text>
+  </g>
 
-  <!-- 05 BOUNDARY -->
-  <g class="s-card" data-card="05">
-<g class="s-neutral" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1120,780) scale(1.4)"><circle cx="12" cy="12" r="10"/><path d="M4.929 4.929 19.07 19.071"/></g>
-<text class="c-neutral serif" x="1166" y="806" font-size="26" font-weight="700">05 · 什么时候别用</text>
-<rect class="t-panel s-line" x="1120" y="844" width="700" height="196" rx="14"/>
-<line class="s-line" x1="1435" y1="885" x2="1435" y2="964"/>
-<text class="c-good" x="1134" y="878" font-size="16" font-weight="700" letter-spacing="1">适合</text>
-<text class="c-ink" x="1134" y="906" text-anchor="start" font-size="18"><tspan x="1134">第一次装 REA 或换宿主重接，想确</tspan><tspan dy="27" x="1134">认连接真的生效，给自己拥有的应</tspan><tspan dy="27" x="1134">用做加固</tspan></text>
-<text class="c-bad" x="1451" y="878" font-size="16" font-weight="700" letter-spacing="1">不适合</text>
-<text class="c-ink" x="1451" y="906" text-anchor="start" font-size="18"><tspan x="1451">连上后的调查步骤（读官方技能），纯源码</tspan><tspan dy="27" x="1451">仓库的架构阅读，未授权资产的破解</tspan></text>
-<text class="c-muted" x="1134" y="1003" text-anchor="start" font-size="15"><tspan x="1134">分析引擎自备，REA 不下载；配置路径由宿主自己探索；工具清单随版本重生成</tspan></text>
-</g>
+  <line x1="48" y1="298" x2="1552" y2="298" stroke="#332C26" stroke-width="1"/>
+  <text x="213.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 01 · 第一步：安全装进编程助手</text>
+  <text x="604.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 02 · 第二步：确认真连上 &amp; 升级同步</text>
+  <text x="995.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 03 · 第三步：只管提需求，我挑工具查</text>
+  <text x="1386.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 04 · 第四步：自家软件防破解 &amp; 卸载还原</text>
 
-  <!-- FOOTER：安装命令 + 分隔线 + 左侧「怎么用」 + 右侧品牌与标语（位置由 mapping 按内容高度动态计算） -->
-  <text x="96" y="1096" text-anchor="start" font-size="15"><tspan class="c-muted">安装 ▸ </tspan><tspan class="c-accent2" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill rea-pilot</tspan></text>
-<text class="c-muted" x="96" y="1138" font-size="15">怎么用</text>
-  <line class="s-accent" x1="149" y1="1124.4" x2="149" y2="1169.95" stroke-width="3" stroke-linecap="round"/>
-  <text class="c-ink" x="163" y="1138" font-size="17" font-weight="700">用 rea-pilot 把 REA 装进我当前的助手：先跑 rea doctor 体检，再把 setup --dry-run 的改动翻译</text>
-  <text class="c-ink" x="163" y="1164" font-size="17" font-weight="700">成人话给我确认，同意后执行，最后三问验证。</text>
-<line class="s-line" x1="1630.25" y1="1159" x2="1670.25" y2="1159" stroke-width="2"/>
-<a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none"><text x="1824" y="1164" text-anchor="end" font-size="17" font-weight="900" class="c-brand">B站·宝藏二哥AIA</text></a>
+  <line x1="409" y1="308" x2="409" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="800" y1="308" x2="800" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1191" y1="308" x2="1191" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <path d="M 213.5 690 L 213.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 379 490 L 434 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 379 490 L 430 490" class="flow-pulse"/>
+  <path d="M 379 880 C 402 880, 402 574, 412 574 L 434 574" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 604.5 690 L 604.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 770 490 L 825 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 770 490 L 821 490" class="flow-pulse"/>
+  <path d="M 770 564 C 798 564, 798 880, 806 880 L 825 880" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 995.5 580 L 995.5 597" class="edge-side" marker-end="url(#arrow-amber)"/>
+  <path d="M 1161 490 L 1216 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 1161 880 C 1188 880, 1188 574, 1196 574 L 1216 574" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1386.5 690 L 1386.5 717" class="edge-main" marker-end="url(#arrow-brand)"/>
+
+  <rect x="157.5" y="695" width="112" height="20" rx="5" class="edge-label-bg"/>
+  <text x="213.5" y="709" text-anchor="middle" class="font-sans edge-label">小众助手交给它自配</text>
+  <rect x="548.5" y="695" width="112" height="20" rx="5" class="edge-label-bg"/>
+  <text x="604.5" y="709" text-anchor="middle" class="font-sans edge-label">升级后同步刷新工具</text>
+
+  <use href="#node-brand" x="213.5" y="340"/>
+  <g transform="translate(48, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">装进常用助手</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">先看清单 · 你点头才改配置</text>
+    <text x="16" y="62" class="font-sans card-h">先查环境 · 列清改哪和备份再安装</text>
+    <text x="16" y="87" class="font-sans card-p">1. 先只读查本机环境，缺反编译引擎也不卡死</text>
+    <text x="16" y="108" class="font-sans card-p">2. 先模拟看要改哪些文件和备份路径，列给你</text>
+    <text x="16" y="129" class="font-sans card-p">3. 必须等你明确说「同意」才写入，绝不强改</text>
+    <text x="16" y="150" class="font-sans card-p">4. 遇到系统拦截脚本时自动切兼容方式绕过</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">底线: 没写明备份路径的改动一律不执行</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"帮我把 REA 装好并接到我现在的编程助手"</text>
+    <text x="26" y="273" class="font-sans prompt-note">先给你看人话版修改清单，你点头才落地</text>
+  </g>
+  <use href="#node-brand" x="213.5" y="732"/>
+  <g transform="translate(48, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">接进小众助手</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">自动适配 · 不瞎猜路径</text>
+    <text x="16" y="62" class="font-sans card-h">列表外的助手，把配置步骤交给它自己</text>
+    <text x="16" y="87" class="font-sans card-p">1. 官方脚本认不出你的客户端时，自动切这条路</text>
+    <text x="16" y="108" class="font-sans card-p">2. 只给出通用启动参数和一段让助手自配的提示</text>
+    <text x="16" y="129" class="font-sans card-p">3. 绝不瞎猜或硬写未知客户端的配置文件路径</text>
+    <text x="16" y="150" class="font-sans card-p">4. 让助手自己写进配置，写完再按三步验通</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">交付: 通用启动参数 + 让助手自配的提示词</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"我用的客户端不在官方列表里，怎么接？"</text>
+    <text x="26" y="273" class="font-sans prompt-note">不瞎改陌生配置，把写入权交给客户端自己</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="340"/>
+  <g transform="translate(439, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">三步确认连上</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">硬规定 · 绿灯不等于真连上</text>
+    <text x="16" y="62" class="font-sans card-h">必须现场跑通三件事，才敢说「连上了」</text>
+    <text x="16" y="87" class="font-sans card-p">1. 先查后台服务是否健康、工具数量对不对得上</text>
+    <text x="16" y="108" class="font-sans card-p">2. 再查当前编程助手的接入状态是不是已对齐</text>
+    <text x="16" y="129" class="font-sans card-p">3. 重启助手后，对话工具栏里真能看到逆向工具</text>
+    <text x="16" y="150" class="font-sans card-p">4. 哪一步卡住就把原始报错贴出来，绝不敷衍</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">回执: 实测命令 + 关键输出 + 还没验的项</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"帮我看看 REA 装好了没，证明它真的连上了"</text>
+    <text x="26" y="273" class="font-sans prompt-note">顺便核对版本号，防止配置里还钉着旧版本</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="732"/>
+  <g transform="translate(439, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">升级刷新工具</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">版本对齐 · 一切以本机实测为准</text>
+    <text x="16" y="62" class="font-sans card-h">升级后重对齐配置 · 现场生成最新工具表</text>
+    <text x="16" y="87" class="font-sans card-p">1. REA 更新极快，绝不靠记忆或手抄旧工具表</text>
+    <text x="16" y="108" class="font-sans card-p">2. 现场查本机真实版本号与当前可用工具列表</text>
+    <text x="16" y="129" class="font-sans card-p">3. 发现工具对不上，自动重新生成最新工具快照</text>
+    <text x="16" y="150" class="font-sans card-p">4. 提醒更新助手配置里写死的旧版本号，防报错</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">准则: 一切以本机现场实测出来的工具为准</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"REA 刚升了新版，帮我把工具和配置对齐"</text>
+    <text x="26" y="273" class="font-sans prompt-note">彻底告别「明明升级了却调用失败」的玄学</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="340"/>
+  <g transform="translate(830, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">按目标选路子</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">领航核心 · 不用自己背几十个工具</text>
+    <text x="16" y="62" class="font-sans card-h">区分软件类型 · 没装大引擎也能找替代路</text>
+    <text x="16" y="87" class="font-sans card-p">1. 先看你想查啥：手机 App、桌面软件、网页或抓包</text>
+    <text x="16" y="108" class="font-sans card-p">2. 没装重型反编译软件也别慌，先查脚本或包结构</text>
+    <text x="16" y="129" class="font-sans card-p">3. 需要自备反编译环境时，只给下载和配置指引</text>
+    <text x="16" y="150" class="font-sans card-p">4. 守住底线：只查你自己拥有或拿到授权的程序</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">思路: 看目标类型 → 缺什么证据 → 走最省事的路</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"我想看一个桌面客户端的接口通信，怎么查？"</text>
+    <text x="26" y="273" class="font-sans prompt-note">你只管说出想查什么，领航员帮你选最省事的路</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="732"/>
+  <g transform="translate(830, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">直接调工具查</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">帮你动手 · 交结论也交依据</text>
+    <text x="16" y="62" class="font-sans card-h">自动挑对工具取证 · 用完提醒关后台</text>
+    <text x="16" y="87" class="font-sans card-p">1. 听懂你的需求后，直接调用对应的逆向工具</text>
+    <text x="16" y="108" class="font-sans card-p">2. 回复必带「用了哪个工具 + 原始依据 + 结论」</text>
+    <text x="16" y="129" class="font-sans card-p">3. 查代码详情自动拉完整内容，防止只给半截</text>
+    <text x="16" y="150" class="font-sans card-p">4. 用完重型分析会话会提醒你及时关掉省内存</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">提醒: 动手机调试或抓包前先说清怎么收尾</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">分工边界：</text>
+    <text x="26" y="253" class="font-sans prompt-note">接通之后怎么深挖证据，直接交给专业分析流程</text>
+    <text x="26" y="273" class="font-sans prompt-note">动到手机调试或抓包代理前，一定先问过你再开</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="340"/>
+  <g transform="translate(1221, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="81" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="56.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">防破解体检</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">攻防反推 · 查自家软件安全短板</text>
+    <text x="16" y="62" class="font-sans card-h">确认是你自己的项目 · 查短板给加固改法</text>
+    <text x="16" y="87" class="font-sans card-p">1. 先确认是你自己的项目，绝不输出任何真实密钥</text>
+    <text x="16" y="108" class="font-sans card-p">2. 排查算法、密钥、校验、混淆、加壳和运行环境</text>
+    <text x="16" y="129" class="font-sans card-p">3. 挑出你这项目最该补的几层，讲清性能代价</text>
+    <text x="16" y="150" class="font-sans card-p">4. 每条建议都附「改完后怎么用 REA 复测才算过」</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">交付: 该补哪几层 + 改造成本 + 复测验收标准</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"怎么给我的桌面客户端防反编译和防抓包？"</text>
+    <text x="26" y="273" class="font-sans prompt-note">只讲务实防护方案，绝不吹牛说「绝对破不了」</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="732"/>
+  <g transform="translate(1221, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="92" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="62.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">干净卸载还原</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">随时可退 · 装坏了原样恢复</text>
+    <text x="16" y="62" class="font-sans card-h">先查现状再卸载 · 照备份把助手配置还原</text>
+    <text x="16" y="87" class="font-sans card-p">1. 装乱或升级报错时，先只读查清改过哪些配置</text>
+    <text x="16" y="108" class="font-sans card-p">2. 跑卸载或清数据前同样先给你看预览，不盲删</text>
+    <text x="16" y="129" class="font-sans card-p">3. 照着备份文件把编程助手的配置原样恢复</text>
+    <text x="16" y="150" class="font-sans card-p">4. 还原后再查一遍状态，确保没留半截残留报错</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">步骤: 查现状 → 确认卸载 → 还原备份 → 验干净</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">直接这么说：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"REA 接入后报错了，帮我卸干净并还原配置"</text>
+    <text x="26" y="273" class="font-sans prompt-note">全程有据可查、随时可逆，不留配置垃圾</text>
+  </g>
+
+  <g transform="translate(48, 1096)">
+    <rect x="0" y="0" width="1504" height="74" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.2"/>
+    <text x="20" y="28" class="font-sans" font-size="14.5">
+      <tspan fill="#A69B90" font-weight="700">安装 ▸ </tspan>
+      <tspan class="font-mono" fill="#E8A84C" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill rea-pilot</tspan>
+    </text>
+    <text x="1484" y="28" text-anchor="end" class="font-mono" font-size="13" fill="#9A8F84">GitHub · ErgeAIA/ErgeAIA-skills</text>
+    <line x1="20" y1="40" x2="1484" y2="40" stroke="#302923" stroke-width="1"/>
+    <text x="20" y="62" class="font-sans" font-size="13.2" fill="#A69B90" font-weight="700">用法</text>
+    <rect x="56" y="48" width="3" height="17" rx="1.5" fill="#F2570F"/>
+    <text x="69" y="62" class="font-sans" font-size="13.2" font-weight="700" fill="#F3ECE2">先备份再装进助手 → 三步确认真连上 → 说出你想查什么，我来挑工具查 → 用完可做防破解体检或按备份一键还原</text>
+    <a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none">
+      <text x="1484" y="63" text-anchor="end" class="font-sans" font-size="16" font-weight="900" fill="#F2570F">B站·宝藏二哥AIA</text>
+    </a>
   </g>
 </svg>

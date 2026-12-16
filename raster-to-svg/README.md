@@ -1,6 +1,6 @@
 # raster-to-svg
 
-![raster-to-svg](assets/banner.png)
+![raster-to-svg](assets/banner.svg)
 
 **把一张图或几个字，变成能改的 SVG。** 不是一张糊着的位图外套，是分组可编辑的轮廓、能导出的坐标表，外加一个用**真渲染器**渲你交付件算出来的保真分。
 

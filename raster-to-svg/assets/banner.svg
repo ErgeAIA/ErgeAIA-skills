@@ -1,33 +1,323 @@
-<svg width="1200" height="400" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
-<defs><style>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@700;900&amp;display=swap');</style>
-<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffe9dc" stroke-opacity="0.035" stroke-width="1"/></pattern></defs>
-<rect width="1200" height="400" fill="#1a0f0c"/>
-<rect width="1200" height="400" fill="url(#grid)"/>
-<rect x="0" y="0" width="1200" height="9" fill="#F26A1B"></rect>
-<rect class="lmark" x="40" y="352" width="9" height="28" fill="#F26A1B"/><rect class="lmark" x="40" y="371" width="28" height="9" fill="#F26A1B"/>
-<text x="80" y="88" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" letter-spacing="3" fill="#F26A1B">AGENT SKILL · RASTER → SVG</text>
-<text x="80" y="176" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="72" font-weight="900" fill="#ffe9dc" letter-spacing="-2.5">raster-to-svg</text>
-<text x="80" y="210" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="500" letter-spacing="4" fill="#c08a6e">CONTOUR TRACER</text>
-<text x="80" y="250" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif" font-size="26" font-weight="700" fill="#e6b49a" letter-spacing="1">位图描成可编辑轮廓</text>
-<text x="80" y="282" font-family="'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', serif" font-size="17" font-weight="500" fill="#e6b49a" letter-spacing="0.5">分组<tspan font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="700" fill="#F26A1B"> · </tspan>坐标表<tspan font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="700" fill="#F26A1B"> · </tspan>彩色分层<tspan font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-weight="700" fill="#F26A1B"> · </tspan>低对比墨</text>
-<text x="80" y="312" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="400" fill="#c08a6e" letter-spacing="0.3"><tspan fill="#F26A1B" font-weight="700">0.933</tspan> IoU · <tspan fill="#F26A1B" font-weight="700">25</tspan> 节点/字形 · <tspan fill="#F26A1B" font-weight="700">765 B</tspan> · 12 字形真值语料</text>
-<text x="80" y="344" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#c08a6e" letter-spacing="0.3">github.com/ErgeAIA/ErgeAIA-skills · MIT</text>
-<text x="740" y="88" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#F26A1B">TRACE PIPELINE</text>
-<rect x="740" y="132" width="318" height="34" rx="4" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-<text x="756" y="153" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#f26a1b">01</text>
-<text x="778" y="153" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#e6b49a">读入位图 / 或口述的字</text>
-<circle cx="1058" cy="149" r="2.5" fill="#f26a1b"/><path d="M 1058 149 H 1075 V 174" fill="none" stroke="#f26a1b" stroke-width="2"/><path d="M 1070.5 174 L 1075 180 L 1079.5 174 Z" fill="#f26a1b"/>
-<rect x="740" y="180" width="352" height="34" rx="4" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-<text x="756" y="201" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#eb631a">02</text>
-<text x="778" y="201" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#e6b49a">4× 超采样取 50% 覆盖边</text>
-<circle cx="1092" cy="197" r="2.5" fill="#eb631a"/><path d="M 1092 197 H 1109 V 222" fill="none" stroke="#eb631a" stroke-width="2"/><path d="M 1104.5 222 L 1109 228 L 1113.5 222 Z" fill="#eb631a"/>
-<rect x="740" y="228" width="386" height="34" rx="4" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-<text x="756" y="249" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#e45d18">03</text>
-<text x="778" y="249" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#e6b49a">逐轮廓择折线或曲线</text>
-<circle cx="1126" cy="245" r="2.5" fill="#e45d18"/><path d="M 1126 245 H 1143 V 270" fill="none" stroke="#e45d18" stroke-width="2"/><path d="M 1138.5 270 L 1143 276 L 1147.5 270 Z" fill="#e45d18"/>
-<rect x="740" y="276" width="420" height="34" rx="4" fill="#241512" stroke="#4a2c22" stroke-width="1"/>
-<text x="756" y="297" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#dc5617">04</text>
-<text x="778" y="297" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" fill="#e6b49a">resvg 复核交付的那个 SVG</text>
-<circle cx="1160" cy="293" r="2.5" fill="#dc5617"/>
-<text x="740" y="358" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" font-weight="500" letter-spacing="1" fill="#ffe9dc">位图 → 轮廓 → 分组 SVG → 可复算的数</text>
+<svg id="artboard" xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">raster-to-svg · 位图描摹与真渲染器保真验真 · 分组可编辑矢量工作台</title>
+  <desc id="desc">4 倍超采样等值线提取、逐轮廓折线与三次曲线双引擎择优、保留内腔孔洞，并用真渲染器核验保真分</desc>
+  <defs>
+    <filter id="card-shadow" x="-6%" y="-6%" width="112%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#090706" flood-opacity="0.45"/>
+    </filter>
+    <radialGradient id="heroGlow" gradientUnits="userSpaceOnUse" cx="180" cy="60" r="980">
+      <stop offset="0" stop-color="#F2570F" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#F2570F" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#F2570F" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#2A231E"/>
+    </pattern>
+    <marker id="arrow-brand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#F2570F"/>
+    </marker>
+    <marker id="arrow-branch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#C2460B"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.8 L 9.5 5 L 1 8.2 L 2.8 5 Z" fill="#E8A84C"/>
+    </marker>
+    <g id="node-brand">
+      <circle cx="0" cy="0" r="14" fill="#F2570F" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#F2570F" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#F2570F"/>
+    </g>
+    <g id="node-amber">
+      <circle cx="0" cy="0" r="14" fill="#E8A84C" fill-opacity="0.18"/>
+      <circle cx="0" cy="0" r="8.5" fill="#241F1B" stroke="#E8A84C" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="3.8" fill="#E8A84C"/>
+    </g>
+  </defs>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    .font-serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif; }
+    .font-mono { font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+    .eyebrow { font-size: 20px; font-weight: 800; fill: #F2570F; letter-spacing: 0.4px; }
+    .hero-title { font-size: 36px; font-weight: 800; fill: #F3ECE2; letter-spacing: -0.3px; }
+    .hero-sub { font-size: 15px; fill: #C5BBB0; }
+    .stage-label { font-size: 12.5px; font-weight: 700; fill: #F2570F; letter-spacing: 0.8px; }
+    .card-bg { fill: #241F1B; stroke: #3A322B; stroke-width: 1.2; }
+    .card-dashed { fill: #201A15; stroke: #6E522B; stroke-width: 1.4; stroke-dasharray: 5 4; }
+    .pill-brand-bg { fill: #F2570F; }
+    .pill-brand-txt { font-size: 11.8px; font-weight: 700; fill: #171614; }
+    .pill-amber-bg { fill: #382A17; stroke: #6E522B; stroke-width: 0.9; }
+    .pill-amber-txt { font-size: 11.8px; font-weight: 700; fill: #E8A84C; }
+    .tag-muted { font-size: 11px; fill: #9A8F84; }
+    .card-h { font-size: 14.5px; font-weight: 700; fill: #F3ECE2; }
+    .card-p { font-size: 11.8px; fill: #C5BBB0; }
+    .artifact-bg { fill: #2E2823; stroke: #3F3730; stroke-width: 0.8; }
+    .artifact-txt { font-size: 10.6px; fill: #F3B765; font-weight: 600; }
+    .prompt-bg { fill: #181411; stroke: #362E28; stroke-width: 1; }
+    .prompt-txt { font-size: 10.6px; fill: #EAE2D6; }
+    .prompt-note { font-size: 10.6px; fill: #9A8F84; }
+    .edge-main { fill: none; stroke: #F2570F; stroke-width: 2.2; stroke-linecap: butt; }
+    .edge-branch { fill: none; stroke: #C2460B; stroke-width: 1.85; stroke-linecap: butt; }
+    .edge-side { fill: none; stroke: #E8A84C; stroke-width: 1.75; stroke-dasharray: 5 4; stroke-linecap: butt; }
+    .flow-pulse { fill: none; stroke: #FF9D6C; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 6 24; opacity: 0.8; animation: pulse-flow 1.6s linear infinite; }
+    @keyframes pulse-flow { to { stroke-dashoffset: -30; } }
+    .edge-label-bg { fill: #2E2823; stroke: #4A3D34; stroke-width: 0.9; }
+    .edge-label { font-size: 11px; font-weight: 600; fill: #F3ECE2; }
+  </style>
+
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="#16120E"/>
+  <rect x="0" y="0" width="1600" height="1200" rx="18" fill="url(#heroGlow)"/>
+  <rect x="0" y="0" width="1600" height="5" fill="#F2570F"/>
+  <rect x="16" y="16" width="1568" height="1168" rx="14" fill="url(#paper-dots)" stroke="#332C26" stroke-width="1.2"/>
+
+  <g transform="translate(48, 38)">
+    <g stroke="#F2570F" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(0, 1) scale(1.05)">
+      <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
+      <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
+    </g>
+    <text x="34" y="22" class="font-sans eyebrow">06 · raster-to-svg</text>
+    <rect x="251" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="284" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v0.1.1</text>
+    <text x="331" y="20" class="font-sans" font-size="14" fill="#A69B90">位图描摹与真渲染器保真验真 · 分组可编辑矢量工作台</text>
+
+    <text x="0" y="68" class="font-serif hero-title">把位图或文字变成<tspan fill="#F2570F">分组可改</tspan>的真矢量</text>
+    <text x="0" y="96" class="font-sans hero-sub">4 倍超采样等值线提取、逐轮廓折线与三次曲线双引擎择优、保留内腔孔洞，并用真渲染器核验保真分</text>
+
+    <rect x="0" y="112" width="912" height="38" rx="10" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="16" y="136" class="font-sans" font-size="13.8">
+      <tspan fill="#F2570F" font-weight="700">六类交付件：</tspan>
+      <tspan fill="#F3ECE2" font-weight="600">&lt;name&gt;.svg（按字形分组 + evenodd 孔洞） + 交互编辑器 .html + 顶点/控制点坐标表 + 真渲染三联对比图</tspan>
+    </text>
+  </g>
+
+  <g transform="translate(980, 38)">
+    <rect x="0" y="0" width="572" height="150" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.1"/>
+    <text x="18" y="26" class="font-sans" font-size="13" font-weight="700" fill="#E8A84C">输入 → 处理 → 输出 · 核心机制</text>
+    <text x="18" y="52" class="font-sans" font-size="13.5" font-weight="600">
+      <tspan fill="#A69B90">输入：</tspan><tspan fill="#F3ECE2">PNG 位图 / 口述文字</tspan>
+      <tspan fill="#F2570F">  ▸  </tspan>
+      <tspan fill="#A69B90">处理：</tspan><tspan fill="#F3ECE2">4x 等值线 · 双引擎拟合 · resvg 验</tspan>
+    </text>
+    <text x="18" y="76" class="font-sans" font-size="13.8" font-weight="700">
+      <tspan fill="#A69B90">输出：</tspan><tspan fill="#F3B765">可编辑 SVG + 坐标表 + 交互编辑器</tspan>
+    </text>
+    <line x1="18" y1="92" x2="554" y2="92" stroke="#332C26" stroke-width="1"/>
+    <line x1="18" y1="120" x2="52" y2="120" class="edge-main" marker-end="url(#arrow-brand)"/>
+    <text x="60" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">主线流向</text>
+    <line x1="146" y1="120" x2="180" y2="120" class="edge-branch" marker-end="url(#arrow-branch)"/>
+    <text x="188" y="124" class="font-sans" font-size="12.5" fill="#EAE2D6">条件 / 并行分支</text>
+    <line x1="336" y1="120" x2="370" y2="120" class="edge-side" marker-end="url(#arrow-amber)"/>
+    <text x="378" y="124" class="font-sans" font-size="12.5" fill="#E8A84C">只读探针 / 门禁校验</text>
+  </g>
+
+  <g transform="translate(48, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#3B1E18" stroke="#6E3328" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#FF8A75">旧痛点</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" fill="#C5BBB0">普通工具输出巨型单路径没法改；把「口」字内腔填成实心；细笔画内缩断墨；直角被描成圆角还虚报高分。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">硬核解法</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">50% 灰度覆盖率等值线保细笔画；逐轮廓实测偏差选折线或三次曲线；交付件送 resvg 实测 IoU ≥ 0.88。</text>
+  </g>
+
+  <g transform="translate(810, 202)">
+    <rect x="0" y="0" width="742" height="82" rx="11" fill="#201A15" stroke="#352D27" stroke-width="1.1"/>
+    <rect x="14" y="12" width="62" height="22" rx="6" fill="#1D3329" stroke="#2F5947" stroke-width="0.8"/>
+    <text x="45" y="27" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#6EE7B7">适用主场</text>
+    <text x="86" y="27" class="font-sans" font-size="12.6" font-weight="600" fill="#F3ECE2">字形/Logo/图标 PNG 转可改 SVG、口述文字转轮廓（配字体台）、单色提取顶点与控制点坐标、平色插画。</text>
+
+    <rect x="14" y="47" width="62" height="22" rx="6" fill="#382A17" stroke="#6E522B" stroke-width="0.8"/>
+    <text x="45" y="62" text-anchor="middle" class="font-sans" font-size="11.5" font-weight="700" fill="#E8A84C">严格边界</text>
+    <text x="86" y="62" class="font-sans" font-size="12.6" fill="#C5BBB0">照片无损转矢量（不存在，仅给海报化/留位图路径）、OCR 识字或还原 &lt;text&gt;；有原始矢量先要源文件。</text>
+  </g>
+
+  <line x1="48" y1="298" x2="1552" y2="298" stroke="#332C26" stroke-width="1"/>
+  <text x="213.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 01 · 源头把关与字体台预选</text>
+  <text x="604.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 02 · 4 倍超采样与双引擎拟合</text>
+  <text x="995.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 03 · 真渲染器实测过闸（--check）</text>
+  <text x="1386.5" y="320" text-anchor="middle" class="font-sans stage-label">STAGE 04 · 交互编辑器与坐标表交付</text>
+
+  <line x1="409" y1="308" x2="409" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="800" y1="308" x2="800" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="1191" y1="308" x2="1191" y2="1084" stroke="#2D2620" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <path d="M 213.5 690 L 213.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 379 490 L 434 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 379 490 L 430 490" class="flow-pulse"/>
+  <path d="M 379 880 C 402 880, 402 574, 412 574 L 434 574" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 604.5 690 L 604.5 717" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 770 490 L 825 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 770 490 L 821 490" class="flow-pulse"/>
+  <path d="M 770 564 C 798 564, 798 880, 806 880 L 825 880" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 995.5 580 L 995.5 597" class="edge-side" marker-end="url(#arrow-amber)"/>
+  <path d="M 1161 490 L 1216 490" class="edge-main" marker-end="url(#arrow-brand)"/>
+  <path d="M 1161 880 C 1188 880, 1188 574, 1196 574 L 1216 574" class="edge-branch" marker-end="url(#arrow-branch)"/>
+  <path d="M 1386.5 690 L 1386.5 717" class="edge-main" marker-end="url(#arrow-brand)"/>
+
+  <rect x="159.5" y="695" width="108" height="20" rx="5" class="edge-label-bg"/>
+  <text x="213.5" y="709" text-anchor="middle" class="font-sans edge-label">选定字形或图后描摹</text>
+  <rect x="550.5" y="695" width="108" height="20" rx="5" class="edge-label-bg"/>
+  <text x="604.5" y="709" text-anchor="middle" class="font-sans edge-label">生成轮廓送真渲染验</text>
+
+  <use href="#node-brand" x="213.5" y="340"/>
+  <g transform="translate(48, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">源头拦截</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">停点一 · 不描已知矢量</text>
+    <text x="16" y="62" class="font-sans card-h">已有原始矢量先叫停 · 照片不承诺无损</text>
+    <text x="16" y="87" class="font-sans card-p">1. 手里有字体文件、源 SVG 或设计稿导出先要源文件</text>
+    <text x="16" y="108" class="font-sans card-p">2. 描摹已知矢量的位图只会劣化精度，绝不做无用功</text>
+    <text x="16" y="129" class="font-sans card-p">3. 照片问转矢量先答不能无损，给留位图/海报化三路</text>
+    <text x="16" y="150" class="font-sans card-p">4. 不接 OCR 识字，也不输出假装可改的 &lt;text&gt;</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">原则: 原始矢量优先 · 拒绝伪矢量嵌图</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">接单边界：</text>
+    <text x="26" y="253" class="font-sans prompt-note">正面战场：字形、标志、图标与平色插画</text>
+    <text x="26" y="273" class="font-sans prompt-note">竖排/多行先拆分，工具专精横向单行按间距分组</text>
+  </g>
+  <use href="#node-brand" x="213.5" y="732"/>
+  <g transform="translate(48, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="85" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="58.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">studio.py</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">可视化预选 · 三栏字体台</text>
+    <text x="16" y="62" class="font-sans card-h">先挑字体再描摹 · 告别盲目反复试跑</text>
+    <text x="16" y="87" class="font-sans card-p">1. 口述文字且在意字形时，先启动本地字体台挑选</text>
+    <text x="16" y="108" class="font-sans card-p">2. 扫描本机全部字体与 .ttc 各字面，支持中文过滤</text>
+    <text x="16" y="129" class="font-sans card-p">3. 三栏并排纯 CSS 实时预览，零描摹开销秒切换</text>
+    <text x="16" y="150" class="font-sans card-p">4. 确认后点击对应栏直接生成并跳转 SVG 编辑器</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">启动: python scripts/studio.py（:8765）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"把「开源」二字做成 SVG，直角别描圆"</text>
+    <text x="26" y="273" class="font-sans prompt-note">CLI 侧对应 --font &lt;路径&gt; 与 --font-index</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="340"/>
+  <g transform="translate(439, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">4x 等值线</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">算法核心 · 保细笔画与孔洞</text>
+    <text x="16" y="62" class="font-sans card-h">50% 灰度覆盖率等值线 + evenodd 镂空</text>
+    <text x="16" y="87" class="font-sans card-p">1. 读 4 倍超采样 50% 覆盖率等值线，非硬阈值切割</text>
+    <text x="16" y="108" class="font-sans card-p">2. 避免像素外沿内缩半像素，保住细笔画与灰字</text>
+    <text x="16" y="129" class="font-sans card-p">3. 外轮廓与内腔按 fill-rule=evenodd 保留孔洞</text>
+    <text x="16" y="150" class="font-sans card-p">4. 按横向间距自动将多部件归入 &lt;g id=glyph-NN&gt;</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">结构: &lt;g id="glyph-NN"&gt;&lt;path evenodd/&gt;</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">对比传统工具：</text>
+    <text x="26" y="253" class="font-sans prompt-note">不会把「口」「回」字内腔填成实心黑块</text>
+    <text x="26" y="273" class="font-sans prompt-note">灰字 #999 仍稳定出轮廓（potrace 易出空文件）</text>
+  </g>
+  <use href="#node-brand" x="604.5" y="732"/>
+  <g transform="translate(439, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="99" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="65.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">--mode auto</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">双引擎择优 · 直角曲线共存</text>
+    <text x="16" y="62" class="font-sans card-h">逐轮廓实测拟合折线与三次贝塞尔曲线</text>
+    <text x="16" y="87" class="font-sans card-p">1. 默认 auto 模式对每条轮廓各拟合一次折线与曲线</text>
+    <text x="16" y="108" class="font-sans card-p">2. 按实测最大偏差自动择优，直角与曲线同图共存</text>
+    <text x="16" y="129" class="font-sans card-p">3. 矩形字形可用 --mode polygon 锁死锐利直角</text>
+    <text x="16" y="150" class="font-sans card-p">4. 平色图标加 --colors K（从 6-8 起）按色分层</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">参数: --mode auto | polygon | curve</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">实测教训：</text>
+    <text x="26" y="253" class="font-sans prompt-note">矩形字形强推 curve 会让 IoU 从 0.93 跌至 0.52</text>
+    <text x="26" y="273" class="font-sans prompt-note">彩色 K 是颜色上界，加到 32 反而碎成噪点</text>
+  </g>
+  <use href="#node-brand" x="995.5" y="340"/>
+  <g transform="translate(830, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="78" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="55.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">--check</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">保真验真 · 真渲染器栅格化</text>
+    <text x="16" y="62" class="font-sans card-h">IoU ≥ 0.88 且墨量 0.95–1.05 过闸</text>
+    <text x="16" y="87" class="font-sans card-p">1. 交付的 .svg 交给 resvg / rsvg-convert 渲染</text>
+    <text x="16" y="108" class="font-sans card-p">2. 渲染图与源图逐像素比对 IoU 与墨量比</text>
+    <text x="16" y="129" class="font-sans card-p">3. 单色过闸线：IoU ≥ 0.88 且墨量 0.95–1.05</text>
+    <text x="16" y="150" class="font-sans card-p">4. 缺渲染器标 surrogate_metric，不冒充保真</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">出口码: 0 过闸交付 / 1 未过闸 / 2 输入错误</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">核心命令：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">python raster2svg.py -i in.png -o out -c</text>
+    <text x="26" y="273" class="font-sans prompt-note">所有指标可复算，绝不拿别人的分数往自己脸上贴</text>
+  </g>
+  <use href="#node-amber" x="995.5" y="732"/>
+  <g transform="translate(830, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-dashed"/>
+    <rect x="16" y="14" width="81" height="24" rx="6" class="pill-amber-bg"/>
+    <text x="56.5" y="30" text-anchor="middle" class="font-mono pill-amber-txt">单变量调参</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">调参协议 · 红丢墨 · 绿多墨</text>
+    <text x="16" y="62" class="font-sans card-h">看差异图 · 每次只改一个参数</text>
+    <text x="16" y="87" class="font-sans card-p">1. 首次未过闸先报三项实测数 + 差异图现象</text>
+    <text x="16" y="108" class="font-sans card-p">2. 墨少了（ink&lt;0.95）依次试 --min-area/--close</text>
+    <text x="16" y="129" class="font-sans card-p">3. 墨多了（ink&gt;1.05）依次试 --error / polygon</text>
+    <text x="16" y="150" class="font-sans card-p">4. 严禁一口气乱扫参数，改一个重跑报新数</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">对比图: _check.png（源图 | 渲染 | 红绿差异）</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">调参铁律：</text>
+    <text x="26" y="253" class="font-sans prompt-note">一次只改一个变量，确保每次改动因果可归因</text>
+    <text x="26" y="273" class="font-sans prompt-note">先放大源图再算高精度属作弊，严格禁止</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="340"/>
+  <g transform="translate(1221, 358)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="99" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="65.5" y="30" text-anchor="middle" class="font-mono pill-brand-txt">&lt;name&gt;.html</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">自包含交付 · 交互报告 + 编辑器</text>
+    <text x="16" y="62" class="font-sans card-h">浏览器直接改色、拖锚点与贝塞尔控制点</text>
+    <text x="16" y="87" class="font-sans card-p">1. 离线 HTML 内置四视图、缩放平移与部件开关</text>
+    <text x="16" y="108" class="font-sans card-p">2. 支持逐部件取色器改色、调字距与视觉加粗预览</text>
+    <text x="16" y="129" class="font-sans card-p">3. 支持直接拖拽锚点与三次控制点并实时更新 bbox</text>
+    <text x="16" y="150" class="font-sans card-p">4. 支持撤销/复位并一键导出修改后的纯净 SVG 文件</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">交互: 拖锚点改曲线 · 实时坐标 · 一键导出 SVG</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">贴心提示：</text>
+    <text x="26" y="253" class="font-sans prompt-note">报告内「视觉加粗」是描边模拟，真换字重需回字体重描</text>
+    <text x="26" y="273" class="font-sans prompt-note">无外链依赖，双击 HTML 即可在任意浏览器精修</text>
+  </g>
+  <use href="#node-brand" x="1386.5" y="732"/>
+  <g transform="translate(1221, 750)" filter="url(#card-shadow)">
+    <rect x="0" y="0" width="331" height="332" rx="12" class="card-bg"/>
+    <rect x="16" y="14" width="106" height="24" rx="6" class="pill-brand-bg"/>
+    <text x="69.0" y="30" text-anchor="middle" class="font-mono pill-brand-txt">_coords.json</text>
+    <text x="315" y="30" text-anchor="end" class="font-sans tag-muted">工程二开 · 几何顶点与控制点</text>
+    <text x="16" y="62" class="font-sans card-h">导出逐部件顶点、内角与三次控制点坐标</text>
+    <text x="16" y="87" class="font-sans card-p">1. 单色模式同步输出 _coords.json 与 .txt 坐标表</text>
+    <text x="16" y="108" class="font-sans card-p">2. 逐部件列出拟合引擎、bbox、顶点+内角或控制点</text>
+    <text x="16" y="129" class="font-sans card-p">3. 标注孔洞归属及实测 IoU / 墨量比三项指标</text>
+    <text x="16" y="150" class="font-sans card-p">4. 坐标表为只读测量输出，严禁手改坐标凑指标</text>
+    <rect x="16" y="176" width="299" height="26" rx="6" class="artifact-bg"/>
+    <text x="26" y="193" class="font-mono artifact-txt">交付: _coords.json / .txt + _diff / _overlay</text>
+    <rect x="16" y="212" width="299" height="104" rx="8" class="prompt-bg"/>
+    <text x="26" y="232" class="font-sans" font-size="11.5" font-weight="700" fill="#A69B90">触发示例：</text>
+    <text x="26" y="253" class="font-mono prompt-txt">"把这个 Logo 转成 SVG 并给我所有顶点坐标"</text>
+    <text x="26" y="273" class="font-sans prompt-note">直接对接 Canvas / CAD / 动效路径二次开发</text>
+  </g>
+
+  <g transform="translate(48, 1096)">
+    <rect x="0" y="0" width="1504" height="74" rx="12" fill="#201A15" stroke="#383029" stroke-width="1.2"/>
+    <text x="20" y="28" class="font-sans" font-size="14.5">
+      <tspan fill="#A69B90" font-weight="700">安装 ▸ </tspan>
+      <tspan class="font-mono" fill="#E8A84C" font-weight="700">npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill raster-to-svg</tspan>
+    </text>
+    <text x="1484" y="28" text-anchor="end" class="font-mono" font-size="13" fill="#9A8F84">GitHub · ErgeAIA/ErgeAIA-skills</text>
+    <line x1="20" y1="40" x2="1484" y2="40" stroke="#302923" stroke-width="1"/>
+    <text x="20" y="62" class="font-sans" font-size="13.2" fill="#A69B90" font-weight="700">用法</text>
+    <rect x="56" y="48" width="3" height="17" rx="1.5" fill="#F2570F"/>
+    <text x="69" y="62" class="font-sans" font-size="13.2" font-weight="700" fill="#F3ECE2">有源矢量先停 → 口述文字先开 studio.py 挑字体 → 跑 raster2svg.py --check 过 IoU 闸 → 进交互 HTML 微调导出</text>
+    <a href="https://space.bilibili.com/67221461" target="_blank" rel="noopener" style="text-decoration:none">
+      <text x="1484" y="63" text-anchor="end" class="font-sans" font-size="16" font-weight="900" fill="#F2570F">B站·宝藏二哥AIA</text>
+    </a>
+  </g>
 </svg>

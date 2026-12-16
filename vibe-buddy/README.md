@@ -160,6 +160,7 @@ vibe-buddy/
 ├── CHANGELOG.md                            # 版本演进（中文）
 ├── CHANGELOG.en.md                         # 版本演进（英文）
 ├── assets/
+│   ├── banner.svg                        # 带全周期分支图谱的技能一图流（4:3 矢量）
 │   ├── docs/                             # 过程文档模板，初始化时原样复制
 │   │   ├── project-progress.md
 │   │   ├── decision-log.md

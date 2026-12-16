@@ -1,5 +1,7 @@
 # local-model-eval
 
+![local-model-eval](assets/banner.svg)
+
 > 本地模型评测执行器：先判能不能跑，再判跑得怎么样。全程离线，程序化判分，报告可逐题下钻。
 
 版本：1.0.3

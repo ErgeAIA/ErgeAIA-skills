@@ -134,6 +134,7 @@ vibe-buddy/
 ├── CHANGELOG.md                          # Version history (Chinese)
 ├── CHANGELOG.en.md                       # Version history (English)
 ├── assets/
+│   ├── banner.svg                        # Full-lifecycle workflow map & skill one-pager (4:3 vector)
 │   ├── docs/                             # Process document templates, copied verbatim on init
 │   │   ├── project-progress.md
 │   │   ├── decision-log.md

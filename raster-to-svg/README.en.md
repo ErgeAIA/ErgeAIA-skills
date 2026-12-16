@@ -1,6 +1,6 @@
 # raster-to-svg
 
-![raster-to-svg](assets/banner.png)
+![raster-to-svg](assets/banner.svg)
 
 **Turns an image or a few words into an editable SVG.** Not a raster in a vector wrapper: grouped contours you can still edit, exportable coordinates, and a fidelity number computed by rasterising what you ship with a **real renderer**.
 
