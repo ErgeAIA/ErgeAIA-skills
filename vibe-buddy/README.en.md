@@ -22,38 +22,41 @@ It manages **one project's** collaboration state, not the agent's own memory: ev
 
 ## Ten triggers
 
+> Ordered along the **development timeline**: cold-start & requirement compilation → active development & knowledge capture → quality gates & release → session wrap-up & handoff.
+
 | Trigger | Say it like this | What it does |
 |---|---|---|
 | `vibe-init` | Initialize this project / generate AGENTS.md | **Narrow core by default (7 steps)**: read-only environment probe, then create `AGENTS.md`, `docs/agents/`, and `docs/handoff/`; migrates existing `CLAUDE.md` into `AGENTS.md` and deletes the source only after verification; preserves existing decisions and sweeps noise before emitting an init report. `git init`, `codegraph init`, and `.gitignore` / `CHANGELOG.md` / `README.md` delegation are probe-only by default and run only when explicitly requested; write workflows missing prerequisites can run narrow `vibe-init` after one confirmation and resume in the same turn. |
+| `vibe-req` | Clarify a requirement / optimize coding task / EARS | Silently runs the **four elevation questions** and directly outputs a minimal, ready-to-execute coding instruction (no long analysis wall, preserves Executor Freedom); emits EARS five-pattern testable items only when explicitly asked; **no relentless questioning, no generic prompt slimming, no file writes**. |
 | `vibe-sync` | Sync progress / update project progress | Writes task state and verification results to `project-progress.md` (with a machine-readable ledger line), decisions to `decision-log.md`, root causes to `debug-log.md`, and fills the `Toolchain` / `Commands` tables in `AGENTS.md` when needed; archives before writing past a threshold. |
-| `vibe-handoff` | Hand off context / write a handoff | Creates `docs/handoff/handoff-YYYY-MM-DD[-slug].md`: expands only the four kinds of information unavailable elsewhere (verification status, next focus, blockers and failed paths, pending decisions), points to everything else; archives by quarter past 30 files. |
 | `vibe-distill` | Distill experience | Extracts practices that held repeatedly into domain-organized entries (claim / scope / why / how / counter-example, tiered 🔴🟡🟢) under `docs/agents/experience/`. |
+| `vibe-find` | Search the archive / find a decision / is that decision still valid / why did we decide that | **Read-only** retrieval over a generated index of the process archive: `vibe_find.py --map` returns a bounded document map (current status, shards, attention items, and index drift), while ID, topic, status, area, and date-range searches return ID + date + status + a locating anchor; **no rewriting, no status adjudication, no file writes**. |
 | `vibe-audit` | Review the project / review the stack / review this change / security only | Read-only review of development projects: four-dimension full audit, changeset mode (only files changed this round), `mode=security` (security checklist only); report lands in `docs/agents/audit/`; every finding carries `path:line`; Skill projects go to skill-workshop. |
 | `vibe-check` | Check up the archive / are docs stale / is numbering broken | **Read-only** checkup: `AGENTS.md` structure and size, broken `References`, stale `updated`, numbering gaps, dual-ledger mismatch, oversized artifacts; every issue comes with evidence and a fix entry point; **writes no files**. |
 | `vibe-release` | Check before release / record this release | Release governance contract: six gates (preflight → version decision → archive → commit and tag → rollback point → release record), any single gate can run alone; **no commit / tag / push, no CHANGELOG writes**. |
-| `vibe-req` | Clarify a requirement / optimize coding task / EARS | Silently runs the **four elevation questions** and directly outputs a minimal, ready-to-execute coding instruction (no long analysis wall, preserves Executor Freedom); emits EARS five-pattern testable items only when explicitly asked; **no relentless questioning, no generic prompt slimming, no file writes**. |
-| `vibe-find` | Search the archive / find a decision / is that decision still valid / why did we decide that | **Read-only** retrieval over a generated index of the process archive: `vibe_find.py --map` returns a bounded document map (current status, shards, attention items, and index drift), while ID, topic, status, area, and date-range searches return ID + date + status + a locating anchor; **no rewriting, no status adjudication, no file writes**. |
 | `vibe-wrap` | Wrap up the session | After one self-review, runs in sequence: `vibe-sync` → `vibe-distill` only with a second fact source → `vibe-handoff` only when switching sessions; skipped artifacts carry reason codes; no per-item prompting. |
+| `vibe-handoff` | Hand off context / write a handoff | Creates `docs/handoff/handoff-YYYY-MM-DD[-slug].md`: expands only the four kinds of information unavailable elsewhere (verification status, next focus, blockers and failed paths, pending decisions), points to everything else; archives by quarter past 30 files. |
 
 ## How to use it
 
-vibe-buddy manages one project's collaboration archive: initialize the contract, sync progress and decisions, write handoffs, distill experience, and review read-only. Each row below is something you would actually say:
+vibe-buddy manages one project's collaboration archive: initialize the contract, compile coding requirements, sync progress and decisions, distill experience, search archives, review read-only, and hand off across sessions. Each row below follows the **development timeline**:
 
 | Scenario | Method | Example prompt |
 |---|---|---|
 | Initialize a project's archive | Create `AGENTS.md` and core `docs/agents/` set (probe-only for extras) | `Initialize this project's collaboration archive` |
 | Explicitly fill repository hygiene | Delegate `.gitignore` / `CHANGELOG.md` / `README.md` on explicit request and verify | `Initialize this project and also fill in the missing .gitignore and CHANGELOG` |
-| Sync progress and decisions | Write this round's progress / decisions / pitfalls into `docs/agents/` | `Sync this round's progress and decisions` |
-| Write a cross-session handoff | Write a self-contained handoff when context is nearly full | `Context is nearly full, write a handoff for the next session` |
-| Distill reusable experience | Extract practices that held repeatedly into domain entries | `Distill the practices that held repeatedly this round` |
-| Wrap up a development round | One command runs sync, experience, and handoff; skipped items explain why | `Wrap up: sync progress, distill if anything is worth keeping, write a handoff if I'm switching sessions` |
 | Coding requirement compilation (on-demand EARS) | Silently runs four elevation questions and outputs a minimal executable coding instruction (no analysis wall); emits EARS items only on explicit request | `vibe-req: update checks are too slow, speed them up` |
+| Sync progress and decisions | Write this round's progress / decisions / pitfalls into `docs/agents/` | `Sync this round's progress and decisions` |
+| Distill reusable experience | Extract practices that held repeatedly into domain entries | `Distill the practices that held repeatedly this round` |
+| Search archived entries | Query the index by ID / topic / status / domain with locating anchors | `Search previous decisions about color themes` / `Which decisions are still valid?` |
 | Review a development project | Review code quality, architecture, and stack (front-end / back-end / web) | `Read-only review of this project's stack and architecture` |
 | Review only this change | Changeset review covering only files changed this round | `Review this change` |
 | Security only | Security checklist only, with a "static check, not a security certification" header | `Check only this project's security before release` |
 | Archive checkup | Read-only check of `updated` / numbering / ledgers / size, with fix entry points | `Check up the archive, are the docs stale or the numbering broken?` |
 | Check before release | Walk the six gates, give version rationale and rollback point, touch nothing | `Check everything before release` |
 | Record a release | Record version / tag / HEAD / rollback command in progress | `Record this release as 1.2.0` |
+| Wrap up a development round | One command runs sync, experience, and handoff; skipped items explain why | `Wrap up: sync progress, distill if anything is worth keeping, write a handoff if I'm switching sessions` |
+| Write a cross-session handoff | Write a self-contained handoff when context is nearly full | `Context is nearly full, write a handoff for the next session` |
 | Boundary: Skill project review | Projects containing `SKILL.md` go to skill-workshop | `Review this skill project.` (goes to skill-workshop) |
 | Boundary: CHANGELOG normalization | Creating / restructuring / archiving `CHANGELOG` goes to changelog-manager; `vibe-init` probes only by default and delegates on explicit request | `Normalize this CHANGELOG.` (goes to changelog-manager) |
 | Boundary: README / ignore rules | README generation or optimization goes to shuxu; `.gitignore` changes go to git-manager | `Write a README` / `Ignore these build outputs` (go to shuxu / git-manager) |
