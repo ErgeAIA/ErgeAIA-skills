@@ -15,14 +15,16 @@
 
 ## How to Use
 
+Ordered along the **usage timeline** (initialize & language mode → log & extract entries → compliance check → release archival):
+
 | Capability / Scenario | One-line Approach | Example Prompt |
 | --- | --- | --- |
 | Initialize CHANGELOG | `+init` creates single-language `CHANGELOG.md` (or bilingual if requested) | `+init my-project` or `+init my-project (bilingual)` |
+| Switch language / mode | `+lang` switches `zh`/`en` or `single`/`bilingual` | `+lang bilingual` or `+lang en` |
 | Add an entry to Unreleased | `+add` classifies and appends (syncs both files in bilingual mode) | `+add Added user login support` |
-| Release & archive Unreleased | `+release` suggests SemVer, fills date & compare links | `+release 1.2.0` |
 | Generate from Git history | `+generate` extracts read-only, deduplicates, previews before write | `+generate v1.0.0..v1.1.0` |
 | Check compliance | `+check` audits format, dates, heading language & bilingual parity | `+check` |
-| Switch language / mode | `+lang` switches `zh`/`en` or `single`/`bilingual` | `+lang bilingual` or `+lang en` |
+| Release & archive Unreleased | `+release` suggests SemVer, fills date & compare links | `+release 1.2.0` |
 | Boundary: Git ops or dev logs | Out of scope | `Create a git tag and push it` (belongs to `git-manager`) |
 
 ## Shortcuts
@@ -30,11 +32,11 @@
 | Command | Description |
 | --- | --- |
 | `+init` | Initialize a clean `[Unreleased]` skeleton (single-language by default; bilingual on request) |
+| `+lang` | Switch primary language (`zh`/`en`) or mode (`single`/`bilingual`) |
 | `+add` | Classify and append a change entry to `[Unreleased]` |
-| `+release` | Confirm version, archive `[Unreleased]`, and update bottom links |
 | `+generate` | Read-only `git log` extraction with idempotent preview and confirmation |
 | `+check` | Read-only compliance check (includes bilingual structural parity when applicable) |
-| `+lang` | Switch primary language (`zh`/`en`) or mode (`single`/`bilingual`) |
+| `+release` | Confirm version, archive `[Unreleased]`, and update bottom links |
 
 ## Optional Sidecar (`.changelog-manager.json`)
 

@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">07 · rea-pilot</text>
-    <rect x="208" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="241" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.1</text>
-    <text x="288" y="20" class="font-sans" font-size="14" fill="#A69B90">REA 逆向工具领航 · 从配置到使用，只管提需求不用记工具</text>
+    <text x="34" y="22" class="font-sans eyebrow">rea-pilot</text>
+    <rect x="145" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="178" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.1</text>
+    <text x="225" y="20" class="font-sans" font-size="14" fill="#A69B90">REA 逆向工具领航 · 从配置到使用，只管提需求不用记工具</text>
 
     <text x="0" y="68" class="font-serif hero-title">只管提需求，不用<tspan fill="#F2570F">记工具</tspan></text>
     <text x="0" y="96" class="font-sans hero-sub">帮你把 REA 逆向工具装进编程助手、确认真连上，之后你想查什么直接说，我来挑对工具帮你查，还能顺手查防破解和干净卸载</text>

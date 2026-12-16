@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">12 · zuiti</text>
-    <rect x="165" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="198" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v0.5.0</text>
-    <text x="245" y="20" class="font-sans" font-size="14" fill="#A69B90">不带脏字、只拆论点不攻人的高情商回击生成器（文明炮台）</text>
+    <text x="34" y="22" class="font-sans eyebrow">zuiti</text>
+    <rect x="102" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="135" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v0.5.0</text>
+    <text x="182" y="20" class="font-sans" font-size="14" fill="#A69B90">不带脏字、只拆论点不攻人的高情商回击生成器（文明炮台）</text>
 
     <text x="0" y="68" class="font-serif hero-title">不带脏字、只拆<tspan fill="#F2570F">逻辑破绽</tspan>的体面回击</text>
     <text x="0" y="96" class="font-sans hero-sub">精准定性杠精评论破绽，默认输出六大风格各一条（指定风格给三条），典籍热梗全走核验库，顶部强制挂人工把关闸</text>

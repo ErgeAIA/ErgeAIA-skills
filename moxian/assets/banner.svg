@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">05 · moxian</text>
-    <rect x="175" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="208" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v0.3.1</text>
-    <text x="255" y="20" class="font-sans" font-size="14" fill="#A69B90">默会知识缺口诊断器 · 从对话隐性盲区提炼高杠杆认知卡</text>
+    <text x="34" y="22" class="font-sans eyebrow">moxian</text>
+    <rect x="112" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="145" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v0.3.1</text>
+    <text x="192" y="20" class="font-sans" font-size="14" fill="#A69B90">默会知识缺口诊断器 · 从对话隐性盲区提炼高杠杆认知卡</text>
 
     <text x="0" y="68" class="font-serif hero-title">照出对话里以为懂、其实<tspan fill="#F2570F">没内化</tspan>的缺口</text>
     <text x="0" y="96" class="font-sans hero-sub">基于 Polanyi 默会知识与 Argyris 宣称 vs 在用理论，锚定三层对话证据，只留 1–2 条高杠杆认知卡</text>

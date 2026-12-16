@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">02 · changelog-manager</text>
-    <rect x="294" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="327" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v2.3.0</text>
-    <text x="374" y="20" class="font-sans" font-size="14" fill="#A69B90">Keep a Changelog + SemVer 更新日志治理 · 单语默认与双语同构</text>
+    <text x="34" y="22" class="font-sans eyebrow">changelog-manager</text>
+    <rect x="231" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="264" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v2.3.0</text>
+    <text x="311" y="20" class="font-sans" font-size="14" fill="#A69B90">Keep a Changelog + SemVer 更新日志治理 · 单语默认与双语同构</text>
 
     <text x="0" y="68" class="font-serif hero-title">让版本演进记录彻底<tspan fill="#F2570F">零噪音</tspan>且双语同构</text>
     <text x="0" y="96" class="font-sans hero-sub">从 git 提交只读提取、过滤开发流水噪音并幂等归档，单语默认轻量维护、双语结构严格对齐</text>

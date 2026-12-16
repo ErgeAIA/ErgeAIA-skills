@@ -57,18 +57,18 @@ Three stdout lines are the judgement: `components` (how many glyphs), `iou_rende
 
 ## How to use
 
-Find your situation on the left; the right-hand prompt can be pasted to an agent as is.
+Ordered along the **input → trace → interactive edit & export → boundary** timeline. Find your situation on the left; the right-hand prompt can be pasted to an agent as is:
 
 | Scenario | The one-line point | Copyable example prompt |
 | --- | --- | --- |
 | Only words, no image | `--text` renders the font, then traces; never hand-draw outlines | "Turn the characters 开源 into an SVG, using Source Han Sans" |
+| Pick a font before tracing | Open the font studio, preview in CSS, generate only when happy | "Show me the CJK fonts I have and use this one" |
 | Glyph / logo to editable SVG | Start with `auto`, read `ink_ratio` before touching anything | "Trace this glyph image into SVG, keep the right angles, one group per character" |
-| Pick a font before tracing | open the font studio, preview in CSS, generate only when happy | "show me the CJK fonts I have and use this one" |
+| Flat-colour icon to vector | Start at `--colors 6`, check `_check.png` layer by layer | "Convert this icon to SVG in 6 colour layers, don't chew off the rounded corners" |
 | Want a report you can also edit | `<name>.html` now changes colours, drags nodes, adjusts spacing and exports SVG | "Give me a page where I can click through the result" |
 | Only the outline coordinates | Ship `_coords.json`, not just the SVG | "Export the vertex coordinates and interior angles; I need to rebuild from them" |
-| Flat-colour icon to vector | Start at `--colors 6`, check `_check.png` layer by layer | "Convert this icon to SVG in 6 colour layers, don't chew off the rounded corners" |
-| Can this photo be vectorised? | Answer "no, not losslessly" first, then offer posterisation or embedding | "Can this photo become a vector? I need print quality" |
-| A source file already exists | With a font or original SVG, do not trace | "This PNG came out of Illustrator, but I still have the SVG — do we trace?" |
+| Boundary: source file already exists | With a font or original SVG, do not trace | "This PNG came out of Illustrator, but I still have the SVG — do we trace?" |
+| Boundary: can this photo be vectorised? | Answer "no, not losslessly" first, then offer posterisation or embedding | "Can this photo become a vector? I need print quality" |
 
 ## Boundaries (honest ones)
 

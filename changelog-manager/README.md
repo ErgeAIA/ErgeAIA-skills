@@ -15,16 +15,16 @@
 
 ## 怎么用
 
-下表每行都是你可以直接对它说的话：
+下表按实际**使用时间线**排列（初始化与语言配置 → 日常录入与提取 → 规范检查 → 发版归档），每行都是你可以直接对它说的话：
 
 | 能力 / 场景 | 一句话方法 | 示例用法提示词 |
 | --- | --- | --- |
 | 初始化 CHANGELOG | `+init` 默认建单语 `CHANGELOG.md`（可指定双语） | `+init 我的项目` 或 `+init 我的项目（双语）` |
+| 切换语言/模式 | `+lang` 切换 `zh`/`en` 或 `single`/`bilingual` | `+lang bilingual` 或 `+lang en` |
 | 追加变更到 Unreleased | `+add` 自动分类写入（双语项目自动同步） | `+add 新增了用户登录功能` |
-| 发布版本、归档 Unreleased | `+release` 给 SemVer 建议并更新链接 | `+release 1.2.0` |
 | 从 git 提交生成变更 | `+generate` 只读提取、去重、预览确认后写入 | `+generate v1.0.0..v1.1.0` |
 | 检查规范性 | `+check` 查格式、日期、分类头语言与双语同构 | `+check` |
-| 切换语言/模式 | `+lang` 切换 `zh`/`en` 或 `single`/`bilingual` | `+lang bilingual` 或 `+lang en` |
+| 发布版本、归档 Unreleased | `+release` 给 SemVer 建议并更新链接 | `+release 1.2.0` |
 | 边界：过程流水或 git 操作 | 不归本技能 | `帮我打个 git tag 并推上去`（交 `git-manager`） |
 
 ## 快捷命令
@@ -32,11 +32,11 @@
 | 命令 | 说明 |
 | --- | --- |
 | `+init` | 初始化只含 `[Unreleased]` 的标准骨架（默认单语，可指定双语） |
+| `+lang` | 切换主语言（`zh`/`en`）或模式（`single`/`bilingual`） |
 | `+add` | 分类并追加变更到 `[Unreleased]` |
-| `+release` | 确认版本号后归档 `[Unreleased]` 并更新底部链接 |
 | `+generate` | 只读分析 `git log`，预览待写入与已跳过项，确认后写入 |
 | `+check` | 只读规范检查（双语模式下追加结构同构检查） |
-| `+lang` | 切换主语言（`zh`/`en`）或模式（`single`/`bilingual`） |
+| `+release` | 确认版本号后归档 `[Unreleased]` 并更新底部链接 |
 
 ## 可选项目配置（`.changelog-manager.json`）
 

@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">09 · shuxu</text>
-    <rect x="165" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="198" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.1</text>
-    <text x="245" y="20" class="font-sans" font-size="14" fill="#A69B90">代码项目 README 撰写与增量优化 · 事实全溯源、命令全标注</text>
+    <text x="34" y="22" class="font-sans eyebrow">shuxu</text>
+    <rect x="102" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="135" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.1</text>
+    <text x="182" y="20" class="font-sans" font-size="14" fill="#A69B90">代码项目 README 撰写与增量优化 · 事实全溯源、命令全标注</text>
 
     <text x="0" y="68" class="font-serif hero-title">让外部开发者 3 秒<tspan fill="#F2570F">看懂</tspan>、5 分钟跑通</text>
     <text x="0" y="96" class="font-sans hero-sub">按 Standard Readme 组织，每条技术事实锚定源码与清单文件，示例命令强制标注实跑验证状态</text>

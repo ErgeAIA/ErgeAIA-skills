@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">03 · git-manager</text>
-    <rect x="230" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="263" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.3.4</text>
-    <text x="310" y="20" class="font-sans" font-size="14" fill="#A69B90">Git 日常操作与防手滑护栏 · 切分支、拆提交、挡密钥、拦高危</text>
+    <text x="34" y="22" class="font-sans eyebrow">git-manager</text>
+    <rect x="166" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="199" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.3.4</text>
+    <text x="246" y="20" class="font-sans" font-size="14" fill="#A69B90">Git 日常操作与防手滑护栏 · 切分支、拆提交、挡密钥、拦高危</text>
 
     <text x="0" y="68" class="font-serif hero-title">让每一次 Git 操作都<tspan fill="#F2570F">稳妥可退</tspan></text>
     <text x="0" y="96" class="font-sans hero-sub">别在 main 上直接改代码、按功能拆干净每次提交、把密钥挡在门外，强推和硬回滚前先问你</text>

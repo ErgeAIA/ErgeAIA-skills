@@ -113,17 +113,17 @@ python scripts/eval.py hardware --hardware evals/hardware.json \
 ## 命令表
 
 ```bash
-python scripts/eval.py probe           # 探测服务
-python scripts/eval.py tasks           # 列题库
+python scripts/eval.py probe-hw        # 探测硬件（工作流 B）
+python scripts/eval.py hardware        # 生成硬件适配报告
+python scripts/eval.py probe           # 探测本地模型服务（工作流 A）
+python scripts/eval.py tasks           # 列 64 道私有题库
 python scripts/eval.py run             # 跑评测
 python scripts/eval.py score           # 重判（不重跑模型）
 python scripts/eval.py report          # 只渲染报告
 python scripts/eval.py compare         # 两配置配对比较
-python scripts/eval.py probe-hw        # 探测硬件
-python scripts/eval.py hardware        # 生成硬件报告
-python scripts/eval.py selftest        # 判分器自检
 python scripts/eval.py export-recheck  # 导出复判样本
 python scripts/eval.py recheck         # 算人机一致率
+python scripts/eval.py selftest        # 判分器自检
 python scripts/smoke.py                # 离线链路冒烟
 ```
 
@@ -161,6 +161,10 @@ local-model-eval/
     ├── compare.py                 # 配对比较
     ├── recheck.py                 # 人机一致率
     ├── selftest.py                # 判分器对抗样例
+    ├── smoke.py                   # 离线链路冒烟
+    └── test_hardware_recheck.py   # 硬件四态与人机复判单测
+```
+ 判分器对抗样例
     ├── smoke.py                   # 离线链路冒烟
     └── test_hardware_recheck.py   # 硬件四态与人机复判单测
 ```

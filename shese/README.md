@@ -108,8 +108,8 @@ python scripts/shese.py preview \
 | `cvd` | 三类色觉模拟 + ΔE-OK 可辨性 | `--min-delta`（默认 0.10） |
 | `solve` | 保色相求最小改动：在 L 轴二分到刚达标 | `--size` + `--weight`（必给）或 `--role`；输出原值 / 新值 / ΔL / ΔE / 色相漂移 / 彩度收缩 / 端点风险 |
 | `story` | 按故事卡逐项验收一套 token | `--card` 故事卡 JSON、`--tokens` token JSON；逐项给实测与目标，全过 exit 0 |
-| `export` | 命名主题导出 | `--tokens`、`--name`、`--story`、`--out`、`--slug`、`--formats json,css,tailwind` |
 | `preview` | 把 token 注入模板生成填色副本 | `--tokens name=HEX`、`--out`、`--mode dark\|light` |
+| `export` | 命名主题导出 | `--tokens`、`--name`、`--story`、`--out`、`--slug`、`--formats json,css,tailwind` |
 | `selftest` | 官方测试向量锚定自检 | 改脚本后必跑 |
 
 起步档由脚本按 APCA 官方字号—字重矩阵查表得出，禁止自行插值或凭记忆给数；脚本给单点判据，交付里仍要连区间与取舍代价一起给。token 名支持 `bg-surface`、`text-muted`、`ok`、`warn`、`danger` 等常见别名，输出一律归一到 14 个标准名。

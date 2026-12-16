@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">01 · vibe-buddy</text>
-    <rect x="219" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="252" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.16.0</text>
-    <text x="299" y="20" class="font-sans" font-size="14" fill="#A69B90">单项目 AI 编程工程治理与协作闭环 · 十个触发词全图谱</text>
+    <text x="34" y="22" class="font-sans eyebrow">vibe-buddy</text>
+    <rect x="155" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="188" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.16.0</text>
+    <text x="235" y="20" class="font-sans" font-size="14" fill="#A69B90">单项目 AI 编程工程治理与协作闭环 · 十个触发词全图谱</text>
 
     <text x="0" y="68" class="font-serif hero-title">让 AI 编程全周期变成<tspan fill="#F2570F">可审计</tspan>的工程流水线</text>
     <text x="0" y="96" class="font-sans hero-sub">从需求编译、契约建制、客观源流水沉淀到多维只读审查与跨会话接管——十个触发词管住单项目协作</text>

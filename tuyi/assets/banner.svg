@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">11 · tuyi</text>
-    <rect x="154" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="187" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.1</text>
-    <text x="234" y="20" class="font-sans" font-size="14" fill="#A69B90">徽章与状态小图标选型、代码查错与动效克制助手 · 告别凭感觉乱挑</text>
+    <text x="34" y="22" class="font-sans eyebrow">tuyi</text>
+    <rect x="91" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="124" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.1</text>
+    <text x="171" y="20" class="font-sans" font-size="14" fill="#A69B90">徽章与状态小图标选型、代码查错与动效克制助手 · 告别凭感觉乱挑</text>
 
     <text x="0" y="68" class="font-serif hero-title">让界面小图标选得<tspan fill="#F2570F">一眼看懂</tspan></text>
     <text x="0" y="96" class="font-sans hero-sub">先分清它是表示状态、来源还是能点的按钮，放进 16px 小尺寸下比清晰度，默认少加动画，出网页让你直接点着验</text>

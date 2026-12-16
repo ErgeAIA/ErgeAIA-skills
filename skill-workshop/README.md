@@ -24,10 +24,12 @@ description 的质量不由关键词数量判定：CLI 只查结构（存在、�
 
 ## CLI
 
+按实际**新建 → 查规范 → 校验 → 打包**顺序排列：
+
 ```bash
-python scripts/skill_cli.py validate /path/to/skill
-python scripts/skill_cli.py spec /path/to/skill
 python scripts/skill_cli.py init my-skill --path ./output
+python scripts/skill_cli.py spec /path/to/skill
+python scripts/skill_cli.py validate /path/to/skill
 python scripts/skill_cli.py package /path/to/skill
 ```
 

@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">04 · local-model-eval</text>
-    <rect x="284" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="317" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.0.3</text>
-    <text x="364" y="20" class="font-sans" font-size="14" fill="#A69B90">本地大模型离线评测与硬件适配执行器 · 零 LLM 裁判</text>
+    <text x="34" y="22" class="font-sans eyebrow">local-model-eval</text>
+    <rect x="220" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="253" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.0.3</text>
+    <text x="300" y="20" class="font-sans" font-size="14" fill="#A69B90">本地大模型离线评测与硬件适配执行器 · 零 LLM 裁判</text>
 
     <text x="0" y="68" class="font-serif hero-title">先判能不能跑，再测<tspan fill="#F2570F">真本事</tspan></text>
     <text x="0" y="96" class="font-sans hero-sub">两条独立离线工作流：硬件四态容量矩阵摸底 + 四维 64 题全程序化判分，附置信区间与 McNemar 检验</text>

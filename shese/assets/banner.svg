@@ -75,10 +75,10 @@
       <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/>
       <path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>
     </g>
-    <text x="34" y="22" class="font-sans eyebrow">08 · shese</text>
-    <rect x="165" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="198" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.2</text>
-    <text x="245" y="20" class="font-sans" font-size="14" fill="#A69B90">场景驱动的视觉可读性审查、最小改动优化与命名主题生成器</text>
+    <text x="34" y="22" class="font-sans eyebrow">shese</text>
+    <rect x="102" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
+    <text x="135" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.2</text>
+    <text x="182" y="20" class="font-sans" font-size="14" fill="#A69B90">场景驱动的视觉可读性审查、最小改动优化与命名主题生成器</text>
 
     <text x="0" y="68" class="font-serif hero-title">让每一套配色读得<tspan fill="#F2570F">舒服</tspan>且可复算</text>
     <text x="0" y="96" class="font-sans hero-sub">告别玄学调色——在 OKLCH 空间结合 APCA 字号字重矩阵、Alpha 沿链合成与三类色觉模拟给出可验证结论</text>
