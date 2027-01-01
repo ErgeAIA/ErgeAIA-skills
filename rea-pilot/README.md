@@ -214,7 +214,7 @@ rea-pilot/
 
 ## 版本与许可
 
-当前版本：**v1.2.1**，详见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本：**v1.3.0**，详见 [CHANGELOG.md](CHANGELOG.md)。
 
 用户说人话，Agent 调 MCP：默认交付「工具 + 原始输出要点 + 结论」，不把命令清单当输出；意图路由见 `references/config/intent-routing.md`。
 

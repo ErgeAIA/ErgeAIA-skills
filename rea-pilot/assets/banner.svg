@@ -77,7 +77,7 @@
     </g>
     <text x="34" y="22" class="font-sans eyebrow">rea-pilot</text>
     <rect x="145" y="3" width="66" height="24" rx="12" class="pill-brand-bg"/>
-    <text x="178" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.2.1</text>
+    <text x="178" y="19" text-anchor="middle" class="font-mono pill-brand-txt">v1.3.0</text>
     <text x="225" y="20" class="font-sans" font-size="14" fill="#A69B90">REA 逆向工具领航 · 从配置到使用，只管提需求不用记工具</text>
 
     <text x="0" y="68" class="font-serif hero-title">只管提需求，不用<tspan fill="#F2570F">记工具</tspan></text>

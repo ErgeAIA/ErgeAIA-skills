@@ -4,7 +4,7 @@ description: "把 REA 装进用户助手并验证连接，再把用户意图路�
 disable-model-invocation: true
 metadata:
   author: ErgeAIA
-  version: "1.2.1"
+  version: "1.3.0"
 ---
 
 # rea-pilot

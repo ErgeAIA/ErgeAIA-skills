@@ -27,7 +27,7 @@ Specialized workbenches for building/auditing Agent Skills, benchmarking local L
 |-------|-----------|---------------|---------|
 | [skill-workshop](skill-workshop/) | Full-lifecycle workbench for Agent Skills: create, review, optimize, refactor, validate, package | `Optimize this skill and give me Before/After` | v2.9.1 |
 | [local-model-eval](local-model-eval/) | Local model evaluation: hardware-fit gate (can it run) + four-dimension capability eval (math / instruction following / hallucination / tool use), programmatic scoring fully offline with drill-down reports | `eval my Qwen2.5-14B Q4_K_M across the four dimensions` | v1.0.3 |
-| [rea-pilot](rea-pilot/) | REA onboarding pilot: install and connect REA to your own agent, pre-install checkup, plan-first setup, three-question verification, reverse-engineering routing, hardening advice | `install REA and prove it is actually connected` | v1.2.1 |
+| [rea-pilot](rea-pilot/) | REA onboarding pilot: install and connect REA to your own agent, pre-install checkup, plan-first setup, three-question verification, reverse-engineering routing, hardening advice | `install REA and prove it is actually connected` | v1.3.0 |
 
 ### 3. UI Color, Iconography & Vector Graphics
 

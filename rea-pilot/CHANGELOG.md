@@ -2,14 +2,14 @@
 
 > 只记录版本号、核心变更与修改文件。设计取舍见 README，生成规范见 references。
 
-## [Unreleased]
+## v1.3.0 (2027-01-01)
 
 ### 变更
 
 - **工具面同步 REA 7.2.0**：新增 `references/toolset/rea-7.2.0.md`（288 个 MCP 工具 / 19 族 / 6 个官方 prompt / 231 条 CLI，目录摘要 `a50c4c86…`），删除滑窗外的 `references/toolset/rea-6.10.1.md`，保留 `rea-7.1.0.md` 作为上一版。raw 目录 diff 为新增 3 / 删除 0 / 改名 0；`description` 49、`inputSchema` 37、`outputSchema` 1 处变化（生成的快照对描述截断，`check_rea_drift.py` 可见 7 条描述变更，以审计输出为准）。
 - **新增工具全部登记为 `ROUTE_AND_CALL`**：`intent-routing.md` 登记 `cluster_artifacts`（多份带标签 artifact 清单按根字节与共享内容聚类）、`inspect_file_strings`（任意格式本地文件离线提字符串）、`inspect_python_wheel`（本地 `.whl` 离线清点并按 RECORD 对账）；`hardening-advice.md` 与 `route-target.md` 补对应入口。
 - **引擎/外部工具口径按 7.2.0 实测更新**：原生工具链识别加入 Fortran（gfortran / Intel / LLVM Flang）；Ghidra 要求 64 位 JDK 25+；Kuna 在原生 Windows 报 `unsupported_host`（改 Linux/macOS 或 WSL2）；TShark 支持 4.x/5.x；YARA 在 `REA_YARA_COMMAND`、PATH `yara` 之后可回退 PATH 上的 YARA-X `yr`；sqlite 限制改引 7.2.0 `shared_limitations`。同步 `README.md`、`route-target.md`、`engines-and-providers.md`、`toolset-generation.md` 的版本示例（7.2.0：288 工具 / 231 CLI）。
-- 版本未动（仍为 1.2.1），以上条目进入 `[Unreleased]`，待切发布时再四处对齐。
+- 正式发布 v1.3.0：`SKILL.md`、`CHANGELOG.md`、根 `README.md` / `README.en.md`、技能 `README.md`、`test-prompts.json` 与 `assets/banner.svg` 版本标识同步对齐。
 
 **修改文件**：`CHANGELOG.md`、`references/toolset/rea-7.2.0.md`（新）、`references/toolset/rea-6.10.1.md`（删）、`references/config/intent-routing.md`、`references/config/engines-and-providers.md`、`references/specs/toolset-generation.md`、`references/workflows/route-target.md`、`references/workflows/hardening-advice.md`、`README.md`；`SKILL.md` 未改。
 
