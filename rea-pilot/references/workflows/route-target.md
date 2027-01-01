@@ -36,12 +36,15 @@ writes-to: 无（只读建议）
 | 「两个版本差在哪」 | 版本对比 | `compare_application_versions` / `compare_artifacts` |
 | 「为什么崩」 | 崩溃 + 调用/引用 | `inspect_recorded_crash` + `trace_call_path` |
 | 「谁引用了这个字符串/地址」 | 引用图 | `search_strings` → `xrefs` |
+| 「这个文件里有哪些明文字符串」 | 离线字符串（任意格式） | `inspect_file_strings`（已分析二进制需交叉引用时用 `list_strings`） |
+| 「这个 Python wheel 装了什么、自校验对得上吗」 | 内容清单 + RECORD | `inspect_python_wheel`（只验 wheel 自带清单，不等于发布者可信） |
+| 「这几个样本/包共享哪些字节内容」 | 多份带标签清单 | `cluster_artifacts`（输入须为 ≥2 份 inventory/inspection Evidence） |
 
 ## @步骤3: 查引擎前置（决定可行性）
 
 读 `references/config/engines-and-providers.md`，先回答「这台机器能不能做这件事」：
 
-- 原生反编译需要 Ghidra 12.x（>=12.2，+ 64 位 JDK 21+）或 Hopper（仅 macOS）；Windows 上 Ghidra 官方标注实验性。
+- 原生反编译需要 Ghidra 12.x（>=12.2，+ 64 位 JDK 25+）或 Hopper（仅 macOS）；Windows 上 Ghidra 官方标注实验性。
 - 托管、JavaScript/Electron、归档、Android 清单、已有证据类：**不需要外部反编译器**，缺引擎也能做。
 - 固件、抓包、信号解码：需要 Linux 与用户自备的外部工具（如 tshark/capinfos/sigrok）与对应环境变量。
 - 运行观测：浏览器走 CDP；原生调用观测在 macOS 由 LLDB 承担；Android 走 adb。

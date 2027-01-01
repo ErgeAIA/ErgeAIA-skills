@@ -82,7 +82,7 @@ npx skills add https://github.com/ErgeAIA/ErgeAIA-skills --skill rea-pilot
 
 | 目标 | 典型形态 | 主要证据面 | 引擎前置 |
 | --- | --- | --- | --- |
-| 原生可执行 / 库 | exe、dll、so、dylib、App 主二进制 | 函数伪代码、调用图、字符串与常量、段权限 | Ghidra 12.x（>=12.2，+ 64 位 JDK 21+）或 Hopper（仅 macOS）；Windows 上 Ghidra 官方标注实验性 |
+| 原生可执行 / 库 | exe、dll、so、dylib、App 主二进制 | 函数伪代码、调用图、字符串与常量、段权限 | Ghidra 12.x（>=12.2，+ 64 位 JDK 25+）或 Hopper（仅 macOS）；Windows 上 Ghidra 官方标注实验性 |
 | 托管程序 | .NET PE / CLR 程序集 | 类型与成员、CIL、P/Invoke 边界 | 不需要外部引擎 |
 | Electron / JavaScript | `app.asar`、应用目录、bundle | 模块图、IPC handler 配对、暴露 API、fuses | 不需要外部引擎 |
 | 打包移动应用 | apk / aab / ipa / hap | 清单与组件、资源、类与方法、AOT 快照 | 清单与资源不需要；源码级反编译需自备 JADX（`REA_JADX_MCP_JAR`） |

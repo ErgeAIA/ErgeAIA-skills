@@ -27,7 +27,7 @@ writes-to: 无（只读建议；不修改用户代码）
 
 | 逆向手段（REA 能力） | 攻击者拿到什么 | 开发者做法 | 代价与验证 |
 | --- | --- | --- | --- |
-| 字符串与符号提取（`search_strings` / `list_names` / `list_strings`） | 硬编码密钥、内部 endpoint、路径与字段名 | 密钥不落客户端（短期令牌或服务端代理）；发布构建 strip 符号；字符串与常量池加密 | 可诊断性下降；复跑字符串检索不再命中密钥关键字 |
+| 字符串与符号提取（`search_strings` / `list_names` / `list_strings`；任意格式离线文件可用 `inspect_file_strings`） | 硬编码密钥、内部 endpoint、路径与字段名 | 密钥不落客户端（短期令牌或服务端代理）；发布构建 strip 符号；字符串与常量池加密 | 可诊断性下降；复跑字符串检索不再命中密钥关键字 |
 | 反编译与伪代码（`procedure_pseudo_code` / `analyze_function`） | 业务逻辑、算法与协议 | 控制流平坦化与指令替换、JS 混淆、原生加壳（先查商店与杀软政策）、Dart AOT 快照保护 | 体积与启动耗时上升、崩溃定位变难；复跑伪代码看可读性 |
 | 段权限与 mitigations（`inspect_binary_layout`） | 缺 NX / ASLR / RELRO、可写可执行段 | 开启 PIE/ASLR、NX、Full RELRO、Stack Canary、CFG；剥离调试信息 | 近乎零成本；复跑 layout facet 应全绿 |
 | 签名与 entitlements（`inspect_signature` / `inspect_macho`） | 未签名、宽松 entitlements、未开硬化运行时 | 代码签名 + Hardened Runtime + 最小 entitlements + 公证；Android v2/v3 签名 + Play Integrity | 证书链与流程成本；复跑签名检查 |
@@ -37,6 +37,7 @@ writes-to: 无（只读建议；不修改用户代码）
 | 静态存储（`inspect_sqlite_database` / `pull_adb_file`） | 明文数据库与偏好文件 | 整库加密（SQLCipher 类）；字段级 AEAD；口令走强 KDF；密钥入 Keychain / Keystore | 性能与迁移成本；复跑文件不再直读 |
 | 运行时插桩（Frida / `capture_process_scenario` / `observe_javascript_runtime`） | 内存明文、解密后明文、注入点 | 反调试与反注入检测、越狱/root 检测、密钥短驻留并零化、必要时白盒密码学 | 与自测可观测性冲突；插桩应记为异常路径 |
 | 版本与产物对比（`compare_application_versions` / `compare_artifacts`） | 版本差异暴露修复点与旧漏洞 | 服务端能力开关灰度、协议版本化、旧客户端强制下线；不留「此处修复 X」痕迹 | 低；对比结果不再泄露修复意图 |
+| Python 分发产物（`inspect_python_wheel`） | 未列入 RECORD、哈希不符或缺失哈希的 wheel 成员与元数据 | 发布构建把所有文件写入 RECORD 并加签名与可信发布溯源；RECORD 自校验不等于发布者可信 | 增加签名与发布链成本；复跑看 not-listed / hash-mismatch / no-hash 是否清零，RECORD 签名仍需另行验证 |
 | 固件与载荷（`inspect_firmware_regions` / `extract_firmware`） | 未加密固件、硬编码出厂凭据 | 固件签名与安全启动、每设备唯一密钥、出厂凭据不入镜像 | 产线流程与密钥注入；校验签名链 |
 
 ## @步骤4: 算法与实现选择（通用做法，参数以各自官方文档当前版本为准）
